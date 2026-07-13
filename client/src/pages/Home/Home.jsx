@@ -1,7 +1,18 @@
+import Container from "../../components/common/Container";
+
 export default function Home() {
   return (
-    <div className="min-h-screen flex items-center justify-center">
-      <h1 className="text-5xl font-bold">Welcome to Travel Booking Platform</h1>
-    </div>
+    <section className="py-20">
+      <Container>
+        <h1 className="text-5xl font-bold text-gray-900">
+          Discover Your Perfect Stay
+        </h1>
+
+        <p className="mt-6 max-w-2xl text-lg text-gray-600">
+          Book hotels, homestays, food packages, and cab services all in one
+          place.
+        </p>
+      </Container>
+    </section>
   );
 }
