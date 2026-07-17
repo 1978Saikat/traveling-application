@@ -1,20 +1,15 @@
-import Container from "../../components/common/Container";
+import Hero from "../../components/home/Hero";
+import FeaturedDestinations from "../../components/home/FeaturedDestinations";
+import WhyChooseUs from "../../components/home/WhyChooseUs";
+import Testimonials from "../../components/home/Testimonials";
 
 export default function Home() {
   return (
-    <section className="py-20">
-      <Container>
-        <h1 className="text-5xl font-bold text-gray-900">
-          Discover Your Perfect Stay
-        </h1>
-
-        <p className="mt-6 max-w-2xl text-lg text-gray-600">
-          Book hotels, homestays, food packages, and cab services all in one
-          place.
-        </p>
-      </Container>
-    </section>
+    <>
+      <Hero />
+      <FeaturedDestinations />
+      <WhyChooseUs />
+      <Testimonials />
+    </>
   );
 }
-
-

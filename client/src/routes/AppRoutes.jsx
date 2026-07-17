@@ -11,6 +11,9 @@ import Dashboard from "../pages/Dashboard/Dashboard";
 import Admin from "../pages/Admin/Admin";
 import NotFound from "../pages/NotFound/NotFound";
 
+import TravelerStories from "@/pages/travelerStories/TravelerStories";
+import StoryDetails from "@/pages/travelerStories/StoryDetails";
+
 export default function AppRoutes() {
   return (
     <Routes>
@@ -18,6 +21,8 @@ export default function AppRoutes() {
         <Route path="/" element={<Home />} />
         <Route path="/search" element={<Search />} />
         <Route path="/property/:id" element={<PropertyDetails />} />
+        <Route path="/traveler-stories" element={<TravelerStories />} />
+        <Route path="/traveler-stories/:id" element={<StoryDetails />} />
       </Route>
 
       <Route path="/login" element={<Login />} />

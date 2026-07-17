@@ -1,1 +1,50 @@
 @import "tailwindcss";
+
+/* ===== Theme Variables ===== */
+
+:root {
+  --color-primary: #0284c7;
+  --color-primary-dark: #0369a1;
+
+  --color-secondary: #10b981;
+
+  --color-accent: #f97316;
+
+  --color-background: #f8fafc;
+
+  --color-card: #ffffff;
+
+  --color-text: #0f172a;
+
+  --color-text-light: #64748b;
+
+  --shadow-card: 0 8px 24px rgba(15, 23, 42, 0.08);
+
+  --radius: 16px;
+}
+
+/* ===== Base Styles ===== */
+
+/* ===== custom theme variables ==== */
+@theme {
+  --color-primary: #0ea5e9;
+  --color-primary-dark: #0284c7;
+
+  --color-primary-light: #e0f2fe;
+
+  --color-section: #f8fafc;
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: Inter, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+button {
+  cursor: pointer;
+}
