@@ -1,37 +1,107 @@
+import { useState } from "react";
+
 import Container from "../common/Container";
 import SearchBar from "../search/SearchBar";
-import heroImage from "@/assets/images/hero/hero-1.png"
+import MobileSearchBar from "../search/MobileSearchBar";
+import SearchFilterModal from "../search/SearchFilterModal";
+
+import heroImage from "@/assets/images/hero/hero-1.png";
 
 export default function Hero() {
+  const [showFilters, setShowFilters] = useState(false);
+
   return (
-    <section
-      className="
-      relative
-      h-[650px]
-      bg-cover
-      bg-center
-      "
+    <>
+      <section
+        className="
+          relative
+          overflow-hidden
+          bg-cover
+          bg-center
+        "
         style={{
           backgroundImage: `url(${heroImage})`,
         }}
-    >
-      <div className="absolute inset-0 bg-black/45" />
+      >
+        {/* Dark Overlay */}
+        <div className="absolute inset-0 bg-black/45" />
 
-      <Container>
-        <div className="relative z-10 flex h-[650px] flex-col justify-center">
-          <h1 className="max-w-3xl text-6xl font-bold text-white">
-            Find Your Dream Stay Anywhere
-          </h1>
+        <Container>
+          <div
+            className="
+              relative
+              z-10
+              flex
+              min-h-[560px]
+              flex-col
+              justify-center
 
-          <p className="mt-6 max-w-xl text-xl text-white/90">
-            Hotels, Homestays, Food Packages and Cab Services in one booking.
-          </p>
+              py-20
 
-          <div className="mt-12">
-            <SearchBar />
+              sm:min-h-[600px]
+
+              md:min-h-[650px]
+
+              xl:min-h-[700px]
+            "
+          >
+            {/* Heading */}
+            <h1
+              className="
+                max-w-4xl
+                font-bold
+                leading-tight
+                text-white
+
+                text-4xl
+
+                sm:text-5xl
+
+                lg:text-6xl
+              "
+            >
+              Find Your Dream Stay Anywhere
+            </h1>
+
+            {/* Subtitle */}
+            <p
+              className="
+                mt-6
+                max-w-2xl
+
+                text-base
+                leading-7
+                text-white/90
+
+                sm:text-lg
+
+                lg:text-xl
+              "
+            >
+              Hotels, Homestays, Food Packages and Cab Services in one booking.
+            </p>
+
+            {/* Search */}
+            <div className="mt-10">
+              {/* Desktop Search */}
+              <div className="hidden xl:block">
+                <SearchBar />
+              </div>
+
+              {/* Tablet & Mobile Search */}
+              <div className="block xl:hidden">
+                <MobileSearchBar onFilterClick={() => setShowFilters(true)} />
+              </div>
+            </div>
           </div>
-        </div>
-      </Container>
-    </section>
+        </Container>
+      </section>
+
+      {/* Search Filter Modal */}
+      <SearchFilterModal
+        isOpen={showFilters}
+        onClose={() => setShowFilters(false)}
+      />
+    </>
   );
 }

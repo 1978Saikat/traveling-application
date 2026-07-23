@@ -5,7 +5,7 @@ import { features } from "@/data/features";
 
 export default function WhyChooseUs() {
   return (
-    <section className="bg-slate-50 py-20">
+    <section className="bg-slate-50 py-15">
       <Container>
         <SectionHeading
           badge="Why Us"
@@ -17,7 +17,7 @@ export default function WhyChooseUs() {
           className="
             grid
             gap-8
-            sm:grid-cols-2
+            sm:grid-cols-3
             lg:grid-cols-3
             xl:grid-cols-5
           "

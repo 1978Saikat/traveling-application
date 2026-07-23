@@ -7,27 +7,48 @@ export default function GuestSelector() {
         flex
         items-center
         gap-4
-        border-r
+
+        border-b
         border-gray-200
+
         bg-white
-        px-6
-        py-4
-        hover:bg-slate-50
+
+        px-5
+        py-5
+
         transition
         duration-200
+        hover:bg-slate-50
         cursor-pointer
+
+        lg:border-b-0
+        lg:border-r
       "
     >
-      <UserGroupIcon className="h-8 w-8 text-gray-500" />
+      <UserGroupIcon
+        className="
+          h-7
+          w-7
+          flex-shrink-0
+          text-gray-500
 
-      <div>
+          md:h-8
+          md:w-8
+        "
+      />
+
+      <div className="min-w-0">
         <p className="text-sm text-gray-500">Guests</p>
 
         <p
-          className="mt-1
-            text-1xl
+          className="
+            mt-1
+            text-lg
             font-semibold
-            whitespace-nowrap"
+            leading-tight
+            text-slate-900
+            whitespace-nowrap
+          "
         >
           2 Adults • 1 Room
         </p>

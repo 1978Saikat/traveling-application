@@ -63,18 +63,21 @@ export default function Footer() {
 
             <button
               className="
-                flex
-                items-center
-                gap-2
-                bg-sky-600
-                px-8
-                font-semibold
-                transition
-                hover:bg-sky-700
-              "
+                  flex
+                  items-center
+                  justify-center
+                  gap-2
+                  bg-sky-600
+                  px-5
+                  md:px-8
+                  font-semibold
+                  transition
+                  hover:bg-sky-700
+                "
             >
-              <FaPaperPlane />
-              Subscribe
+              <FaPaperPlane className="text-lg" />
+
+              <span className="hidden md:inline">Subscribe</span>
             </button>
           </form>
         </div>
@@ -88,9 +91,8 @@ export default function Footer() {
           max-w-7xl
           gap-10
           px-6
-          py-16
-          md:grid-cols-2
-          lg:grid-cols-5
+          py-2
+          lg:grid-cols-1
         "
       >
         {/* Logo */}
@@ -99,12 +101,24 @@ export default function Footer() {
             TravelMate
           </Link>
 
-          <p className="mt-6 max-w-md leading-8 text-slate-300">
+          <p className="mt-6 leading-8 text-slate-300">
             Discover unforgettable journeys with hotels, homestays, cab services
             and curated travel experiences, all in one place.
           </p>
         </div>
-
+      </div>
+      <div
+        className="
+          mx-auto
+          grid
+          max-w-7xl
+          grid-cols-1
+          gap-8
+          px-6
+          py-2
+          sm:grid-cols-3
+        "
+      >
         {/* Company */}
         <div>
           <h3 className="mb-5 text-lg font-semibold">Company</h3>
