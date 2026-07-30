@@ -23,9 +23,12 @@ export default function SortDropdown() {
           flex-col
           gap-5
 
-          lg:flex-row
-          lg:items-center
+          lg:flex-col
+          lg:items-start
           lg:justify-between
+
+          xl:flex-row
+          xl:items-center
         "
       >
         {/* Left */}
@@ -53,6 +56,11 @@ export default function SortDropdown() {
             flex
             items-center
             gap-4
+
+            lg:justify-between
+            lg:w-full
+            
+            xl:w-auto
           "
         >
           <div

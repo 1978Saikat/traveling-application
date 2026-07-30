@@ -33,7 +33,7 @@ export default function HotelCard({ hotel }) {
           flex-col
 
           xl:grid
-          xl:grid-cols-[380px_1fr_280px]
+          xl:grid-cols-[280px_1fr_180px]
         "
       >
         {/* ================================================= */}
@@ -45,11 +45,11 @@ export default function HotelCard({ hotel }) {
             src={hotel.image}
             alt={hotel.name}
             className="
-              h-72
+              h-52
               w-full
               object-cover
 
-              md:h-96
+              md:h-56
 
               xl:h-full
             "
@@ -158,10 +158,18 @@ export default function HotelCard({ hotel }) {
             {hotel.name}
           </h2>
 
-          {/* Location */}
-
           <div
             className="
+            flex
+            flex-wrap
+            justify-between
+            items-baseline
+          "
+          >
+            {/* Location */}
+
+            <div
+              className="
               mt-3
 
               flex
@@ -170,34 +178,34 @@ export default function HotelCard({ hotel }) {
 
               text-gray-500
             "
-          >
-            <FaLocationDot className="text-sky-600" />
+            >
+              <FaLocationDot className="text-sky-600" />
 
-            {hotel.location}
-          </div>
+              {hotel.location}
+            </div>
 
-          {/* Stars */}
+            {/* Stars */}
 
-          <div
-            className="
+            <div
+              className="
               mt-4
 
               flex
               items-center
               gap-1
             "
-          >
-            {Array.from({
-              length: hotel.stars,
-            }).map((_, index) => (
-              <FaStar key={index} className="text-yellow-400" />
-            ))}
-          </div>
+            >
+              {Array.from({
+                length: hotel.stars,
+              }).map((_, index) => (
+                <FaStar key={index} className="text-yellow-400" />
+              ))}
+            </div>
 
-          {/* Rating */}
+            {/* Rating */}
 
-          <div
-            className="
+            <div
+              className="
               mt-6
 
               flex
@@ -205,9 +213,9 @@ export default function HotelCard({ hotel }) {
               items-center
               gap-4
             "
-          >
-            <div
-              className="
+            >
+              <div
+                className="
                 rounded-xl
                 bg-green-600
 
@@ -218,14 +226,15 @@ export default function HotelCard({ hotel }) {
                 font-bold
                 text-white
               "
-            >
-              {hotel.rating}
-            </div>
+              >
+                {hotel.rating}
+              </div>
 
-            <div>
-              <p className="text-lg font-semibold">Excellent</p>
+              <div>
+                <p className="text-lg font-semibold">Excellent</p>
 
-              <p className="text-gray-500">{hotel.reviews} Reviews</p>
+                <p className="text-gray-500">{hotel.reviews} Reviews</p>
+              </div>
             </div>
           </div>
 
@@ -329,7 +338,7 @@ export default function HotelCard({ hotel }) {
           {/* BOOKING BENEFITS */}
           {/* ================================================= */}
 
-          <div className="mt-8 space-y-4">
+          <div className="mt-8 flex flex-wrap gap-6">
             {hotel.freeCancellation && (
               <div className="flex items-center gap-3 text-green-600">
                 <FaCheck />
@@ -364,12 +373,13 @@ export default function HotelCard({ hotel }) {
 
             p-6
 
-            md:p-8
+            flex
+            flex-wrap
+            justify-between
 
-            xl:flex
-            xl:flex-col
-            xl:justify-between
+            md:justify-between
 
+            xl:justify-center            
             xl:border-l
             xl:border-t-0
           "
@@ -384,6 +394,10 @@ export default function HotelCard({ hotel }) {
               p-4
 
               text-center
+
+              grow
+              shrink-0
+              basis-full
             "
           >
             <p className="font-semibold text-red-600">
@@ -394,7 +408,7 @@ export default function HotelCard({ hotel }) {
 
           {/* Price */}
 
-          <div className="mt-8">
+          <div className="mt-4 xl:mt-8">
             <p className="text-sm text-gray-500">Per Night</p>
 
             <h2
@@ -453,6 +467,7 @@ export default function HotelCard({ hotel }) {
                 border-sky-600
 
                 py-3
+                px-3
 
                 font-semibold
                 text-sky-600
@@ -465,7 +480,8 @@ export default function HotelCard({ hotel }) {
               View Details
             </Link>
 
-            <button
+            <Link
+              to={`/hotel/${hotel.id}`}
               className="
                 rounded-xl
 
@@ -475,6 +491,7 @@ export default function HotelCard({ hotel }) {
 
                 font-semibold
                 text-white
+                text-center
 
                 transition
 
@@ -482,7 +499,7 @@ export default function HotelCard({ hotel }) {
               "
             >
               Book Now
-            </button>
+            </Link>
           </div>
         </div>
       </div>

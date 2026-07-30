@@ -1,223 +1,171 @@
-import {
-  FaHotel,
-  FaStar,
-  FaWifi,
-  FaCar,
-  FaUtensils,
-  FaSpa,
-  FaDumbbell,
-  FaPersonSwimming,
-  FaCircleCheck,
-  FaSliders,
-} from "react-icons/fa6";
+/* ==========================================================
+   FilterSidebar.jsx
+
+   Purpose:
+   --------
+   Desktop sidebar containing all hotel filters.
+
+   This component combines reusable filter
+   components used across the Search page.
+
+   Used In:
+   --------
+   • Search.jsx
+
+   Future Enhancements:
+   --------------------
+   • React Hook Form
+   • Backend Integration
+   • Filter Reset
+   • Saved Filter Preferences
+
+========================================================== */
+
+import { useState } from "react";
+
+import PropertyTypeFilter from "./filters/PropertyTypeFilter";
+import PriceRangeFilter from "./filters/PriceRangeFilter";
+import StarRatingFilter from "./filters/StarRatingFilter";
+import GuestRatingFilter from "./filters/GuestRatingFilter";
+import FacilitiesFilter from "./filters/FacilitiesFilter";
+import MealPlanFilter from "./filters/MealPlanFilter";
+import CancellationPolicyFilter from "./filters/CancellationPolicyFilter";
 
 export default function FilterSidebar() {
+  /* ==========================================
+      Shared Price State
+
+      Later this state will come from:
+
+      • React Hook Form
+      • Context API
+      • Redux
+      • Backend Filters
+  ========================================== */
+
+  const [maxPrice, setMaxPrice] = useState(10000);
+
   return (
     <aside
       className="
         sticky
-        top-24
+        top-28
+
         rounded-3xl
+
         border
         border-gray-200
+
         bg-white
+
+        p-6
+
         shadow-sm
-        overflow-hidden
       "
     >
-      {/* Header */}
+      {/* ======================================
+          Sidebar Heading
+      ======================================= */}
 
-      <div className="border-b border-gray-200 bg-sky-50 px-6 py-5">
-        <div className="flex items-center gap-3">
-          <FaSliders className="text-xl text-sky-600" />
+      <h2
+        className="
+          text-2xl
+          font-bold
+          text-slate-900
+        "
+      >
+        Filters
+      </h2>
 
-          <div>
-            <h2 className="text-xl font-bold text-slate-900">Filters</h2>
+      {/* ======================================
+          Property Type
+      ======================================= */}
 
-            <p className="text-sm text-gray-500">Narrow down your search</p>
-          </div>
-        </div>
+      <div className="mt-8">
+        <PropertyTypeFilter />
       </div>
 
-      <div className="space-y-8 p-6">
-        {/* Price */}
+      <hr className="my-8 border-gray-200" />
 
-        <section>
-          <h3 className="mb-4 text-lg font-semibold">Price Per Night</h3>
+      {/* ======================================
+          Price Range
+      ======================================= */}
 
-          <input
-            type="range"
-            min="1000"
-            max="15000"
-            defaultValue="6000"
-            className="w-full accent-sky-600"
-          />
+      <PriceRangeFilter maxPrice={maxPrice} setMaxPrice={setMaxPrice} />
 
-          <div className="mt-3 flex justify-between text-sm text-gray-500">
-            <span>₹1,000</span>
-            <span>₹15,000+</span>
-          </div>
-        </section>
+      <hr className="my-8 border-gray-200" />
 
-        {/* Guest Rating */}
+      {/* ======================================
+          Star Rating
+      ======================================= */}
 
-        <section>
-          <div className="mb-4 flex items-center gap-2">
-            <FaStar className="text-yellow-500" />
+      <StarRatingFilter />
 
-            <h3 className="text-lg font-semibold">Guest Rating</h3>
-          </div>
+      <hr className="my-8 border-gray-200" />
 
-          <div className="space-y-3">
-            <label className="flex items-center gap-3 cursor-pointer">
-              <input type="checkbox" />
-              <span>5 Star</span>
-            </label>
+      {/* ======================================
+          Guest Rating
+      ======================================= */}
 
-            <label className="flex items-center gap-3 cursor-pointer">
-              <input type="checkbox" />
-              <span>4 Star & Above</span>
-            </label>
+      <GuestRatingFilter />
 
-            <label className="flex items-center gap-3 cursor-pointer">
-              <input type="checkbox" />
-              <span>3 Star & Above</span>
-            </label>
-          </div>
-        </section>
+      <hr className="my-8 border-gray-200" />
 
-        {/* Property Type */}
+      {/* ======================================
+          Facilities
+      ======================================= */}
 
-        <section>
-          <div className="mb-4 flex items-center gap-2">
-            <FaHotel className="text-sky-600" />
+      <FacilitiesFilter />
 
-            <h3 className="text-lg font-semibold">Property Type</h3>
-          </div>
+      <hr className="my-8 border-gray-200" />
 
-          <div className="space-y-3">
-            <label className="flex items-center gap-3 cursor-pointer">
-              <input type="checkbox" />
-              Hotel
-            </label>
+      {/* ======================================
+          Meal Plan
+      ======================================= */}
 
-            <label className="flex items-center gap-3 cursor-pointer">
-              <input type="checkbox" />
-              Resort
-            </label>
+      <MealPlanFilter />
 
-            <label className="flex items-center gap-3 cursor-pointer">
-              <input type="checkbox" />
-              Homestay
-            </label>
+      <hr className="my-8 border-gray-200" />
 
-            <label className="flex items-center gap-3 cursor-pointer">
-              <input type="checkbox" />
-              Villa
-            </label>
-          </div>
-        </section>
+      {/* ======================================
+          Cancellation Policy
+      ======================================= */}
 
-        {/* Amenities */}
+      <CancellationPolicyFilter />
 
-        <section>
-          <h3 className="mb-5 text-lg font-semibold">Amenities</h3>
+      {/* ======================================
+          Apply Button
 
-          <div className="grid grid-cols-2 gap-3">
-            <label className="flex items-center gap-2 rounded-xl bg-slate-50 p-3 cursor-pointer">
-              <FaWifi className="text-sky-600" />
-              WiFi
-            </label>
+          Later this will trigger:
 
-            <label className="flex items-center gap-2 rounded-xl bg-slate-50 p-3 cursor-pointer">
-              <FaCar className="text-sky-600" />
-              Parking
-            </label>
+          • Backend Search
+          • URL Query Parameters
+          • React Hook Form Submit
+      ======================================= */}
 
-            <label className="flex items-center gap-2 rounded-xl bg-slate-50 p-3 cursor-pointer">
-              <FaUtensils className="text-sky-600" />
-              Restaurant
-            </label>
+      <button
+        type="button"
+        className="
+          mt-10
+          w-full
 
-            <label className="flex items-center gap-2 rounded-xl bg-slate-50 p-3 cursor-pointer">
-              <FaSpa className="text-sky-600" />
-              Spa
-            </label>
+          rounded-xl
 
-            <label className="flex items-center gap-2 rounded-xl bg-slate-50 p-3 cursor-pointer">
-              <FaDumbbell className="text-sky-600" />
-              Gym
-            </label>
+          bg-sky-600
 
-            <label className="flex items-center gap-2 rounded-xl bg-slate-50 p-3 cursor-pointer">
-              <FaPersonSwimming className="text-sky-600" />
-              Pool
-            </label>
-          </div>
-        </section>
+          py-3
 
-        {/* Booking Options */}
+          font-semibold
+          text-white
 
-        <section>
-          <h3 className="mb-5 text-lg font-semibold">Booking Options</h3>
+          transition
+          duration-300
 
-          <div className="space-y-4">
-            <label className="flex items-center gap-3 cursor-pointer">
-              <FaCircleCheck className="text-green-600" />
-              <input type="checkbox" />
-              Free Cancellation
-            </label>
-
-            <label className="flex items-center gap-3 cursor-pointer">
-              <FaCircleCheck className="text-green-600" />
-              <input type="checkbox" />
-              Breakfast Included
-            </label>
-
-            <label className="flex items-center gap-3 cursor-pointer">
-              <FaCircleCheck className="text-green-600" />
-              <input type="checkbox" />
-              Pay at Property
-            </label>
-          </div>
-        </section>
-      </div>
-
-      {/* Footer */}
-
-      <div className="border-t border-gray-200 bg-white p-6">
-        <button
-          className="
-            w-full
-            rounded-xl
-            bg-sky-600
-            py-3
-            font-semibold
-            text-white
-            transition
-            hover:bg-sky-700
-          "
-        >
-          Apply Filters
-        </button>
-
-        <button
-          className="
-            mt-3
-            w-full
-            rounded-xl
-            border
-            border-gray-300
-            py-3
-            font-semibold
-            text-gray-700
-            transition
-            hover:bg-gray-100
-          "
-        >
-          Clear All
-        </button>
-      </div>
+          hover:bg-sky-700
+        "
+      >
+        Apply Filters
+      </button>
     </aside>
   );
 }

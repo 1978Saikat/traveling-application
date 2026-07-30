@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+import { FaMapMarkerAlt, FaStar } from "react-icons/fa";
 import Container from "../common/Container";
 import SectionHeading from "../common/SectionHeading";
 import DestinationCard from "./DestinationCard";
@@ -27,7 +29,8 @@ export default function FeaturedDestinations() {
         </div>
 
         <div className="mt-16 text-center">
-          <button
+          <Link
+            to="/search"
             className="
               rounded-xl
               bg-sky-600
@@ -40,7 +43,7 @@ export default function FeaturedDestinations() {
             "
           >
             Explore All Destinations
-          </button>
+          </Link>
         </div>
       </Container>
     </section>

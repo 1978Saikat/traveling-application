@@ -3,6 +3,7 @@ import { Routes, Route } from "react-router-dom";
 import MainLayout from "../layouts/MainLayout";
 
 import Home from "../pages/Home/Home";
+import Contact from "../pages/Contact";
 import Login from "../pages/Login/Login";
 import Register from "../pages/Register/Register";
 import Search from "../pages/Search/Search";
@@ -15,7 +16,7 @@ import HotelDetails from "@/pages/HotelDetails/HotelDetails";
 import TravelerStories from "@/pages/travelerStories/TravelerStories";
 import StoryDetails from "@/pages/travelerStories/StoryDetails";
 
-import BookingPage from "@/pages/BookingPage/BookingPage";
+import Booking from "@/pages/Booking/Booking";
 
 
 export default function AppRoutes() {
@@ -23,11 +24,12 @@ export default function AppRoutes() {
     <Routes>
       <Route element={<MainLayout />}>
         <Route path="/" element={<Home />} />
+        <Route path="/contact" element={<Contact />} />
         <Route path="/search" element={<Search />} />
         <Route path="/hotel/:id" element={<HotelDetails />} />
         <Route path="/traveler-stories" element={<TravelerStories />} />
         <Route path="/traveler-stories/:id" element={<StoryDetails />} />
-        <Route path="/booking" element={<BookingPage />} />
+        <Route path="/booking/:hotelId" element={<Booking />} />
       </Route>
 
       <Route path="/login" element={<Login />} />

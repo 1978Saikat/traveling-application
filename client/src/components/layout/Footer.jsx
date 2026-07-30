@@ -116,25 +116,70 @@ export default function Footer() {
           gap-8
           px-6
           py-2
-          sm:grid-cols-3
+          sm:grid-cols-[1.6fr_1fr_1fr]
         "
       >
         {/* Company */}
-        <div>
-          <h3 className="mb-5 text-lg font-semibold">Company</h3>
+        <div className="flex flex-wrap gap-x-5 xl:gap-x-15 xl:justify-start lg:justify-start lg:gap-x-15">
+          <h3 className="mb-5 text-lg font-semibold grow shrink-0 basis-full">
+            Company
+          </h3>
 
           <ul className="space-y-3 text-slate-300">
             <li>
-              <Link to="/">Home</Link>
+              <Link to="/" className="hover:text-sky-400 transition">
+                Home
+              </Link>
             </li>
             <li>
-              <Link to="/traveler-stories">Traveler Stories</Link>
+              <Link
+                to="/traveler-stories"
+                className="hover:text-sky-400 transition"
+              >
+                Traveler Stories
+              </Link>
             </li>
             <li>
-              <Link to="#">About Us</Link>
+              <Link to="/aboutus" className="hover:text-sky-400 transition">
+                About Us
+              </Link>
             </li>
             <li>
-              <Link to="#">Contact Us</Link>
+              <Link to="/contact" className="hover:text-sky-400 transition">
+                Contact
+              </Link>
+            </li>
+          </ul>
+
+          <ul className="space-y-3 text-slate-300">
+            <li>
+              <Link
+                to="/privacy-policy"
+                className="hover:text-sky-400 transition"
+              >
+                Privacy Policy
+              </Link>
+            </li>
+            <li>
+              <Link
+                to="/terms-and-conditions"
+                className="hover:text-sky-400 transition"
+              >
+                Terms and Conditions
+              </Link>
+            </li>
+            <li>
+              <Link
+                to="/refund-policy"
+                className="hover:text-sky-400 transition"
+              >
+                Refund Policy
+              </Link>
+            </li>
+            <li>
+              <Link to="/faq" className="hover:text-sky-400 transition">
+                FAQ
+              </Link>
             </li>
           </ul>
         </div>
@@ -145,16 +190,27 @@ export default function Footer() {
 
           <ul className="space-y-3 text-slate-300">
             <li>
-              <Link to="#">Hotels</Link>
+              <Link to="/search" className="hover:text-sky-400 transition">
+                Hotels
+              </Link>
             </li>
             <li>
-              <Link to="#">Homestays</Link>
+              <Link
+                to="/search?type=homestay"
+                className="hover:text-sky-400 transition"
+              >
+                Homestays
+              </Link>
             </li>
             <li>
-              <Link to="#">Cab Services</Link>
+              <Link to="/booking" className="hover:text-sky-400 transition">
+                Cab Services
+              </Link>
             </li>
             <li>
-              <Link to="#">Food Packages</Link>
+              <Link to="/booking" className="hover:text-sky-400 transition">
+                Food Packages
+              </Link>
             </li>
           </ul>
         </div>
@@ -166,17 +222,29 @@ export default function Footer() {
           <ul className="space-y-4 text-slate-300">
             <li className="flex items-start gap-3">
               <FaLocationDot className="mt-1 text-blue-400" />
-              Kolkata, West Bengal, India
+              <span className="hover:text-sky-400 transition">
+                Kolkata, West Bengal, India
+              </span>
             </li>
 
             <li className="flex items-center gap-3">
               <FaPhone className="text-blue-400" />
-              +91 98765 43210
+              <a
+                href="tel:+919876543210"
+                className="hover:text-sky-400 transition"
+              >
+                +91 98765 43210
+              </a>
             </li>
 
             <li className="flex items-center gap-3">
               <FaEnvelope className="text-blue-400" />
-              support@travelmate.com
+              <a
+                href="mailto:support@travelmate.com"
+                className="hover:text-sky-400 transition"
+              >
+                support@travelmate.com
+              </a>
             </li>
           </ul>
         </div>
@@ -204,35 +272,45 @@ export default function Footer() {
 
           <div className="flex gap-4">
             <a
-              href="#"
+              href="https://facebook.com"
+              target="_blank"
+              rel="noopener noreferrer"
               className="rounded-full bg-slate-800 p-3 transition hover:bg-sky-700"
             >
               <FaFacebookF />
             </a>
 
             <a
-              href="#"
+              href="https://instagram.com"
+              target="_blank"
+              rel="noopener noreferrer"
               className="rounded-full bg-slate-800 p-3 transition hover:bg-pink-600"
             >
               <FaInstagram />
             </a>
 
             <a
-              href="#"
+              href="https://x.com"
+              target="_blank"
+              rel="noopener noreferrer"
               className="rounded-full bg-slate-800 p-3 transition hover:bg-slate-600"
             >
               <FaXTwitter />
             </a>
 
             <a
-              href="#"
+              href="https://youtube.com"
+              target="_blank"
+              rel="noopener noreferrer"
               className="rounded-full bg-slate-800 p-3 transition hover:bg-red-600"
             >
               <FaYoutube />
             </a>
 
             <a
-              href="#"
+              href="https://linkedin.com"
+              target="_blank"
+              rel="noopener noreferrer"
               className="rounded-full bg-slate-800 p-3 transition hover:bg-sky-700"
             >
               <FaLinkedinIn />

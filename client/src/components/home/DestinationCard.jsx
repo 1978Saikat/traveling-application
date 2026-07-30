@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { FaMapMarkerAlt, FaStar } from "react-icons/fa";
 
 export default function DestinationCard({ destination }) {
@@ -73,7 +74,8 @@ export default function DestinationCard({ destination }) {
             </h4>
           </div>
 
-          <button
+          <Link
+            to={`/hotel/${destination.id}`}
             className="
               rounded-lg
               bg-sky-600
@@ -86,7 +88,7 @@ export default function DestinationCard({ destination }) {
             "
           >
             View Details
-          </button>
+          </Link>
         </div>
       </div>
     </div>
