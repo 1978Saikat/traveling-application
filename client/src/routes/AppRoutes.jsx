@@ -2,8 +2,14 @@ import { Routes, Route } from "react-router-dom";
 
 import MainLayout from "../layouts/MainLayout";
 
+
 import Home from "../pages/Home/Home";
+import About from "../pages/About/About";
+import PrivacyPolicy from "../pages/PrivacyPolicy/PrivacyPolicy";
+import TermsAndConditions from "../pages/TermsAndConditions/TermsAndConditions";
+import RefundPolicy from "../pages/RefundPolicy/RefundPolicy";
 import Contact from "../pages/Contact";
+import Faq from "../pages/Faq";
 import Login from "../pages/Login/Login";
 import Register from "../pages/Register/Register";
 import Search from "../pages/Search/Search";
@@ -24,7 +30,12 @@ export default function AppRoutes() {
     <Routes>
       <Route element={<MainLayout />}>
         <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact />} />
+        <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+        <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
+        <Route path="/refund-policy" element={<RefundPolicy />} />
+        <Route path="/faq" element={<Faq />} />
         <Route path="/search" element={<Search />} />
         <Route path="/hotel/:id" element={<HotelDetails />} />
         <Route path="/traveler-stories" element={<TravelerStories />} />

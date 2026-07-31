@@ -244,33 +244,3 @@ export const contactFormFields = [
         required: true,
     },
 ];
-
-/* ==========================================================
-   FAQ Preview
-========================================================== */
-
-export const contactFaq = [
-    {
-        id: 1,
-
-        question: "How can I cancel my booking?",
-    },
-
-    {
-        id: 2,
-
-        question: "Can I modify my reservation later?",
-    },
-
-    {
-        id: 3,
-
-        question: "When will I receive my booking confirmation?",
-    },
-
-    {
-        id: 4,
-
-        question: "How do I contact customer support?",
-    },
-];

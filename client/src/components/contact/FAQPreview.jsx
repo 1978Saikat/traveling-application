@@ -7,42 +7,44 @@
 
    Features:
    ---------
-   • FAQ List
-   • View All FAQs Button
-   • Responsive Layout
-
-   Data Source:
-   ------------
-   src/data/contact.js
-
-   Future Enhancements:
-   --------------------
-   • FAQ Page Integration
-   • Accordion Animation
-   • Search FAQs
-   • Backend Integration
+   • Accordion
+   • Single expanded item
+   • View All FAQs button
 
 ========================================================== */
 
+import { useState } from "react";
 import { Link } from "react-router-dom";
-import { FaCircleQuestion, FaArrowRight } from "react-icons/fa6";
 
-import { contactFaq } from "@/data/contact";
+import {
+  FaCircleQuestion,
+  FaChevronDown,
+  FaChevronUp,
+  FaArrowRight,
+} from "react-icons/fa6";
+
+import { contactFaq } from "@/data/faq";
 
 export default function FAQPreview() {
+  /* ==========================================
+      Accordion State
+  ========================================== */
+
+  const [openId, setOpenId] = useState(1);
+
+  const toggleQuestion = (id) => {
+    setOpenId((current) => (current === id ? null : id));
+  };
+
   return (
     <section
       className="
         rounded-3xl
-
         border
         border-slate-200
-
         bg-white
-
         p-6
         md:p-8
-
         shadow-sm
       "
     >
@@ -58,11 +60,8 @@ export default function FAQPreview() {
             w-14
             items-center
             justify-center
-
             rounded-full
-
             bg-sky-100
-
             text-sky-600
           "
         >
@@ -70,91 +69,109 @@ export default function FAQPreview() {
         </div>
 
         <div>
-          <h2
-            className="
-              text-2xl
-              font-bold
-
-              text-slate-900
-            "
-          >
+          <h2 className="text-2xl font-bold text-slate-900">
             Frequently Asked Questions
           </h2>
 
-          <p
-            className="
-              mt-1
-
-              text-slate-600
-            "
-          >
+          <p className="mt-1 text-slate-600">
             Find quick answers to the questions our travelers ask most often.
           </p>
         </div>
       </div>
 
       {/* ======================================
-          FAQ List
+          Accordion
       ======================================= */}
 
       <div className="mt-8 space-y-4">
-        {contactFaq.map((faq) => (
+        {contactFaq.slice(0, 4).map((faq) => (
           <div
             key={faq.id}
             className="
-              flex
-              items-center
-              justify-between
-
+              overflow-hidden
               rounded-2xl
-
               border
               border-slate-200
-
-              p-5
-
-              transition
+              transition-all
               duration-300
-
-              hover:border-sky-300
-              hover:bg-sky-50
             "
           >
-            <div className="flex items-start gap-4">
-              <FaCircleQuestion
+            {/* Question */}
+
+            <button
+              type="button"
+              onClick={() => toggleQuestion(faq.id)}
+              className="
+                flex
+                w-full
+                items-center
+                justify-between
+
+                p-5
+
+                text-left
+
+                transition
+
+                hover:bg-sky-50
+              "
+            >
+              <div className="flex items-start gap-4">
+                <FaCircleQuestion
+                  className="
+                    mt-1
+                    shrink-0
+                    text-sky-600
+                  "
+                />
+
+                <span
+                  className="
+                    font-semibold
+                    text-slate-800
+                  "
+                >
+                  {faq.question}
+                </span>
+              </div>
+
+              {openId === faq.id ? (
+                <FaChevronUp className="text-sky-600" />
+              ) : (
+                <FaChevronDown className="text-slate-500" />
+              )}
+            </button>
+
+            {/* Answer */}
+
+            {openId === faq.id && (
+              <div
                 className="
-                  mt-1
+                  border-t
+                  border-slate-200
 
-                  shrink-0
+                  bg-slate-50
 
-                  text-sky-600
-                "
-              />
-
-              <p
-                className="
-                  font-medium
-
-                  text-slate-800
+                  px-6
+                  py-5
                 "
               >
-                {faq.question}
-              </p>
-            </div>
-
-            <FaArrowRight
-              className="
-                shrink-0
-
-                text-slate-400
-              "
-            />
+                <p
+                  className="
+                    leading-7
+                    text-slate-600
+                  "
+                >
+                  {faq.answer}
+                </p>
+              </div>
+            )}
           </div>
         ))}
       </div>
 
       {/* ======================================
-          Footer Button
+          View All FAQs
       ======================================= */}
 
       <div className="mt-8 text-center">

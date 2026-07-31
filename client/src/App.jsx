@@ -1,6 +1,7 @@
 // import { useState } from 'react'
 // import './App.css'
 import AppRoutes from "./routes/AppRoutes";
+import ScrollToTop from "@/components/common/ScrollToTop";
 
 function App() {
   // return (
@@ -11,7 +12,12 @@ function App() {
   //   </div>
   // );
 
-  return <AppRoutes />;
+  return (
+    <>
+      <ScrollToTop />
+      <AppRoutes />
+    </>
+  );
 }
 
 export default App;

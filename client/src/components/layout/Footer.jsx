@@ -140,7 +140,7 @@ export default function Footer() {
               </Link>
             </li>
             <li>
-              <Link to="/aboutus" className="hover:text-sky-400 transition">
+              <Link to="/about" className="hover:text-sky-400 transition">
                 About Us
               </Link>
             </li>
