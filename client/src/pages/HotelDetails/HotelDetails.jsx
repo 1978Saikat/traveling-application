@@ -1,3 +1,6 @@
+import SEO from "@/components/seo/SEO";
+import StructuredData from "@/components/seo/StructuredData";
+
 import hotelDetails from "@/data/hotelDetails";
 
 import Breadcrumb from "@/components/common/Breadcrumb";
@@ -16,8 +19,23 @@ import SimilarHotels from "@/components/hotelDetails/SimilarHotels";
 export default function HotelDetails() {
   return (
     <main className="min-h-screen bg-slate-50">
-      {/* Breadcrumb */}
 
+      <SEO
+        title="Home"
+        description="Discover hotels, homestays, cab services and food packages across India with TravelMate."
+        keywords={[
+          "TravelMate",
+          "Hotels",
+          "Homestays",
+          "Travel Booking",
+          "Cab Services",
+          "Food Packages",
+          "India Tourism",
+        ]}
+        canonical="/"
+      />
+
+      {/* Breadcrumb */}
       <section className="border-b border-gray-200 bg-white">
         <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
           <Breadcrumb

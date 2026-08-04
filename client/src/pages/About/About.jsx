@@ -24,6 +24,9 @@
 
 ========================================================== */
 
+import SEO from "@/components/seo/SEO";
+import StructuredData from "@/components/seo/StructuredData";
+
 import AboutHero from "@/components/about/AboutHero";
 import AboutStory from "@/components/about/AboutStory";
 import AboutServices from "@/components/about/AboutServices";
@@ -36,6 +39,22 @@ import AboutCTA from "@/components/about/AboutCTA";
 export default function About() {
   return (
     <main className="bg-slate-50">
+
+        <SEO
+            title="Home"
+            description="Discover hotels, homestays, cab services and food packages across India with TravelMate."
+            keywords={[
+                "TravelMate",
+                "Hotels",
+                "Homestays",
+                "Travel Booking",
+                "Cab Services",
+                "Food Packages",
+                "India Tourism",
+            ]}
+            canonical="/"
+        />
+        
       {/* ======================================
           Hero Section
       ======================================= */}

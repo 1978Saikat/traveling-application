@@ -7,12 +7,29 @@
 
 ========================================================== */
 
+import SEO from "@/components/seo/SEO";
+import StructuredData from "@/components/seo/StructuredData";
+
 import Container from "@/components/common/Container";
 import { privacyPolicy } from "@/data/privacy-policy";
 
 export default function PrivacyPolicy() {
   return (
     <main className="bg-slate-50 py-16">
+      <SEO
+        title="Home"
+        description="Discover hotels, homestays, cab services and food packages across India with TravelMate."
+        keywords={[
+          "TravelMate",
+          "Hotels",
+          "Homestays",
+          "Travel Booking",
+          "Cab Services",
+          "Food Packages",
+          "India Tourism",
+        ]}
+        canonical="/"
+      />
       <Container>
         <div
           className="

@@ -1,3 +1,6 @@
+import SEO from "@/components/seo/SEO";
+import StructuredData from "@/components/seo/StructuredData";
+
 import { useState } from "react";
 
 import Container from "@/components/common/Container";
@@ -36,6 +39,20 @@ export default function Search() {
   return (
     <main className="bg-slate-50 py-8 lg:py-10">
       <Container>
+        <SEO
+          title="Home"
+          description="Discover hotels, homestays, cab services and food packages across India with TravelMate."
+          keywords={[
+            "TravelMate",
+            "Hotels",
+            "Homestays",
+            "Travel Booking",
+            "Cab Services",
+            "Food Packages",
+            "India Tourism",
+          ]}
+          canonical="/"
+        />
         {/* Search Summary */}
         <SearchHeader />
 

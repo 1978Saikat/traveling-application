@@ -14,6 +14,9 @@
    5. Testimonials
 ============================================================ */
 
+import SEO from "@/components/seo/SEO";
+import StructuredData from "@/components/seo/StructuredData";
+
 import Hero from "../../components/home/Hero";
 import FeaturedDestinations from "../../components/home/FeaturedDestinations";
 import OfferBanner from "../../components/home/OfferBanner";
@@ -23,6 +26,23 @@ import Testimonials from "../../components/home/Testimonials";
 export default function Home() {
   return (
     <>
+      <SEO
+        title="Home"
+        description="Discover hotels, homestays, cab services and food packages across India with TravelMate."
+        keywords={[
+          "TravelMate",
+          "Hotels",
+          "Homestays",
+          "Travel Booking",
+          "Cab Services",
+          "Food Packages",
+          "India Tourism",
+        ]}
+        canonical="/"
+      />
+
+      <StructuredData />
+
       <Hero />
 
       <FeaturedDestinations />
