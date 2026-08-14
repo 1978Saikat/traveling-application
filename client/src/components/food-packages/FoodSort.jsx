@@ -3,69 +3,85 @@
 
    Purpose:
    --------
-   Sorting controls for Food Packages.
+   Provides sorting controls for Food Packages.
 
-   Displays:
-   • Result count
-   • Sort options
+   Responsibilities:
+   • Display total result count
+   • Display sorting options
+   • Notify parent when sorting changes
 
-   Future Backend:
+   Parent:
+   --------
+   FoodPackages.jsx
+
+   Communication:
    ---------------
-   Sorting can later be handled by the
-   Food Packages API / MongoDB.
+   onSortChange(sortValue)
+
+   Important:
+   ----------
+   This component does NOT sort the package data itself.
+   FoodPackages.jsx owns the sorting logic.
 
 ========================================================== */
 
-import { FaArrowDownWideShort } from "react-icons/fa6";
+import { FaArrowDownWideShort, FaStar } from "react-icons/fa6";
+
+/* ==========================================================
+   Sort Options
+========================================================== */
+
+const SORT_OPTIONS = [
+  {
+    value: "recommended",
+    label: "Recommended",
+  },
+  {
+    value: "price-low",
+    label: "Price: Low to High",
+  },
+  {
+    value: "price-high",
+    label: "Price: High to Low",
+  },
+  {
+    value: "rating",
+    label: "Highest Rated",
+  },
+  {
+    value: "popular",
+    label: "Most Popular",
+  },
+  {
+    value: "duration-short",
+    label: "Shortest Duration",
+  },
+  {
+    value: "duration-long",
+    label: "Longest Duration",
+  },
+];
+
+/* ==========================================================
+   FoodSort Component
+========================================================== */
 
 export default function FoodSort({
   totalResults = 0,
   sortBy = "recommended",
   onSortChange,
 }) {
-  const sortOptions = [
-    {
-      value: "recommended",
-      label: "Recommended",
-    },
-    {
-      value: "price-low",
-      label: "Price: Low to High",
-    },
-    {
-      value: "price-high",
-      label: "Price: High to Low",
-    },
-    {
-      value: "rating",
-      label: "Customer Rating",
-    },
-    {
-      value: "popular",
-      label: "Most Popular",
-    },
-    {
-      value: "duration-short",
-      label: "Shortest Experience",
-    },
-    {
-      value: "duration-long",
-      label: "Longest Experience",
-    },
-    // {
-    //   value: "newest",
-    //   label: "Newest Added",
-    // },
-  ];
+  function handleChange(event) {
+    onSortChange?.(event.target.value);
+  }
 
   return (
     <div
       className="
-        mb-8
+        mb-6
 
         flex
         flex-col
-
         gap-4
 
         rounded-2xl
@@ -75,45 +91,42 @@ export default function FoodSort({
 
         bg-white
 
-        p-5
+        p-4
 
-        shadow-sm
-
-        md:flex-row
-        md:items-center
-        md:justify-between
+        sm:flex-row
+        sm:items-center
+        sm:justify-between
       "
     >
-      {/* ======================================
-          Result Information
-      ======================================= */}
+      {/* ==================================================
+          Results Information
+      ================================================== */}
 
       <div>
-        <h2
+        <p
           className="
-            text-2xl
+            text-sm
+            text-slate-500
+          "
+        >
+          Showing
+        </p>
+
+        <p
+          className="
+            text-lg
             font-bold
 
             text-slate-900
           "
         >
-          Food Experiences
-        </h2>
-
-        <p
-          className="
-            mt-1
-
-            text-slate-500
-          "
-        >
-          {totalResults} food packages found
+          {totalResults} {totalResults === 1 ? "Food Package" : "Food Packages"}
         </p>
       </div>
 
-      {/* ======================================
-          Sort
-      ======================================= */}
+      {/* ==================================================
+          Sort Control
+      ================================================== */}
 
       <div
         className="
@@ -122,55 +135,47 @@ export default function FoodSort({
           gap-3
         "
       >
-        <FaArrowDownWideShort
-          className="
-            text-xl
-
-            text-orange-600
-          "
-          aria-hidden="true"
-        />
-
         <label
           htmlFor="food-sort"
           className="
-            whitespace-nowrap
-
             font-medium
 
             text-slate-700
           "
         >
-          Sort By
+          <FaArrowDownWideShort
+            className="
+              text-xl
+              text-orange-600
+            "
+          />
         </label>
 
         <select
           id="food-sort"
           value={sortBy}
-          onChange={(event) => onSortChange?.(event.target.value)}
+          onChange={handleChange}
           className="
             rounded-xl
 
             border
-            border-slate-300
+            border-orange-500
 
             bg-white
 
             px-4
             py-3
 
-            text-slate-700
-
             outline-none
 
             transition
 
-            focus:border-orange-500
-            focus:ring-2
-            focus:ring-orange-100
+            focus:border-orange-600
+
+            w-full
           "
         >
-          {sortOptions.map((option) => (
+          {SORT_OPTIONS.map((option) => (
             <option key={option.value} value={option.value}>
               {option.label}
             </option>

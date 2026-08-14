@@ -78,7 +78,7 @@ export default function HotelGrid({ hotels = [] }) {
 
           md:grid-cols-2
 
-          xl:grid-cols-3
+          xl:grid-cols-2
         "
       >
         {hotels.map((hotel) => (

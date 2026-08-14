@@ -1,38 +1,36 @@
-/* ==========================================================
-   CanonicalUrl.jsx
-
-   Purpose:
-   --------
-   Builds a clean canonical URL for any page.
-
-   Used By:
-   --------
-   • SEO.jsx
-   • Future Dynamic Pages
-
-   Benefits:
-   ---------
-   • Centralized Canonical Logic
-   • Prevents Duplicate Canonical URLs
-   • Backend Ready
-   • Easy Maintenance
-
-========================================================== */
-
+import { useEffect } from "react";
 import { siteSEO } from "@/data/seo";
 
 /* ==========================================================
-   Build Canonical URL
+   CanonicalUrl
 ========================================================== */
 
-export default function CanonicalUrl(path = "") {
-  // Remove duplicate slashes
-  const cleanPath = path.replace(/^\/+/, "");
+export default function CanonicalUrl({ url = "" }) {
+  useEffect(() => {
+    const canonicalUrl = url.startsWith("http")
+      ? url
+      : `${siteSEO.siteUrl}/${url.replace(/^\/+/, "")}`;
 
-  // Home page
-  if (!cleanPath) {
-    return siteSEO.siteUrl;
-  }
+    let canonical = document.querySelector('link[rel="canonical"]');
 
-  return `${siteSEO.siteUrl}/${cleanPath}`;
+    if (!canonical) {
+      canonical = document.createElement("link");
+
+      canonical.setAttribute("rel", "canonical");
+
+      document.head.appendChild(canonical);
+    }
+
+    canonical.setAttribute("href", canonicalUrl);
+
+    return () => {
+      /*
+       * Do not remove the canonical element here.
+       *
+       * The next route can reuse/update it.
+       */
+    };
+  }, [url]);
+
+  return null;
 }

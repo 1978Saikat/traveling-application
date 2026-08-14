@@ -106,7 +106,7 @@ export default function FoodSearch({ onSearch }) {
       className="
         bg-white
 
-        py-16
+        py-10
       "
     >
       <div

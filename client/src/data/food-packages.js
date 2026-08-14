@@ -23,6 +23,14 @@
    Hotel and Homestay booking remain the core booking flow.
 ========================================================== */
 
+import authenticBengali from "@/assets/images/food/authentic-bengali-food.jpg"  
+import northIndianThali from "@/assets/images/food/north-indian-thali.jpg"  
+import rajasthaniDining from "@/assets/images/food/rajasthani-dining.jpg"  
+import southIndianBreakfast from "@/assets/images/food/south-indian-breakfast.jpg"
+import goanSeafood from "@/assets/images/food/goan-seafood.jpg"
+import mughlaiDinner from "@/assets/images/food/mughlai-dinner.jpg"
+import sikkimeseFood from "@/assets/images/food/sikkimese-food.jpg"
+import keralaSadya from "@/assets/images/food/kerala-sadya.jpg"
 
 /* ==========================================================
    Food Packages
@@ -39,12 +47,10 @@ const foodPackages = [
         destination: "Kolkata, West Bengal",
 
         image:
-            "/images/food/bengali-food.jpg",
+            authenticBengali,
 
         gallery: [
-            "/images/food/bengali-food-1.jpg",
-            "/images/food/bengali-food-2.jpg",
-            "/images/food/bengali-food-3.jpg",
+            authenticBengali,
         ],
 
         cuisine: "Bengali",
@@ -106,12 +112,10 @@ const foodPackages = [
         destination: "New Delhi, Delhi",
 
         image:
-            "/images/food/north-indian-thali.jpg",
+            northIndianThali,
 
         gallery: [
-            "/images/food/north-indian-thali-1.jpg",
-            "/images/food/north-indian-thali-2.jpg",
-            "/images/food/north-indian-thali-3.jpg",
+            northIndianThali,
         ],
 
         cuisine: "North Indian",
@@ -174,12 +178,10 @@ const foodPackages = [
         destination: "Jaipur, Rajasthan",
 
         image:
-            "/images/food/rajasthani-dining.jpg",
+            rajasthaniDining,
 
         gallery: [
-            "/images/food/rajasthani-dining-1.jpg",
-            "/images/food/rajasthani-dining-2.jpg",
-            "/images/food/rajasthani-dining-3.jpg",
+            rajasthaniDining,
         ],
 
         cuisine: "Rajasthani",
@@ -241,12 +243,10 @@ const foodPackages = [
         destination: "Chennai, Tamil Nadu",
 
         image:
-            "/images/food/south-indian-breakfast.jpg",
+            southIndianBreakfast,
 
         gallery: [
-            "/images/food/south-indian-breakfast-1.jpg",
-            "/images/food/south-indian-breakfast-2.jpg",
-            "/images/food/south-indian-breakfast-3.jpg",
+            southIndianBreakfast,
         ],
 
         cuisine: "South Indian",
@@ -309,12 +309,10 @@ const foodPackages = [
         destination: "Goa",
 
         image:
-            "/images/food/goan-seafood.jpg",
+            goanSeafood,
 
         gallery: [
-            "/images/food/goan-seafood-1.jpg",
-            "/images/food/goan-seafood-2.jpg",
-            "/images/food/goan-seafood-3.jpg",
+            goanSeafood,
         ],
 
         cuisine: "Goan",
@@ -376,12 +374,10 @@ const foodPackages = [
         destination: "New Delhi, Delhi",
 
         image:
-            "/images/food/mughlai-dinner.jpg",
+            mughlaiDinner,
 
         gallery: [
-            "/images/food/mughlai-dinner-1.jpg",
-            "/images/food/mughlai-dinner-2.jpg",
-            "/images/food/mughlai-dinner-3.jpg",
+            mughlaiDinner,
         ],
 
         cuisine: "Mughlai",
@@ -443,12 +439,10 @@ const foodPackages = [
         destination: "Gangtok, Sikkim",
 
         image:
-            "/images/food/sikkimese-food.jpg",
+            sikkimeseFood,
 
         gallery: [
-            "/images/food/sikkimese-food-1.jpg",
-            "/images/food/sikkimese-food-2.jpg",
-            "/images/food/sikkimese-food-3.jpg",
+            sikkimeseFood,
         ],
 
         cuisine: "Sikkimese",
@@ -510,12 +504,10 @@ const foodPackages = [
         destination: "Kochi, Kerala",
 
         image:
-            "/images/food/kerala-sadya.jpg",
+            keralaSadya,
 
         gallery: [
-            "/images/food/kerala-sadya-1.jpg",
-            "/images/food/kerala-sadya-2.jpg",
-            "/images/food/kerala-sadya-3.jpg",
+            keralaSadya,
         ],
 
         cuisine: "Kerala",

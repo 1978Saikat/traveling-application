@@ -1,34 +1,3 @@
-/* ==========================================================
-   Booking.jsx
-
-   Purpose:
-   --------
-   This is the main Booking Page.
-
-   Responsibilities:
-   -----------------
-   • Display Breadcrumb
-   • Display Booking Progress
-   • Show Guest Information Form
-   • Show Food Add-ons
-   • Show Cab Booking
-   • Show Special Requests
-   • Display Booking Summary
-   • Display Price Breakdown
-   • Display Coupon Section
-   • Display Payment Button
-
-   Note:
-   -----
-   This page only manages the layout.
-
-   Every section is built as an independent component,
-   making the project scalable and easy to maintain.
-
-========================================================== */
-
-import Breadcrumb from "@/components/common/Breadcrumb";
-
 import BookingProgress from "@/components/booking/BookingProgress";
 import GuestDetailsForm from "@/components/booking/GuestDetailsForm";
 import FoodAddons from "@/components/booking/FoodAddons";
@@ -41,24 +10,55 @@ import CouponCard from "@/components/booking/CouponCard";
 import PaymentButton from "@/components/booking/PaymentButton";
 import HelpfulInformation from "@/components/booking/HelpfulInformation";
 
+import Breadcrumbs from "@/components/seo/Breadcrumbs";
 
 export default function Booking() {
+  /*
+  ==========================================================
+  BREADCRUMBS
+  ==========================================================
+  */
+
+  const breadcrumbs = [
+    {
+      name: "Home",
+      url: "/",
+    },
+    {
+      name: "Booking",
+      url: "/booking",
+    },
+  ];
+
   return (
     <>
-      {/* ======================================================
-          Breadcrumb
-      ======================================================= */}
+      {/* ==================================================
+          BREADCRUMB
+      ================================================== */}
 
-      <Breadcrumb />
+      <section className="border-b border-gray-200 bg-white">
+        <div
+          className="
+            mx-auto
+            max-w-7xl
+            px-4
+            py-4
+            sm:px-6
+            lg:px-8
+          "
+        >
+          <Breadcrumbs items={breadcrumbs} />
+        </div>
+      </section>
 
-      {/* ======================================================
-          Booking Page
-      ======================================================= */}
+      {/* ==================================================
+          BOOKING PAGE
+      ================================================== */}
 
       <section
         className="
           bg-slate-50
-          py-4
+          py-8
           md:py-12
         "
       >
@@ -66,67 +66,47 @@ export default function Booking() {
           className="
             mx-auto
             max-w-7xl
-
             px-4
             sm:px-6
             lg:px-8
           "
         >
           {/* ==============================================
-              Page Heading
+              PAGE HEADING
           ============================================== */}
 
-          <div className="mb-5 md:mb-10">
+          <div className="mb-8 md:mb-10">
             <h1
               className="
                 text-2xl
-                md:text-4xl
                 font-bold
                 text-slate-900
+                md:text-4xl
               "
             >
               Complete Your Booking
             </h1>
 
-            <p
-              className="
-                mt-3
-                text-gray-600
-              "
-            >
+            <p className="mt-3 text-gray-600">
               Just a few more details and your dream vacation will be confirmed.
             </p>
           </div>
 
           {/* ==============================================
-              Booking Progress
+              BOOKING PROGRESS
           ============================================== */}
 
           <BookingProgress />
 
           {/* ==============================================
-              Main Booking Layout
-
-              Desktop:
-              ----------
-              Left  = Forms
-
-              Right = Booking Summary
-
-              Mobile:
-              ---------
-              Single Column
+              MAIN BOOKING LAYOUT
           ============================================== */}
 
           <div
             className="
-              mt-5
-              md:mt-10
-
+              mt-8
               grid
-              gap-4
-              md:gap-8
-
+              gap-8
               lg:grid-cols-[2fr_1fr]
             "
           >
@@ -134,11 +114,7 @@ export default function Booking() {
                 LEFT COLUMN
             ========================================== */}
 
-            <div
-              className="
-                space-y-8
-              "
-            >
+            <div className="space-y-8">
               <GuestDetailsForm />
 
               <FoodAddons />
@@ -152,18 +128,15 @@ export default function Booking() {
 
             {/* ==========================================
                 RIGHT COLUMN
-
-                Sticky Sidebar
+                STICKY BOOKING SUMMARY
             ========================================== */}
 
             <aside
               className="
+                h-fit
                 space-y-6
-
                 lg:sticky
                 lg:top-24
-
-                h-fit
               "
             >
               <BookingSummary />

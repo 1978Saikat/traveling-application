@@ -41,7 +41,7 @@ export default function HotelPagination({
   }
 
   return (
-    <section className="py-16">
+    <section>
       <div
         className="
           flex

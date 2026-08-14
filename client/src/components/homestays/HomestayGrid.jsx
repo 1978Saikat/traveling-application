@@ -103,7 +103,7 @@ export default function HomestayGrid({ homestays = [] }) {
 
           md:grid-cols-2
 
-          xl:grid-cols-3
+          xl:grid-cols-2
         "
       >
         {homestays.map((homestay) => (

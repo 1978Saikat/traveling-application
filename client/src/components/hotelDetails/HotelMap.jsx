@@ -5,14 +5,152 @@ import {
   FaArrowUpRightFromSquare,
 } from "react-icons/fa6";
 
-export default function HotelMap({ map }) {
+/*
+============================================================
+HotelMap.jsx
+
+PURPOSE
+------------------------------------------------------------
+Displays the selected hotel's location, Google Map, address,
+and nearby landmarks.
+
+DATA SOURCE
+------------------------------------------------------------
+The hotel object comes from:
+
+    src/data/hotels.js
+
+The component receives the complete selected hotel:
+
+    <HotelMap hotel={hotel} />
+
+The map information is then read from:
+
+    hotel.map
+
+EXPECTED DATA STRUCTURE
+------------------------------------------------------------
+
+map: {
+  hotelName: "The Himalayan Retreat",
+
+  address: "Mall Road, Darjeeling...",
+
+  latitude: 27.041,
+
+  longitude: 88.266,
+
+  googleMapUrl: "https://maps.google.com/",
+
+  nearby: [
+    {
+      title: "Mall Road",
+      distance: "350 m",
+      time: "5 min walk",
+    },
+  ],
+}
+
+IMPORTANT
+------------------------------------------------------------
+We do NOT maintain a separate map data file.
+
+The selected hotel remains the single source of truth.
+============================================================
+*/
+
+export default function HotelMap({ hotel }) {
+  /*
+  ==========================================================
+  SAFETY CHECK
+  ----------------------------------------------------------
+  If the hotel object does not exist, there is nothing
+  for this component to display.
+  ==========================================================
+  */
+
+  if (!hotel) return null;
+
+  /*
+  ==========================================================
+  MAP DATA
+  ----------------------------------------------------------
+  Read the map object from the selected hotel.
+
+  If the hotel does not contain map information, we do not
+  render the map section.
+  ==========================================================
+  */
+
+  const map = hotel.map;
+
   if (!map) return null;
 
-  const embedMap = `https://maps.google.com/maps?q=${map.latitude},${map.longitude}&z=15&output=embed`;
+  /*
+  ==========================================================
+  NEARBY LANDMARKS
+  ----------------------------------------------------------
+  Use an empty array as the fallback so .map() is always
+  safe even if nearby data is not available.
+  ==========================================================
+  */
+
+  const nearbyPlaces = map.nearby ?? [];
+
+  /*
+  ==========================================================
+  GOOGLE MAP EMBED URL
+  ----------------------------------------------------------
+  The latitude and longitude come directly from the selected
+  hotel's map data.
+
+  Example:
+
+  https://maps.google.com/maps?q=27.041,88.266&z=15&output=embed
+
+  This allows the map to automatically change when the user
+  opens another hotel.
+  ==========================================================
+  */
+
+  const hasCoordinates =
+    typeof map.latitude === "number" && typeof map.longitude === "number";
+
+  const embedMap = hasCoordinates
+    ? `https://maps.google.com/maps?q=${map.latitude},${map.longitude}&z=15&output=embed`
+    : null;
+
+  /*
+  ==========================================================
+  HOTEL NAME
+  ----------------------------------------------------------
+  Prefer the main hotel.name because it is the primary
+  source for the selected hotel.
+
+  map.hotelName is kept as a fallback because it exists in
+  our current data structure.
+  ==========================================================
+  */
+
+  const hotelName = hotel.name || map.hotelName || "Hotel Location";
+
+  /*
+  ==========================================================
+  GOOGLE MAP LINK
+  ----------------------------------------------------------
+  Use the hotel's configured Google Maps URL.
+
+  If no URL is available, the button will not be displayed.
+  ==========================================================
+  */
+
+  const googleMapUrl = map.googleMapUrl || null;
 
   return (
-    <section className="rounded-3xl border border-gray-200 bg-white p-6 shadow-sm md:p-8">
-      {/* Heading */}
+    <section>
+      {/* ==================================================
+          SECTION HEADING
+      ================================================== */}
 
       <div className="mb-10">
         <h2 className="text-3xl font-bold text-slate-900">Location</h2>
@@ -22,73 +160,199 @@ export default function HotelMap({ map }) {
         </p>
       </div>
 
-      <div className="grid gap-8 lg:grid-row-[1fr_420px]">
-        {/* Google Map */}
+      {/* ==================================================
+          MAIN LOCATION LAYOUT
 
-        <div className="overflow-hidden rounded-3xl border border-gray-200">
-          <iframe
-            title={map.hotelName}
-            src={embedMap}
-            loading="lazy"
-            allowFullScreen
-            referrerPolicy="no-referrer-when-downgrade"
-            className="h-[250px] w-full md:h-[250px]"
-          />
+          Desktop:
+          -----------------------------------------------
+          Left  : Google Map
+          Right : Address + Nearby Landmarks
+
+          Mobile:
+          -----------------------------------------------
+          Map
+          Address
+          Nearby Landmarks
+      ================================================== */}
+
+      <div
+        className="
+          grid
+          gap-8
+
+          lg:grid-cols-[minmax(0,1fr)_420px]
+        "
+      >
+        {/* =================================================
+            GOOGLE MAP
+        ================================================= */}
+
+        <div
+          className="
+            overflow-hidden
+            rounded-3xl
+            border
+            border-gray-200
+            bg-slate-50
+          "
+        >
+          {embedMap ? (
+            <iframe
+              title={`${hotelName} location map`}
+              src={embedMap}
+              loading="lazy"
+              allowFullScreen
+              referrerPolicy="no-referrer-when-downgrade"
+              className="
+                h-[300px]
+                w-full
+
+                md:h-[400px]
+
+                lg:h-full
+                lg:min-h-[500px]
+              "
+            />
+          ) : (
+            /*
+            --------------------------------------------------
+            EMPTY MAP STATE
+            --------------------------------------------------
+            Displayed if latitude/longitude are unavailable.
+            */
+
+            <div
+              className="
+                flex
+                min-h-[300px]
+                items-center
+                justify-center
+
+                p-6
+
+                text-center
+
+                md:min-h-[400px]
+              "
+            >
+              <div>
+                <FaMapLocationDot className="mx-auto text-4xl text-sky-600" />
+
+                <p className="mt-4 font-semibold text-slate-900">
+                  Map location unavailable
+                </p>
+
+                <p className="mt-2 text-sm text-gray-500">
+                  Location coordinates are not available for this property.
+                </p>
+              </div>
+            </div>
+          )}
         </div>
 
-        {/* Right Panel */}
+        {/* =================================================
+            RIGHT INFORMATION PANEL
+        ================================================= */}
 
         <div className="space-y-6">
-          {/* Address */}
+          {/* ===============================================
+              HOTEL ADDRESS
+          =============================================== */}
 
-          <div className="rounded-3xl bg-slate-50 p-6">
+          <div
+            className="
+              rounded-3xl
+              bg-slate-50
+              p-6
+            "
+          >
             <div className="flex items-start gap-4">
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-sky-100 text-sky-600">
+              {/* Location Icon */}
+
+              <div
+                className="
+                  flex
+                  h-12
+                  w-12
+                  shrink-0
+                  items-center
+                  justify-center
+
+                  rounded-xl
+
+                  bg-sky-100
+                  text-sky-600
+                "
+              >
                 <FaLocationDot />
               </div>
 
+              {/* Hotel Location Information */}
+
               <div>
                 <h3 className="text-xl font-bold text-slate-900">
-                  {map.hotelName}
+                  {hotelName}
                 </h3>
 
-                <p className="mt-3 leading-7 text-gray-600">{map.address}</p>
+                {map.address && (
+                  <p className="mt-3 leading-7 text-gray-600">{map.address}</p>
+                )}
               </div>
             </div>
 
-            <a
-              href={map.googleMapUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="
-                mt-6
-                inline-flex
-                items-center
-                gap-2
+            {/* =============================================
+                OPEN GOOGLE MAPS BUTTON
 
-                rounded-xl
+                Only display this button when a valid
+                Google Maps URL exists.
+            ============================================= */}
 
-                bg-sky-600
+            {googleMapUrl && (
+              <a
+                href={googleMapUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="
+                  mt-6
+                  inline-flex
+                  items-center
+                  gap-2
 
-                px-5
-                py-3
+                  rounded-xl
 
-                font-semibold
-                text-white
+                  bg-sky-600
 
-                transition
+                  px-5
+                  py-3
 
-                hover:bg-sky-700
-              "
-            >
-              <FaArrowUpRightFromSquare />
-              Open in Google Maps
-            </a>
+                  font-semibold
+                  text-white
+
+                  transition
+
+                  hover:bg-sky-700
+                "
+              >
+                <FaArrowUpRightFromSquare />
+                Open in Google Maps
+              </a>
+            )}
           </div>
 
-          {/* Nearby */}
+          {/* ===============================================
+              NEARBY LANDMARKS
+          =============================================== */}
 
-          <div className="rounded-3xl border border-gray-200 p-6">
+          <div
+            className="
+              rounded-3xl
+              border
+              border-gray-200
+              p-6
+            "
+          >
+            {/* Nearby Heading */}
+
             <div className="mb-6 flex items-center gap-3">
               <FaMapLocationDot className="text-xl text-sky-600" />
 
@@ -97,50 +361,120 @@ export default function HotelMap({ map }) {
               </h3>
             </div>
 
-            <div className="space-y-4 grid gap-2 grid-cols-1 md:grid-cols-2">
-              {map.nearby.map((item) => (
-                <div
-                  key={item.title}
-                  className="
-                    flex
-                    items-center
-                    sm:items-start
-                    justify-between
+            {/* =============================================
+                NO NEARBY DATA
+            ============================================= */}
 
-                    lx:flex-nowrap
-                    lg:flex-wrap
-                    flex-nowrap
-                     
-                    rounded-2xl
+            {nearbyPlaces.length === 0 ? (
+              <div
+                className="
+                  rounded-2xl
+                  border
+                  border-dashed
+                  border-gray-300
 
-                    bg-slate-50
+                  p-6
 
-                    p-4
-                    m-0
+                  text-center
+                "
+              >
+                <p className="text-sm text-gray-500">
+                  No nearby landmark information available.
+                </p>
+              </div>
+            ) : (
+              /* ===========================================
+                 NEARBY LANDMARK LIST
+              =========================================== */
 
-                    transition
+              <div
+                className="
+                  grid
+                  grid-cols-1
+                  gap-3
 
-                    hover:bg-sky-50
-                  "
-                >
-                  <div>
-                    <h4 className="font-semibold text-slate-900 sm:text-[12px] lg:text-[13px]">
-                      {item.title}
-                    </h4>
+                  md:grid-cols-2
 
-                    <p className="mt-1 text-sm text-gray-500">
-                      {item.distance}
-                    </p>
+                  lg:grid-cols-1
+                "
+              >
+                {nearbyPlaces.map((item) => (
+                  <div
+                    key={item.title}
+                    className="
+                      flex
+                      items-center
+                      justify-between
+                      gap-3
+
+                      rounded-2xl
+
+                      bg-slate-50
+
+                      p-4
+
+                      transition
+
+                      hover:bg-sky-50
+                    "
+                  >
+                    {/* ==================================
+                        LANDMARK INFORMATION
+                    ================================== */}
+
+                    <div className="min-w-0">
+                      <h4
+                        className="
+                          truncate
+                          font-semibold
+                          text-slate-900
+                        "
+                      >
+                        {item.title}
+                      </h4>
+
+                      {item.distance && (
+                        <p className="mt-1 text-sm text-gray-500">
+                          {item.distance}
+                        </p>
+                      )}
+                    </div>
+
+                    {/* ==================================
+                        TRAVEL TIME
+                    ================================== */}
+
+                    {item.time && (
+                      <div
+                        className="
+                          flex
+                          shrink-0
+                          items-center
+                          gap-2
+
+                          rounded-full
+
+                          bg-white
+
+                          px-3
+                          py-2
+
+                          text-xs
+                          font-medium
+                          text-sky-700
+
+                          shadow-sm
+                        "
+                      >
+                        <FaRoute />
+
+                        <span>{item.time}</span>
+                      </div>
+                    )}
                   </div>
-
-                  <div className="flex flex-[0_0_50%] sm:flex-[0_0_auto] items-center gap-2 rounded-full bg-white px-3 py-2 text-sm font-medium text-sky-700 shadow-sm">
-                    <FaRoute />
-
-                    {item.time}
-                  </div>
-                </div>
-              ))}
-            </div>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       </div>

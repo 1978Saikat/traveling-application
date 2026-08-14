@@ -1,46 +1,29 @@
-/* ==========================================================
-   CabServices.jsx
-
-   Purpose:
-   --------
-   Main Cab Services page.
-
-   Displays:
-   • SEO
-   • Breadcrumbs
-   • Hero
-   • Search
-   • Featured Cabs
-   • Filters
-   • Sorting
-   • Cab Grid
-   • Pagination
-   • CTA
-
-   Data Source:
-   ------------
-   src/data/cab-services.js
-
-   Future Backend:
-   ---------------
-   • MongoDB
-   • Search API
-   • Filter API
-   • Sorting API
-   • Pagination API
-
-========================================================== */
-
 import { useMemo, useState } from "react";
+
+/* ==========================================================
+   CAB DATA
+========================================================== */
 
 import cabServices from "@/data/cab-services";
 
-import { getSEO, getCanonicalUrl } from "@/data/seo";
+/* ==========================================================
+   GLOBAL SEO DATA
+========================================================== */
+
+import { siteSEO, defaultSEO } from "@/data/seo";
+
+/* ==========================================================
+   SEO COMPONENTS
+========================================================== */
 
 import SEO from "@/components/seo/SEO";
 import CanonicalUrl from "@/components/seo/CanonicalUrl";
 import StructuredData from "@/components/seo/StructuredData";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
+
+/* ==========================================================
+   CAB SERVICE COMPONENTS
+========================================================== */
 
 import CabHero from "@/components/cab-services/CabHero";
 import CabSearch from "@/components/cab-services/CabSearch";
@@ -51,69 +34,161 @@ import FeaturedCabs from "@/components/cab-services/FeaturedCabs";
 import CabPagination from "@/components/cab-services/CabPagination";
 import CabCTA from "@/components/cab-services/CabCTA";
 
+/* ==========================================================
+   CAB SERVICES PAGE
+
+   This page is responsible for:
+
+   1. SEO
+   2. Canonical URL
+   3. Breadcrumb navigation
+   4. Cab search
+   5. Featured cabs
+   6. Cab filters
+   7. Cab sorting
+   8. Cab listing
+   9. Pagination
+   10. CTA
+
+   `cab-services.js` is the current source of truth
+   for cab service listing data.
+========================================================== */
+
 export default function CabServices() {
-  /* ======================================
-      SEO
-  ======================================= */
+  /* ========================================================
+     PAGE SEO DATA
+  ======================================================== */
 
-  const seo = getSEO("cab-services");
+  const seo = {
+    title: "Cab Services in India | TravelMate",
 
-  /* ======================================
-      State
-  ======================================= */
+    description:
+      "Book reliable cab services across India with TravelMate. Choose from comfortable, affordable and premium cars for airport transfers, local travel and outstation journeys.",
+
+    keywords: [
+      ...defaultSEO.keywords,
+      "Cab Services in India",
+      "Cab Booking",
+      "Taxi Booking",
+      "Airport Cab",
+      "Outstation Cab",
+      "Luxury Cab",
+    ],
+
+    image: defaultSEO.image,
+
+    robots: defaultSEO.robots,
+  };
+
+  /* ========================================================
+     CANONICAL URL
+  ======================================================== */
+
+  const canonicalUrl = `${siteSEO.siteUrl}/cab-services`;
+
+  /* ========================================================
+     STATE
+  ======================================================== */
 
   const [sortBy, setSortBy] = useState("recommended");
 
   const [currentPage, setCurrentPage] = useState(1);
 
-  /* ======================================
-      Items Per Page
-  ======================================= */
+  /* ========================================================
+     ITEMS PER PAGE
+  ======================================================== */
 
   const itemsPerPage = 6;
 
-  /* ======================================
-      Sort Cab Services
-  ======================================= */
+  /* ========================================================
+     SORT CAB SERVICES
+  ======================================================== */
 
   const sortedCabs = useMemo(() => {
     const data = [...cabServices];
 
     switch (sortBy) {
+      /* ----------------------------------------------------
+         Price: Low to High
+      ---------------------------------------------------- */
+
       case "price-low":
-        data.sort((a, b) => a.pricing.current - b.pricing.current);
+        data.sort(
+          (a, b) => (a.pricing?.current ?? 0) - (b.pricing?.current ?? 0),
+        );
+
         break;
+
+      /* ----------------------------------------------------
+         Price: High to Low
+      ---------------------------------------------------- */
 
       case "price-high":
-        data.sort((a, b) => b.pricing.current - a.pricing.current);
+        data.sort(
+          (a, b) => (b.pricing?.current ?? 0) - (a.pricing?.current ?? 0),
+        );
+
         break;
+
+      /* ----------------------------------------------------
+         Highest Rated
+      ---------------------------------------------------- */
 
       case "rating":
-        data.sort((a, b) => b.rating.score - a.rating.score);
+        data.sort((a, b) => (b.rating?.score ?? 0) - (a.rating?.score ?? 0));
+
         break;
 
+      /* ----------------------------------------------------
+         Most Popular
+      ---------------------------------------------------- */
+
       case "popular":
-        data.sort((a, b) => b.rating.reviews - a.rating.reviews);
+        data.sort(
+          (a, b) => (b.rating?.reviews ?? 0) - (a.rating?.reviews ?? 0),
+        );
+
         break;
+
+      /* ----------------------------------------------------
+         Availability
+      ---------------------------------------------------- */
 
       case "availability":
         data.sort((a, b) => Number(b.available) - Number(a.available));
+
         break;
 
-      case "luxury":
-        data.sort((a, b) => {
-          const luxuryTypes = ["Luxury", "Premium", "Luxury SUV"];
+      /* ----------------------------------------------------
+         Luxury
+      ---------------------------------------------------- */
 
-          return (
+      case "luxury": {
+        const luxuryTypes = ["Luxury", "Premium", "Luxury SUV"];
+
+        data.sort(
+          (a, b) =>
             Number(luxuryTypes.includes(b.vehicleType)) -
-            Number(luxuryTypes.includes(a.vehicleType))
-          );
-        });
+            Number(luxuryTypes.includes(a.vehicleType)),
+        );
+
         break;
+      }
+
+      /* ----------------------------------------------------
+         Newest
+      ---------------------------------------------------- */
 
       case "newest":
-        data.sort((a, b) => b.id - a.id);
+        data.sort((a, b) => Number(b.id) - Number(a.id));
+
         break;
+
+      /* ----------------------------------------------------
+         Recommended
+      ---------------------------------------------------- */
+
+      case "recommended":
 
       default:
         break;
@@ -122,50 +197,61 @@ export default function CabServices() {
     return data;
   }, [sortBy]);
 
-  /* ======================================
-      Pagination
-  ======================================= */
+  /* ========================================================
+     PAGINATION
+  ======================================================== */
 
-  const totalPages = Math.ceil(sortedCabs.length / itemsPerPage);
+  const totalPages = Math.max(1, Math.ceil(sortedCabs.length / itemsPerPage));
 
-  const startIndex = (currentPage - 1) * itemsPerPage;
+  const safeCurrentPage = Math.min(currentPage, totalPages);
+
+  const startIndex = (safeCurrentPage - 1) * itemsPerPage;
 
   const currentCabs = sortedCabs.slice(startIndex, startIndex + itemsPerPage);
 
-  /* ======================================
-      Sort Handler
-  ======================================= */
+  /* ========================================================
+     SORT HANDLER
+  ======================================================== */
 
   function handleSortChange(value) {
     setSortBy(value);
     setCurrentPage(1);
   }
 
-  /* ======================================
-      Page Handler
-  ======================================= */
+  /* ========================================================
+     PAGE HANDLER
+  ======================================================== */
 
   function handlePageChange(page) {
     setCurrentPage(page);
   }
 
-  /* ======================================
-      Breadcrumbs
-  ======================================= */
+  /* ========================================================
+     BREADCRUMB DATA
 
-  const breadcrumbs = [
+     Breadcrumbs.jsx expects:
+
+     {
+       name: "...",
+       url: "..."
+     }
+  ======================================================== */
+
+  const breadcrumbData = [
     {
-      label: "Home",
-      href: "/",
+      name: "Home",
+      url: "/",
     },
+
     {
-      label: "Cab Services",
+      name: "Cab Services",
+      url: "/cab-services",
     },
   ];
 
-  /* ======================================
-      Structured Data
-  ======================================= */
+  /* ========================================================
+     STRUCTURED DATA
+  ======================================================== */
 
   const structuredData = {
     "@context": "https://schema.org",
@@ -176,108 +262,139 @@ export default function CabServices() {
 
     description: seo.description,
 
-    url: getCanonicalUrl("/cab-services"),
+    url: canonicalUrl,
   };
+
+  /* ========================================================
+     RENDER
+  ======================================================== */
 
   return (
     <>
-      {/* ======================================
+      {/* ==================================================
           SEO
-      ======================================= */}
+      ================================================== */}
 
-      <SEO {...seo} />
+      <SEO
+        title={seo.title}
+        description={seo.description}
+        keywords={seo.keywords}
+        image={seo.image}
+        robots={seo.robots}
+        canonical={canonicalUrl}
+      />
 
-      <CanonicalUrl url={getCanonicalUrl("/cab-services")} />
+      <CanonicalUrl url={canonicalUrl} />
 
-      <StructuredData data={structuredData} />
+      <StructuredData type="CollectionPage" data={structuredData} />
 
-      <Breadcrumbs items={breadcrumbs} />
+      {/* ==================================================
+          BREADCRUMBS
+      ================================================== */}
 
-      {/* ======================================
-          Hero
-      ======================================= */}
+      <section className="border-b border-gray-200 bg-white">
+        <div
+          className="
+            mx-auto
+            max-w-7xl
+            px-4
+            py-4
+            sm:px-6
+            lg:px-8
+          "
+        >
+          <Breadcrumbs items={breadcrumbData} />
+        </div>
+      </section>
+
+      {/* ==================================================
+          HERO
+      ================================================== */}
 
       <CabHero />
 
-      {/* ======================================
-          Search
-      ======================================= */}
+      {/* ==================================================
+          SEARCH
+      ================================================== */}
 
       <CabSearch />
 
-      {/* ======================================
-          Featured Cabs
-      ======================================= */}
+      {/* ==================================================
+          FEATURED CABS
+      ================================================== */}
 
-      <FeaturedCabs />
+      {/* <FeaturedCabs /> */}
 
-      {/* ======================================
-          Main Listing
-      ======================================= */}
+      {/* ==================================================
+          MAIN LISTING
+      ================================================== */}
 
       <section
         className="
           bg-white
-
-          py-20
+          py-10
         "
       >
         <div
           className="
             mx-auto
-
             max-w-7xl
-
             px-6
           "
         >
           <div
             className="
               grid
-
-              gap-10
-
+              gap-8
               lg:grid-cols-4
             "
           >
-            {/* ======================================
-                Filters
-            ======================================= */}
+            {/* ==========================================
+                FILTERS
+            =========================================== */}
 
-            <aside>
+            <aside className="lg:col-span-1">
               <CabFilters />
             </aside>
 
-            {/* ======================================
-                Results
-            ======================================= */}
+            {/* ==========================================
+                RESULTS
+            =========================================== */}
 
-            <div
-              className="
-                lg:col-span-3
-              "
-            >
+            <main className="lg:col-span-3">
+              {/* ------------------------------------------
+                  SORT
+              ------------------------------------------- */}
+
               <CabSort
                 totalResults={sortedCabs.length}
                 sortBy={sortBy}
                 onSortChange={handleSortChange}
               />
 
+              {/* ------------------------------------------
+                  CAB GRID
+              ------------------------------------------- */}
+
               <CabGrid cabs={currentCabs} />
 
+              {/* ------------------------------------------
+                  PAGINATION
+              ------------------------------------------- */}
+
               <CabPagination
-                currentPage={currentPage}
+                currentPage={safeCurrentPage}
                 totalPages={totalPages}
                 onPageChange={handlePageChange}
               />
-            </div>
+            </main>
           </div>
         </div>
       </section>
 
-      {/* ======================================
+      {/* ==================================================
           CTA
-      ======================================= */}
+      ================================================== */}
 
       <CabCTA />
     </>

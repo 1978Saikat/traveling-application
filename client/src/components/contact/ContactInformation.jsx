@@ -110,6 +110,8 @@ export default function ContactInformation() {
 
                   text-xl
                   text-sky-600
+
+                  hidden  
                 "
               >
                 <Icon />

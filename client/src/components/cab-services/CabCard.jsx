@@ -25,6 +25,8 @@
 
 import { Link } from "react-router-dom";
 
+import thumbnailCab from "@/assets/images/cab-services/thumbnail.jpg";
+
 import {
   FaArrowRight,
   FaGasPump,
@@ -59,13 +61,18 @@ export default function CabCard({ cab }) {
 
         hover:-translate-y-2
         hover:shadow-xl
+
+        grid
+        grid-cols-1
+        gap-2
+        md:grid-cols-[25%_74%]
       "
     >
       {/* Image */}
 
-      <div className="relative h-72 overflow-hidden">
+      <div className="relative h-auto overflow-hidden">
         <img
-          src={cab.thumbnail}
+          src={thumbnailCab}
           alt={cab.name}
           loading="lazy"
           className="
@@ -73,11 +80,6 @@ export default function CabCard({ cab }) {
             w-full
 
             object-cover
-
-            transition-transform
-            duration-500
-
-            group-hover:scale-110
           "
         />
 
@@ -101,6 +103,8 @@ export default function CabCard({ cab }) {
               font-bold
 
               text-white
+
+              hidden
             "
           >
             Featured
@@ -134,7 +138,7 @@ export default function CabCard({ cab }) {
 
       {/* Content */}
 
-      <div className="p-6">
+      <div className="p-4">
         {/* Rating */}
 
         <div className="flex items-center justify-between">
@@ -149,10 +153,16 @@ export default function CabCard({ cab }) {
           </div>
         </div>
 
-        {/* Name */}
-
-        <h3
-          className="
+        <div
+          className="grid
+          grid-cols-1
+          gap-x-10
+          md:grid-cols-[40%_56%]"
+        >
+          <div>
+            {/* Name */}
+            <h3
+              className="
             mt-4
 
             text-2xl
@@ -160,55 +170,64 @@ export default function CabCard({ cab }) {
 
             text-slate-900
           "
-        >
-          {cab.name}
-        </h3>
+            >
+              {cab.name}
+            </h3>
 
-        {/* Location */}
+            {/* Location */}
+            <div className="mt-3 flex items-center gap-2 text-slate-600">
+              <FaLocationDot className="text-sky-600" />
 
-        <div className="mt-3 flex items-center gap-2 text-slate-600">
-          <FaLocationDot className="text-sky-600" />
-
-          <span>
-            {cab.location.city}, {cab.location.state}
-          </span>
-        </div>
-
-        {/* Description */}
-
-        <p
-          className="
-            mt-5
-
-            leading-7
-
-            text-slate-600
-          "
-        >
-          {cab.shortDescription}
-        </p>
-
-        {/* Specifications */}
-
-        <div className="mt-6 grid grid-cols-2 gap-4 text-sm text-slate-700">
-          <div className="flex items-center gap-2">
-            <FaUsers className="text-sky-600" />
-            {cab.capacity.passengers} Passengers
+              <span>
+                {cab.location.city}, {cab.location.state}
+              </span>
+            </div>
           </div>
 
-          <div className="flex items-center gap-2">
-            <FaSuitcaseRolling className="text-sky-600" />
-            {cab.capacity.luggage} Bags
-          </div>
+          <div>
+            {/* Specifications */}
+            <div
+              className="mt-4 grid
+              grid-cols-2
+              gap-x-6 gap-y-2 text-sm text-slate-700"
+            >
+              <div className="flex items-center gap-2">
+                <FaUsers className="text-sky-600" />
+                {cab.capacity.passengers} Passengers
+              </div>
 
-          <div className="flex items-center gap-2">
-            <FaGasPump className="text-sky-600" />
-            {cab.fuelType}
-          </div>
+              <div className="flex items-center gap-2">
+                <FaSuitcaseRolling className="text-sky-600" />
+                {cab.capacity.luggage} Bags
+              </div>
 
-          <div className="flex items-center gap-2">
-            <FaCarSide className="text-sky-600" />
-            {cab.transmission}
+              <div className="flex items-center gap-2">
+                <FaGasPump className="text-sky-600" />
+                {cab.fuelType} Petrol
+              </div>
+
+              <div className="flex items-center gap-2">
+                <FaCarSide className="text-sky-600" />
+                {cab.transmission} SUV
+              </div>
+
+              {/* Extra Features */}
+              <div className="mt-0 flex flex-wrap gap-4 text-sm">
+                {cab.airConditioned && (
+                  <div className="flex items-center gap-2 text-emerald-700">
+                    <FaSnowflake />
+                    Air Conditioned
+                  </div>
+                )}
+
+                {cab.driverIncluded && (
+                  <div className="flex items-center gap-2 text-emerald-700">
+                    <FaUserTie />
+                    Driver Included
+                  </div>
+                )}
+              </div>
+            </div>
           </div>
         </div>
 
@@ -237,24 +256,6 @@ export default function CabCard({ cab }) {
           ))}
         </div>
 
-        {/* Extra Features */}
-
-        <div className="mt-6 flex flex-wrap gap-4 text-sm">
-          {cab.airConditioned && (
-            <div className="flex items-center gap-2 text-emerald-700">
-              <FaSnowflake />
-              Air Conditioned
-            </div>
-          )}
-
-          {cab.driverIncluded && (
-            <div className="flex items-center gap-2 text-emerald-700">
-              <FaUserTie />
-              Driver Included
-            </div>
-          )}
-        </div>
-
         {/* Trip Types */}
 
         <div className="mt-6 flex flex-wrap gap-2">
@@ -279,6 +280,22 @@ export default function CabCard({ cab }) {
           ))}
         </div>
 
+        {/* Description */}
+        <p
+          className="
+            mt-5
+
+            leading-7
+
+            text-slate-600
+          "
+        >
+          {cab.shortDescription} Lorem ipsum dolor sit amet consectetur
+          adipisicing elit. Perferendis earum alias reiciendis ipsum sed
+          repudiandae similique voluptas! Assumenda, totam dolorem? Vero eveniet
+          voluptatem omnis voluptate asperiores natus, nostrum odio iste.
+        </p>
+
         {/* Footer */}
 
         <div
@@ -286,11 +303,18 @@ export default function CabCard({ cab }) {
             mt-8
 
             flex
+            flex-wrap
+            sm:flex-nowrap
             items-center
-            justify-between
+
+            gap-y-4
+            sm:gap-y-auto
+
+            justify-center
+            sm:justify-between
           "
         >
-          <div>
+          <div className="w-full sm:w-auto">
             <p className="text-sm text-slate-500">Starting From</p>
 
             <div className="flex items-center gap-3">
@@ -313,6 +337,9 @@ export default function CabCard({ cab }) {
               items-center
               gap-3
 
+              w-full
+              sm:w-auto
+
               rounded-xl
 
               bg-sky-600
@@ -323,6 +350,8 @@ export default function CabCard({ cab }) {
               font-semibold
 
               text-white
+
+              justify-center
 
               transition
 

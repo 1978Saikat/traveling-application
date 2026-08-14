@@ -190,25 +190,28 @@ export default function Footer() {
 
           <ul className="space-y-3 text-slate-300">
             <li>
-              <Link to="/search" className="hover:text-sky-400 transition">
+              <Link to="/hotels" className="hover:text-sky-400 transition">
                 Hotels
               </Link>
             </li>
             <li>
-              <Link
-                to="/search?type=homestay"
-                className="hover:text-sky-400 transition"
-              >
+              <Link to="/homestays" className="hover:text-sky-400 transition">
                 Homestays
               </Link>
             </li>
             <li>
-              <Link to="/booking" className="hover:text-sky-400 transition">
+              <Link
+                to="/cab-services"
+                className="hover:text-sky-400 transition"
+              >
                 Cab Services
               </Link>
             </li>
             <li>
-              <Link to="/booking" className="hover:text-sky-400 transition">
+              <Link
+                to="/food-packages"
+                className="hover:text-sky-400 transition"
+              >
                 Food Packages
               </Link>
             </li>

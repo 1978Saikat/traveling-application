@@ -35,42 +35,38 @@ import FAQPreview from "@/components/contact/FAQPreview";
 export default function Contact() {
   return (
     <main className="bg-slate-50">
-
       <SEO
         title="Home"
         description="Discover hotels, homestays, cab services and food packages across India with TravelMate."
         keywords={[
-            "TravelMate",
-            "Hotels",
-            "Homestays",
-            "Travel Booking",
-            "Cab Services",
-            "Food Packages",
-            "India Tourism",
+          "TravelMate",
+          "Hotels",
+          "Homestays",
+          "Travel Booking",
+          "Cab Services",
+          "Food Packages",
+          "India Tourism",
         ]}
         canonical="/"
       />
-
       {/* ======================================
           Hero Section
       ======================================= */}
-
       <section className="py-10 md:py-14">
         <Container>
           <ContactHero />
         </Container>
       </section>
-
       {/* ======================================
           Contact Information + Contact Form
       ======================================= */}
-
       <section className="pb-10">
         <Container>
           <div
             className="
               grid
               gap-8
+              
 
               lg:grid-cols-[420px_1fr]
             "
@@ -81,11 +77,9 @@ export default function Contact() {
           </div>
         </Container>
       </section>
-
       {/* ======================================
           Business Hours + Office Location
       ======================================= */}
-
       <section className="pb-10">
         <Container>
           <div
@@ -102,12 +96,11 @@ export default function Contact() {
           </div>
         </Container>
       </section>
-
       {/* ======================================
           FAQ Preview
       ======================================= */}
-
-      <section className="pb-16">
+      hidden
+      <section className="pb-16 hidden">
         <Container>
           <FAQPreview />
         </Container>

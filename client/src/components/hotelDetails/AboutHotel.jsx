@@ -1,119 +1,230 @@
-import { FaCircleCheck, FaHotel } from "react-icons/fa6";
-
 export default function AboutHotel({ about }) {
-  if (!about) return null;
+  /*
+  ==========================================================
+  ABOUT HOTEL COMPONENT
+  ----------------------------------------------------------
+  This component displays the hotel's detailed description
+  and the important highlights of the property.
+
+  DATA SOURCE
+  ----------------------------------------------------------
+  The information comes from:
+
+  src/data/hotels.js
+
+  Example structure:
+
+  about: {
+    title: "...",
+    description: "...",
+    highlights: [...]
+  }
+
+  IMPORTANT
+  ----------------------------------------------------------
+  FAQ data is NOT handled here.
+
+  FAQs are maintained separately as a global section/page.
+  ==========================================================
+  */
+
+  /*
+  ==========================================================
+  SAFETY CHECK
+  ----------------------------------------------------------
+  If the selected hotel does not contain an "about" object,
+  there is nothing for this component to display.
+
+  Returning null prevents React from rendering an empty
+  section.
+  ==========================================================
+  */
+
+  if (!about) {
+    return null;
+  }
+
+  /*
+  ==========================================================
+  EXTRACT ABOUT DATA
+  ----------------------------------------------------------
+  Use fallback values so the component does not break if
+  optional data is missing from a hotel record.
+  ==========================================================
+  */
+
+  const title = about.title || "About This Hotel";
+
+  const description = about.description || "";
+
+  const highlights = Array.isArray(about.highlights) ? about.highlights : [];
+
+  /*
+  ==========================================================
+  RENDER
+  ==========================================================
+  */
 
   return (
-    <section className="rounded-3xl border border-gray-200 bg-white p-6 shadow-sm md:p-8">
-      {/* Heading */}
+    <section
+      className="
+        rounded-3xl
+        border
+        border-gray-200
+        bg-white
+        p-5
+        shadow-sm
 
-      <div className="mb-8 flex gap-4">
-        <div
+        md:p-6
+        lg:p-8
+      "
+    >
+      {/* ==================================================
+          SECTION HEADING
+      ================================================== */}
+
+      <div>
+        <h2
           className="
-            flex
-            h-14
-            w-14
-            items-center
-            justify-center
-
-            rounded-2xl
-
-            bg-sky-100
-
             text-2xl
-            text-sky-600
+            font-bold
+            text-slate-900
+
+            md:text-3xl
           "
         >
-          <FaHotel />
-        </div>
+          {title}
+        </h2>
 
-        <div>
-          <h2 className="text-3xl font-bold text-slate-900">{about.title}</h2>
-
-          <p className="mt-1 text-gray-500">
-            Learn more about the property and what makes it special.
-          </p>
-        </div>
+        <div
+          className="
+            mt-4
+            h-1
+            w-16
+            rounded-full
+            bg-sky-600
+          "
+        />
       </div>
 
-      {/* Description */}
+      {/* ==================================================
+          HOTEL DESCRIPTION
+          --------------------------------------------------
+          The description is stored as one text value in the
+          merged hotels.js structure.
+      ================================================== */}
 
-      <div className="space-y-6">
-        <p className="leading-8 text-gray-600">{about.description1}</p>
+      {description && (
+        <div
+          className="
+            mt-6
+            space-y-4
+            text-base
+            leading-8
+            text-gray-600
+          "
+        >
+          <p>{description}</p>
+        </div>
+      )}
 
-        <p className="leading-8 text-gray-600">{about.description2}</p>
-      </div>
+      {/* ==================================================
+          PROPERTY HIGHLIGHTS
+          --------------------------------------------------
+          Highlights are displayed as individual items.
 
-      {/* Highlights */}
+          Example:
 
-      <div className="mt-10">
-        <h3 className="mb-6 text-2xl font-bold text-slate-900">
-          Property Highlights
-        </h3>
+          highlights: [
+            "Luxury 5-Star Property",
+            "Walking Distance from Mall Road",
+            "Panoramic Mountain Views"
+          ]
+      ================================================== */}
 
-        <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3">
-          {about.highlights.map((highlight) => (
-            <div
-              key={highlight}
-              className="
-                flex
-                items-center
-                gap-3
+      {highlights.length > 0 && (
+        <div className="mt-8">
+          <h3
+            className="
+              text-xl
+              font-semibold
+              text-slate-900
+            "
+          >
+            Property Highlights
+          </h3>
 
-                rounded-2xl
-                border
-                border-gray-200
+          <div
+            className="
+              mt-4
+              grid
+              gap-3
 
-                bg-white
-
-                py-2
-                px-4
-
-                transition
-                duration-300
-
-                hover:-translate-y-1
-                hover:border-sky-300
-                hover:shadow-md
-              "
-            >
+              sm:grid-cols-2
+            "
+          >
+            {highlights.map((highlight, index) => (
               <div
+                key={`${highlight}-${index}`}
                 className="
                   flex
-                  h-10
-                  w-10
-                  items-center
-                  justify-center
+                  items-start
+                  gap-3
 
-                  flex-[0_0_15%]
-                  xl:flex-[0_0_20%]
+                  rounded-2xl
+                  border
+                  border-gray-200
+                  bg-slate-50
 
-                  rounded-full
+                  px-4
+                  py-3
 
-                  bg-green-100
+                  transition
 
-                  text-green-600
+                  hover:border-sky-200
+                  hover:bg-sky-50
                 "
               >
-                <FaCircleCheck />
+                {/* Highlight Icon */}
+
+                <span
+                  className="
+                    mt-0.5
+                    flex
+                    h-6
+                    w-6
+                    shrink-0
+                    items-center
+                    justify-center
+
+                    rounded-full
+
+                    bg-green-100
+                    text-sm
+                    font-bold
+                    text-green-600
+                  "
+                >
+                  ✓
+                </span>
+
+                {/* Highlight Text */}
+
+                <span
+                  className="
+                    text-sm
+                    font-medium
+                    leading-6
+                    text-slate-700
+                  "
+                >
+                  {highlight}
+                </span>
               </div>
-
-              <span className="font-medium text-slate-700">{highlight}</span>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
-      </div>
-
-      {/* Bottom Note */}
-
-      <div className="mt-10 rounded-2xl bg-sky-50 p-5">
-        <p className="leading-7 text-gray-600">
-          Whether you're travelling for business, a family holiday, or a
-          romantic getaway, this property offers premium comfort, excellent
-          hospitality, and convenient access to Darjeeling's most popular
-          attractions.
-        </p>
-      </div>
+      )}
     </section>
   );
 }

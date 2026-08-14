@@ -28,7 +28,7 @@ export default function FeaturedDestinations() {
           ))}
         </div>
 
-        <div className="mt-16 text-center">
+        <div className="mt-16 text-center hidden">
           <Link
             to="/search"
             className="

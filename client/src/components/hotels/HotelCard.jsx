@@ -148,7 +148,7 @@ export default function HotelCard({ hotel }) {
           Content
       ======================================= */}
 
-      <div className="p-6">
+      <div className="p-6 flex flex-col h-[548px] sm:h-[490px]">
         {/* Rating */}
 
         <div
@@ -404,7 +404,7 @@ export default function HotelCard({ hotel }) {
 
         <div
           className="
-            mt-8
+            mt-auto
 
             flex
             items-end

@@ -3,71 +3,88 @@
 
    Purpose:
    --------
-   Displays a single food package.
+   Displays one Food Package.
 
    Displays:
    • Food image
    • Featured badge
    • Cuisine
+   • Meal type
    • Package name
    • Destination
    • Rating
    • Duration
    • Guest capacity
-   • Meal type
    • Dietary options
    • Included meals
-   • Cancellation status
-   • Pricing
-   • View Details button
+   • Price
+   • Cancellation policy
+   • Confirmation policy
 
-   SEO:
-   ----
-   Uses the package slug for the detail-page URL.
+   Parent:
+   --------
+   FoodGrid.jsx
 
+   Important:
+   ----------
+   Food is an add-on service.
+
+   This card does NOT handle:
+   • Date
+   • Time
+   • Food availability
+   • Food booking
 ========================================================== */
-
-import { Link } from "react-router-dom";
 
 import {
   FaArrowRight,
   FaBowlFood,
-  FaCalendarCheck,
+  FaCheck,
   FaClock,
-  FaLeaf,
   FaLocationDot,
   FaStar,
   FaUsers,
 } from "react-icons/fa6";
 
+/* ==========================================================
+   FoodCard Component
+========================================================== */
+
 export default function FoodCard({ food }) {
+  /* --------------------------------------------------------
+     Safety check
+  -------------------------------------------------------- */
+
   if (!food) {
     return null;
   }
 
-  const {
-    slug,
-    name,
-    destination,
-    image,
-    cuisine,
-    mealType,
-    price,
-    rating,
-    duration,
-    guests,
-    dietaryOptions = [],
-    includedMeals = [],
-    highlights = [],
-    featured,
-    freeCancellation,
-    instantConfirmation,
-  } = food;
+  /* --------------------------------------------------------
+     Extract commonly used values
+  -------------------------------------------------------- */
+
+  const currentPrice = food.price?.current ?? 0;
+
+  const originalPrice = food.price?.original ?? null;
+
+  const rating = food.rating?.score ?? 0;
+
+  const reviewCount = food.rating?.reviews ?? 0;
+
+  const dietaryOptions = food.dietaryOptions ?? [];
+
+  const includedMeals = food.includedMeals ?? [];
+
+  const highlights = food.highlights ?? [];
 
   return (
     <article
       className="
         group
+
+        flex
+        h-full
+        flex-col
 
         overflow-hidden
 
@@ -91,10 +108,20 @@ export default function FoodCard({ food }) {
           Image
       ================================================== */}
 
-      <div className="relative h-64 overflow-hidden">
+      <div
+        className="
+          relative
+
+          h-64
+
+          overflow-hidden
+
+          bg-slate-100
+        "
+      >
         <img
-          src={image}
-          alt={`${name} food experience in ${destination}`}
+          src={food.image}
+          alt={food.name}
           loading="lazy"
           className="
             h-full
@@ -109,185 +136,172 @@ export default function FoodCard({ food }) {
           "
         />
 
-        {/* Featured */}
+        {/* --------------------------------------------------
+            Featured Badge
+        -------------------------------------------------- */}
 
-        {featured && (
+        {food.featured && (
           <span
             className="
               absolute
-              left-5
-              top-5
+              left-4
+              top-4
+
+              inline-flex
+              items-center
+              gap-1.5
 
               rounded-full
 
               bg-orange-600
 
-              px-4
-              py-2
+              px-3
+              py-1.5
 
               text-xs
               font-bold
-              uppercase
-              tracking-wide
 
               text-white
 
-              shadow-lg
+              shadow-md
             "
           >
+            <FaStar />
             Featured
           </span>
         )}
 
-        {/* Cuisine */}
+        {/* --------------------------------------------------
+            Rating Badge
+        -------------------------------------------------- */}
 
-        <span
+        <div
           className="
             absolute
-            right-5
-            top-5
-
-            rounded-full
-
-            bg-white/95
-
-            px-4
-            py-2
-
-            text-sm
-            font-semibold
-
-            text-slate-900
-
-            shadow-sm
-          "
-        >
-          {cuisine}
-        </span>
-
-        {/* Meal Type */}
-
-        <span
-          className="
-            absolute
-            bottom-5
-            left-5
+            bottom-4
+            right-4
 
             inline-flex
             items-center
-            gap-2
+            gap-1
 
             rounded-full
 
-            bg-slate-950/80
+            bg-white
 
-            px-4
-            py-2
+            px-3
+            py-1.5
 
             text-sm
-            font-medium
+            font-bold
 
-            text-white
+            text-slate-900
 
-            backdrop-blur
+            shadow-md
           "
         >
-          <FaBowlFood />
+          <FaStar
+            className="
+              text-amber-500
+            "
+          />
 
-          {mealType}
-        </span>
+          {rating.toFixed(1)}
+        </div>
       </div>
 
       {/* ==================================================
           Content
       ================================================== */}
 
-      <div className="p-6">
-        {/* Rating */}
+      <div
+        className="
+          flex
+          flex-1
+          flex-col
+
+          p-5
+        "
+      >
+        {/* --------------------------------------------------
+            Cuisine + Meal Type
+        -------------------------------------------------- */}
 
         <div
           className="
-            flex
-            items-center
-            justify-between
+            mb-3
 
-            gap-4
+            flex
+            flex-wrap
+            items-center
+            gap-2
           "
         >
-          <div
+          <span
             className="
               inline-flex
               items-center
-              gap-2
+              gap-1.5
 
-              rounded-lg
+              rounded-full
 
-              bg-emerald-50
+              bg-orange-50
 
               px-3
-              py-2
+              py-1
+
+              text-xs
+              font-semibold
+
+              text-orange-700
             "
           >
-            <FaStar className="text-yellow-500" />
+            <FaBowlFood />
 
-            <span
-              className="
-                font-bold
+            {food.cuisine}
+          </span>
 
-                text-slate-900
-              "
-            >
-              {rating?.score ?? "N/A"}
-            </span>
-
-            <span
-              className="
-                text-sm
-
-                text-slate-500
-              "
-            >
-              ({rating?.reviews ?? 0})
-            </span>
-          </div>
-
-          {/* Duration */}
-
-          <div
+          <span
             className="
-              flex
-              items-center
-              gap-2
+              rounded-full
 
-              text-sm
+              bg-slate-100
+
+              px-3
+              py-1
+
+              text-xs
+              font-semibold
 
               text-slate-600
             "
           >
-            <FaClock className="text-orange-600" />
-
-            {duration}
-          </div>
+            {food.mealType}
+          </span>
         </div>
 
-        {/* Name */}
+        {/* --------------------------------------------------
+            Name
+        -------------------------------------------------- */}
 
         <h3
           className="
-            mt-5
+            line-clamp-2
 
-            text-2xl
+            text-xl
             font-bold
 
-            leading-tight
+            leading-snug
 
             text-slate-900
           "
         >
-          {name}
+          {food.name}
         </h3>
 
-        {/* Destination */}
+        {/* --------------------------------------------------
+            Destination
+        -------------------------------------------------- */}
 
         <div
           className="
@@ -297,99 +311,214 @@ export default function FoodCard({ food }) {
             items-center
             gap-2
 
-            text-slate-600
+            text-sm
+
+            text-slate-500
           "
         >
-          <FaLocationDot className="text-orange-600" />
+          <FaLocationDot
+            className="
+              shrink-0
 
-          <span>{destination}</span>
+              text-orange-600
+            "
+          />
+
+          <span>{food.destination}</span>
         </div>
 
-        {/* Guest Capacity */}
+        {/* --------------------------------------------------
+            Rating Reviews
+        -------------------------------------------------- */}
 
         <div
           className="
-            mt-4
+            mt-3
 
             flex
             items-center
             gap-2
 
             text-sm
-
-            text-slate-600
           "
         >
-          <FaUsers className="text-orange-600" />
-          {guests?.min} to {guests?.max} guests
+          <div
+            className="
+              flex
+              items-center
+              gap-1
+
+              font-semibold
+
+              text-slate-800
+            "
+          >
+            <FaStar
+              className="
+                text-amber-500
+              "
+            />
+
+            {rating.toFixed(1)}
+          </div>
+
+          <span
+            className="
+              text-slate-400
+            "
+          >
+            •
+          </span>
+
+          <span
+            className="
+              text-slate-500
+            "
+          >
+            {reviewCount.toLocaleString("en-IN")} reviews
+          </span>
         </div>
 
-        {/* ==================================================
-            Highlights
-        ================================================== */}
+        {/* --------------------------------------------------
+            Quick Information
+        -------------------------------------------------- */}
 
-        {highlights.length > 0 && (
-          <div className="mt-5">
+        <div
+          className="
+            mt-5
+
+            grid
+            grid-cols-2
+
+            gap-3
+          "
+        >
+          {/* Duration */}
+
+          <div
+            className="
+              flex
+              items-center
+              gap-2
+
+              rounded-xl
+
+              bg-slate-50
+
+              px-3
+              py-2.5
+            "
+          >
+            <FaClock
+              className="
+                shrink-0
+
+                text-orange-600
+              "
+            />
+
+            <div>
+              <p
+                className="
+                  text-[11px]
+
+                  text-slate-400
+                "
+              >
+                Duration
+              </p>
+
+              <p
+                className="
+                  text-sm
+                  font-semibold
+
+                  text-slate-700
+                "
+              >
+                {food.duration}
+              </p>
+            </div>
+          </div>
+
+          {/* Guests */}
+
+          <div
+            className="
+              flex
+              items-center
+              gap-2
+
+              rounded-xl
+
+              bg-slate-50
+
+              px-3
+              py-2.5
+            "
+          >
+            <FaUsers
+              className="
+                shrink-0
+
+                text-orange-600
+              "
+            />
+
+            <div>
+              <p
+                className="
+                  text-[11px]
+
+                  text-slate-400
+                "
+              >
+                Guests
+              </p>
+
+              <p
+                className="
+                  text-sm
+                  font-semibold
+
+                  text-slate-700
+                "
+              >
+                {formatGuestCapacity(food.guests)}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* --------------------------------------------------
+            Dietary Options
+        -------------------------------------------------- */}
+
+        {dietaryOptions.length > 0 && (
+          <div
+            className="
+              mt-5
+            "
+          >
             <p
               className="
                 mb-2
 
-                text-sm
-                font-semibold
+                text-xs
+                font-bold
+                uppercase
+                tracking-wide
 
-                text-slate-800
+                text-slate-500
               "
             >
-              Experience Highlights
+              Dietary Options
             </p>
 
-            <ul className="space-y-2">
-              {highlights.slice(0, 3).map((highlight) => (
-                <li
-                  key={highlight}
-                  className="
-                      flex
-                      items-start
-                      gap-2
-
-                      text-sm
-
-                      text-slate-600
-                    "
-                >
-                  <span
-                    className="
-                        mt-1
-
-                        h-1.5
-                        w-1.5
-
-                        shrink-0
-
-                        rounded-full
-
-                        bg-orange-500
-                      "
-                  />
-
-                  <span>{highlight}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-
-        {/* ==================================================
-            Dietary Options
-        ================================================== */}
-
-        {dietaryOptions.length > 0 && (
-          <div className="mt-5">
             <div
               className="
                 flex
                 flex-wrap
-
                 gap-2
               "
             >
@@ -399,22 +528,25 @@ export default function FoodCard({ food }) {
                   className="
                       inline-flex
                       items-center
-                      gap-1.5
+                      gap-1
 
                       rounded-full
 
-                      bg-green-50
+                      border
+                      border-emerald-100
 
-                      px-3
-                      py-1.5
+                      bg-emerald-50
+
+                      px-2.5
+                      py-1
 
                       text-xs
                       font-medium
 
-                      text-green-700
+                      text-emerald-700
                     "
                 >
-                  <FaLeaf />
+                  <FaCheck />
 
                   {option}
                 </span>
@@ -423,222 +555,257 @@ export default function FoodCard({ food }) {
           </div>
         )}
 
-        {/* ==================================================
+        {/* --------------------------------------------------
             Included Meals
-        ================================================== */}
+        -------------------------------------------------- */}
 
         {includedMeals.length > 0 && (
-          <div className="mt-5">
+          <div
+            className="
+              mt-5
+            "
+          >
             <p
               className="
                 mb-2
 
-                text-sm
-                font-semibold
+                text-xs
+                font-bold
+                uppercase
+                tracking-wide
 
-                text-slate-800
+                text-slate-500
               "
             >
               Included
             </p>
 
-            <div
+            <p
               className="
-                flex
-                flex-wrap
+                line-clamp-2
 
-                gap-2
+                text-sm
+
+                text-slate-600
               "
             >
-              {includedMeals.slice(0, 4).map((meal) => (
-                <span
-                  key={meal}
-                  className="
-                      rounded-full
+              {includedMeals.join(" • ")}
+            </p>
+          </div>
+        )}
 
-                      bg-orange-50
+        {/* --------------------------------------------------
+            Highlights
+        -------------------------------------------------- */}
 
-                      px-3
-                      py-1.5
+        {highlights.length > 0 && (
+          <div
+            className="
+              mt-4
+            "
+          >
+            <p
+              className="
+                line-clamp-2
 
-                      text-xs
-                      font-medium
+                text-sm
+                leading-relaxed
 
-                      text-orange-700
-                    "
-                >
-                  {meal}
-                </span>
-              ))}
-            </div>
+                text-slate-500
+              "
+            >
+              {highlights.slice(0, 2).join(" • ")}
+            </p>
           </div>
         )}
 
         {/* ==================================================
-            Policies
+            Bottom Section
         ================================================== */}
 
         <div
           className="
-            mt-6
-
-            flex
-            flex-wrap
-
-            gap-x-5
-            gap-y-2
-
-            text-sm
-          "
-        >
-          {freeCancellation && (
-            <span
-              className="
-                inline-flex
-                items-center
-                gap-2
-
-                text-emerald-700
-              "
-            >
-              <FaCalendarCheck />
-              Free cancellation
-            </span>
-          )}
-
-          {instantConfirmation && (
-            <span
-              className="
-                inline-flex
-                items-center
-                gap-2
-
-                text-emerald-700
-              "
-            >
-              <FaCalendarCheck />
-              Instant confirmation
-            </span>
-          )}
-        </div>
-
-        {/* ==================================================
-            Footer
-        ================================================== */}
-
-        <div
-          className="
-            mt-7
-
-            flex
-            flex-col
-
-            gap-5
-
-            border-t
-            border-slate-200
+            mt-auto
 
             pt-6
-
-            sm:flex-row
-            sm:items-end
-            sm:justify-between
           "
         >
-          {/* Price */}
+          <div
+            className="
+              mb-4
 
-          <div>
-            <p
-              className="
-                text-sm
+              flex
+              items-end
+              justify-between
+              gap-4
+            "
+          >
+            {/* Price */}
 
-                text-slate-500
-              "
-            >
-              Starting from
-            </p>
+            <div>
+              <p
+                className="
+                  text-xs
+
+                  text-slate-400
+                "
+              >
+                From
+              </p>
+
+              <div
+                className="
+                  flex
+                  items-baseline
+                  gap-2
+                "
+              >
+                <span
+                  className="
+                    text-2xl
+                    font-extrabold
+
+                    text-slate-900
+                  "
+                >
+                  ₹{currentPrice.toLocaleString("en-IN")}
+                </span>
+
+                {originalPrice && originalPrice > currentPrice && (
+                  <span
+                    className="
+                        text-sm
+
+                        text-slate-400
+
+                        line-through
+                      "
+                  >
+                    ₹{originalPrice.toLocaleString("en-IN")}
+                  </span>
+                )}
+              </div>
+
+              <p
+                className="
+                  mt-0.5
+
+                  text-xs
+
+                  text-slate-400
+                "
+              >
+                per person
+              </p>
+            </div>
+
+            {/* Policy */}
 
             <div
               className="
-                mt-1
-
-                flex
-                items-center
-                gap-3
+                text-right
               "
             >
-              <span
-                className="
-                  text-2xl
-                  font-bold
-
-                  text-slate-900
-                "
-              >
-                ₹{price?.current?.toLocaleString()}
-              </span>
-
-              {price?.original && (
-                <span
+              {food.freeCancellation && (
+                <p
                   className="
-                    text-sm
+                    text-xs
+                    font-semibold
 
-                    text-slate-400
-
-                    line-through
+                    text-emerald-600
                   "
                 >
-                  ₹{price.original.toLocaleString()}
-                </span>
+                  Free cancellation
+                </p>
+              )}
+
+              {food.instantConfirmation && (
+                <p
+                  className="
+                    mt-1
+
+                    text-xs
+                    font-semibold
+
+                    text-slate-500
+                  "
+                >
+                  Instant confirmation
+                </p>
               )}
             </div>
-
-            <p
-              className="
-                mt-1
-
-                text-xs
-
-                text-slate-500
-              "
-            >
-              {price?.unit}
-            </p>
           </div>
 
-          {/* Details */}
+          {/* ------------------------------------------------
+              Details Button
+          ------------------------------------------------- */}
 
-          <Link
-            to={`/food-packages/${slug}`}
+          <button
+            type="button"
             className="
-              inline-flex
+              flex
+              w-full
+
               items-center
               justify-center
               gap-2
 
               rounded-xl
 
-              bg-orange-600
+              border
+              border-orange-600
 
-              px-6
+              px-4
               py-3
 
-              font-semibold
+              text-sm
+              font-bold
 
-              text-white
+              text-orange-600
 
               transition
-              duration-300
 
-              hover:bg-orange-700
-              hover:shadow-lg
+              hover:bg-orange-600
+              hover:text-white
+
+              focus:outline-none
+
+              focus:ring-4
+              focus:ring-orange-100
             "
           >
-            View Details
-            <FaArrowRight />
-          </Link>
+            View Food Experience
+            <FaArrowRight
+              className="
+                transition-transform
+                duration-300
+
+                group-hover:translate-x-1
+              "
+            />
+          </button>
         </div>
       </div>
     </article>
   );
+}
+
+/* ==========================================================
+   Helper: Guest Capacity
+========================================================== */
+
+function formatGuestCapacity(guests) {
+  if (!guests) {
+    return "Not specified";
+  }
+
+  const min = guests.min ?? 1;
+
+  const max = guests.max ?? min;
+
+  if (min === max) {
+    return `${min} Guests`;
+  }
+
+  return `${min}-${max} Guests`;
 }

@@ -3,21 +3,36 @@
 
    Purpose:
    --------
-   Filters for Food Packages.
+   Provides filtering controls for Food Packages.
 
-   Displays:
-   • Price Range
+   Responsibilities:
+   • Price
    • Cuisine
    • Meal Type
    • Dietary Options
-   • Duration
+   • Experience Duration
    • Guest Capacity
    • Booking Policies
+   • Reset filters
 
-   Future Backend:
+   Parent:
+   --------
+   FoodPackages.jsx
+
+   Communication:
    ---------------
-   Filter values can later be connected to the
-   Food Packages API / MongoDB.
+   onFilterChange(updatedFilters)
+
+   Important:
+   ----------
+   This component only manages filter selections.
+
+   It does NOT:
+   • filter the package data itself
+   • sort packages
+   • paginate packages
+   • handle food booking
+   • handle date/time availability
 
 ========================================================== */
 
@@ -31,92 +46,121 @@ import {
   FaUsers,
 } from "react-icons/fa6";
 
-export default function FoodFilters({ onFilterChange }) {
-  const initialFilters = {
-    cuisines: [],
-    mealTypes: [],
-    dietaryOptions: [],
-    durations: [],
-    guestCapacity: [],
-    policies: [],
-    maxPrice: 5000,
-  };
+/* ==========================================================
+   Filter Configuration
+========================================================== */
 
-  const [filters, setFilters] = useState(initialFilters);
+/*
+ * Keeping the options outside the component prevents
+ * these arrays from being recreated on every render.
+ */
 
-  /* ======================================
-      Toggle Checkbox
-  ======================================= */
+const CUISINE_OPTIONS = [
+  "Bengali",
+  "North Indian",
+  "Rajasthani",
+  "South Indian",
+  "Goan",
+  "Mughlai",
+  "Sikkimese",
+  "Kerala",
+];
 
-  function toggleFilter(category, value) {
-    setFilters((previous) => {
-      const updatedValues = previous[category].includes(value)
-        ? previous[category].filter((item) => item !== value)
-        : [...previous[category], value];
+const MEAL_TYPE_OPTIONS = ["Breakfast", "Lunch", "Dinner", "Snacks"];
 
-      const updatedFilters = {
-        ...previous,
-        [category]: updatedValues,
-      };
+const DIETARY_OPTIONS = [
+  "Vegetarian",
+  "Non-Vegetarian",
+  "Vegetarian Options",
+  "Vegan Options",
+  "Jain Options",
+];
 
-      onFilterChange?.(updatedFilters);
+const DURATION_OPTIONS = [
+  "Under 1 Hour",
+  "1 - 2 Hours",
+  "2 - 3 Hours",
+  "3+ Hours",
+];
 
-      return updatedFilters;
-    });
-  }
+const GUEST_CAPACITY_OPTIONS = [
+  "1 - 2 Guests",
+  "3 - 4 Guests",
+  "5 - 8 Guests",
+  "9+ Guests",
+];
 
-  /* ======================================
-      Price Change
-  ======================================= */
+const POLICY_OPTIONS = ["Free Cancellation", "Instant Confirmation"];
 
-  function handlePriceChange(event) {
-    const maxPrice = Number(event.target.value);
+/* ==========================================================
+   Initial Filter State
+========================================================== */
 
-    const updatedFilters = {
-      ...filters,
-      maxPrice,
-    };
+const INITIAL_FILTERS = {
+  cuisines: [],
+  mealTypes: [],
+  dietaryOptions: [],
+  durations: [],
+  guestCapacity: [],
+  policies: [],
+  maxPrice: 5000,
+};
 
-    setFilters(updatedFilters);
+/* ==========================================================
+   Filter Section Component
+========================================================== */
 
-    onFilterChange?.(updatedFilters);
-  }
+/*
+ * Small reusable component used for each checkbox group.
+ *
+ * It keeps the main JSX easier to read and prevents
+ * repeating the same checkbox structure multiple times.
+ */
 
-  /* ======================================
-      Filter Section
-  ======================================= */
+function FilterSection({ title, category, options, icon, filters, onToggle }) {
+  return (
+    <div
+      className="
+        border-b
+        border-slate-200
 
-  function FilterSection({ title, category, options, icon }) {
-    return (
-      <div
+        pb-6
+
+        last:border-b-0
+      "
+    >
+      {/* ----------------------------------------------
+          Section Heading
+      ----------------------------------------------- */}
+
+      <h3
         className="
-          border-b
-          border-slate-200
+          mb-4
 
-          pb-6
+          flex
+          items-center
+          gap-2
+
+          text-lg
+          font-bold
+
+          text-slate-900
         "
       >
-        <h3
-          className="
-            mb-4
+        {icon}
 
-            flex
-            items-center
-            gap-2
+        {title}
+      </h3>
 
-            text-lg
-            font-bold
+      {/* ----------------------------------------------
+          Checkbox Options
+      ----------------------------------------------- */}
 
-            text-slate-900
-          "
-        >
-          {icon}
+      <div className="space-y-3">
+        {options.map((option) => {
+          const isChecked = filters[category].includes(option);
 
-          {title}
-        </h3>
-
-        <div className="space-y-3">
-          {options.map((option) => (
+          return (
             <label
               key={option}
               className="
@@ -125,13 +169,19 @@ export default function FoodFilters({ onFilterChange }) {
                 items-center
                 gap-3
 
+                text-sm
+
                 text-slate-700
+
+                transition
+
+                hover:text-slate-900
               "
             >
               <input
                 type="checkbox"
-                checked={filters[category].includes(option)}
-                onChange={() => toggleFilter(category, option)}
+                checked={isChecked}
+                onChange={() => onToggle(category, option)}
                 className="
                   h-4
                   w-4
@@ -141,26 +191,115 @@ export default function FoodFilters({ onFilterChange }) {
                   border-slate-300
 
                   accent-orange-600
+
+                  focus:ring-2
+                  focus:ring-orange-200
                 "
               />
 
               <span>{option}</span>
             </label>
-          ))}
-        </div>
+          );
+        })}
       </div>
-    );
+    </div>
+  );
+}
+
+/* ==========================================================
+   FoodFilters Component
+========================================================== */
+
+export default function FoodFilters({ onFilterChange }) {
+  const [filters, setFilters] = useState(INITIAL_FILTERS);
+
+  /* ========================================================
+     Toggle Checkbox Filter
+  ======================================================== */
+
+  function toggleFilter(category, value) {
+    setFilters((previous) => {
+      const currentValues = previous[category];
+
+      const updatedValues = currentValues.includes(value)
+        ? currentValues.filter((item) => item !== value)
+        : [...currentValues, value];
+
+      const updatedFilters = {
+        ...previous,
+
+        [category]: updatedValues,
+      };
+
+      /*
+       * Send the complete filter state
+       * to the parent component.
+       */
+
+      onFilterChange?.(updatedFilters);
+
+      return updatedFilters;
+    });
   }
 
-  /* ======================================
-      Reset
-  ======================================= */
+  /* ========================================================
+     Price Filter
+  ======================================================== */
+
+  function handlePriceChange(event) {
+    const maxPrice = Number(event.target.value);
+
+    setFilters((previous) => {
+      const updatedFilters = {
+        ...previous,
+
+        maxPrice,
+      };
+
+      /*
+       * Send the updated price filter
+       * to the parent component.
+       */
+
+      onFilterChange?.(updatedFilters);
+
+      return updatedFilters;
+    });
+  }
+
+  /* ========================================================
+     Reset Filters
+  ======================================================== */
 
   function resetFilters() {
-    setFilters(initialFilters);
+    /*
+     * Create a fresh object rather than sharing
+     * a mutable filter reference.
+     */
 
-    onFilterChange?.(initialFilters);
+    const resetState = {
+      cuisines: [],
+      mealTypes: [],
+      dietaryOptions: [],
+      durations: [],
+      guestCapacity: [],
+      policies: [],
+      maxPrice: 5000,
+    };
+
+    setFilters(resetState);
+
+    /*
+     * Tell the parent that all filters
+     * have been cleared.
+     */
+
+    onFilterChange?.(resetState);
   }
+
+  /* ========================================================
+     Render
+  ======================================================== */
 
   return (
     <aside
@@ -177,9 +316,9 @@ export default function FoodFilters({ onFilterChange }) {
         shadow-sm
       "
     >
-      {/* ======================================
+      {/* ==================================================
           Header
-      ======================================= */}
+      ================================================== */}
 
       <div
         className="
@@ -213,16 +352,25 @@ export default function FoodFilters({ onFilterChange }) {
             transition
 
             hover:text-orange-700
+
+            focus:outline-none
+
+            focus:ring-2
+            focus:ring-orange-200
           "
         >
           Reset
         </button>
       </div>
 
+      {/* ==================================================
+          Filter Groups
+      ================================================== */}
+
       <div className="space-y-8">
-        {/* ======================================
+        {/* ================================================
             Price
-        ======================================= */}
+        ================================================= */}
 
         <div
           className="
@@ -252,8 +400,11 @@ export default function FoodFilters({ onFilterChange }) {
             step="100"
             value={filters.maxPrice}
             onChange={handlePriceChange}
+            aria-label="Maximum price per person"
             className="
               w-full
+
+              cursor-pointer
 
               accent-orange-600
             "
@@ -268,99 +419,128 @@ export default function FoodFilters({ onFilterChange }) {
               justify-between
 
               text-sm
+
               text-slate-500
             "
           >
             <span>₹300</span>
 
-            <span>Up to ₹{filters.maxPrice.toLocaleString()}</span>
+            <span>₹{filters.maxPrice.toLocaleString("en-IN")}+</span>
           </div>
         </div>
 
-        {/* ======================================
+        {/* ================================================
             Cuisine
-        ======================================= */}
+        ================================================= */}
 
         <FilterSection
           title="Cuisine"
           category="cuisines"
-          icon={<FaBowlFood className="text-orange-600" />}
-          options={[
-            "Bengali",
-            "North Indian",
-            "Rajasthani",
-            "South Indian",
-            "Goan",
-            "Mughlai",
-            "Sikkimese",
-            "Kerala",
-          ]}
+          options={CUISINE_OPTIONS}
+          icon={
+            <FaBowlFood
+              className="
+                text-orange-600
+              "
+            />
+          }
+          filters={filters}
+          onToggle={toggleFilter}
         />
 
-        {/* ======================================
+        {/* ================================================
             Meal Type
-        ======================================= */}
+        ================================================= */}
 
         <FilterSection
           title="Meal Type"
           category="mealTypes"
-          icon={<FaClock className="text-orange-600" />}
-          options={["Breakfast", "Lunch", "Dinner", "Snacks"]}
+          options={MEAL_TYPE_OPTIONS}
+          icon={
+            <FaClock
+              className="
+                text-orange-600
+              "
+            />
+          }
+          filters={filters}
+          onToggle={toggleFilter}
         />
 
-        {/* ======================================
+        {/* ================================================
             Dietary Options
-        ======================================= */}
+        ================================================= */}
 
         <FilterSection
           title="Dietary Options"
           category="dietaryOptions"
-          icon={<FaLeaf className="text-orange-600" />}
-          options={[
-            "Vegetarian",
-            "Non-Vegetarian",
-            "Vegetarian Options",
-            "Vegan Options",
-            "Jain Options",
-          ]}
+          options={DIETARY_OPTIONS}
+          icon={
+            <FaLeaf
+              className="
+                text-orange-600
+              "
+            />
+          }
+          filters={filters}
+          onToggle={toggleFilter}
         />
 
-        {/* ======================================
-            Duration
-        ======================================= */}
+        {/* ================================================
+            Experience Duration
+        ================================================= */}
 
         <FilterSection
           title="Experience Duration"
           category="durations"
-          icon={<FaClock className="text-orange-600" />}
-          options={["Under 1 Hour", "1 - 2 Hours", "2 - 3 Hours", "3+ Hours"]}
+          options={DURATION_OPTIONS}
+          icon={
+            <FaClock
+              className="
+                text-orange-600
+              "
+            />
+          }
+          filters={filters}
+          onToggle={toggleFilter}
         />
 
-        {/* ======================================
+        {/* ================================================
             Guest Capacity
-        ======================================= */}
+        ================================================= */}
 
         <FilterSection
           title="Guest Capacity"
           category="guestCapacity"
-          icon={<FaUsers className="text-orange-600" />}
-          options={[
-            "1 - 2 Guests",
-            "3 - 4 Guests",
-            "5 - 8 Guests",
-            "9+ Guests",
-          ]}
+          options={GUEST_CAPACITY_OPTIONS}
+          icon={
+            <FaUsers
+              className="
+                text-orange-600
+              "
+            />
+          }
+          filters={filters}
+          onToggle={toggleFilter}
         />
 
-        {/* ======================================
-            Policies
-        ======================================= */}
+        {/* ================================================
+            Booking Policies
+        ================================================= */}
 
         <FilterSection
           title="Booking Policies"
           category="policies"
-          icon={<FaCalendarCheck className="text-orange-600" />}
-          options={["Free Cancellation", "Instant Confirmation"]}
+          options={POLICY_OPTIONS}
+          icon={
+            <FaCalendarCheck
+              className="
+                text-orange-600
+              "
+            />
+          }
+          filters={filters}
+          onToggle={toggleFilter}
         />
       </div>
     </aside>

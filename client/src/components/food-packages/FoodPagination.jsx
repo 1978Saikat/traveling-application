@@ -3,7 +3,17 @@
 
    Purpose:
    --------
-   Pagination controls for Food Packages.
+   Pagination controls for the Food Packages listing.
+
+   Responsibilities:
+   • Display previous/next controls
+   • Display page numbers
+   • Highlight the current page
+   • Notify the parent when the page changes
+
+   Parent:
+   --------
+   FoodPackages.jsx
 
    Props:
    ------
@@ -11,208 +21,328 @@
    totalPages
    onPageChange
 
-   The parent page is responsible for deciding which
-   food packages belong to the selected page.
+   Important:
+   ----------
+   This component does NOT:
+   • calculate filtered packages
+   • sort packages
+   • slice package data
+   • fetch data
+   • handle booking
 
+   FoodPackages.jsx owns the pagination data.
 ========================================================== */
 
-import { FaChevronLeft, FaChevronRight } from "react-icons/fa6";
+import { FaAngleLeft, FaAngleRight } from "react-icons/fa6";
+
+/* ==========================================================
+   Helper: Build Page Numbers
+========================================================== */
+
+/*
+ * Keeps the pagination compact when there are many pages.
+ *
+ * Example:
+ *
+ * 1 2 3 4 5
+ *
+ * or
+ *
+ * 1 ... 4 5 6 ... 10
+ */
+
+function getPageNumbers(currentPage, totalPages) {
+  /* --------------------------------------------------------
+     No need for ellipsis when there are few pages.
+  -------------------------------------------------------- */
+
+  if (totalPages <= 7) {
+    return Array.from(
+      {
+        length: totalPages,
+      },
+      (_, index) => index + 1,
+    );
+  }
+
+  const pages = [];
+
+  /* --------------------------------------------------------
+     Always show first page
+  -------------------------------------------------------- */
+
+  pages.push(1);
+
+  /* --------------------------------------------------------
+     Left ellipsis
+  -------------------------------------------------------- */
+
+  if (currentPage > 4) {
+    pages.push("left-ellipsis");
+  }
+
+  /* --------------------------------------------------------
+     Middle pages
+  -------------------------------------------------------- */
+
+  const startPage = Math.max(2, currentPage - 1);
+
+  const endPage = Math.min(totalPages - 1, currentPage + 1);
+
+  for (let page = startPage; page <= endPage; page += 1) {
+    pages.push(page);
+  }
+
+  /* --------------------------------------------------------
+     Right ellipsis
+  -------------------------------------------------------- */
+
+  if (currentPage < totalPages - 3) {
+    pages.push("right-ellipsis");
+  }
+
+  /* --------------------------------------------------------
+     Always show last page
+  -------------------------------------------------------- */
+
+  pages.push(totalPages);
+
+  return pages;
+}
+
+/* ==========================================================
+   FoodPagination Component
+========================================================== */
 
 export default function FoodPagination({
   currentPage = 1,
   totalPages = 1,
   onPageChange,
 }) {
-  /* ======================================
-      Don't render when pagination isn't
-      required
-  ======================================= */
+  /* --------------------------------------------------------
+     Normalize values
+  -------------------------------------------------------- */
 
-  if (totalPages <= 1) {
+  const safeTotalPages = Math.max(1, Number(totalPages) || 1);
+
+  const safeCurrentPage = Math.min(
+    Math.max(1, Number(currentPage) || 1),
+    safeTotalPages,
+  );
+
+  /* --------------------------------------------------------
+     Don't display pagination when only one page exists
+  -------------------------------------------------------- */
+
+  if (safeTotalPages <= 1) {
     return null;
   }
 
-  /* ======================================
-      Page Change
-  ======================================= */
+  /* --------------------------------------------------------
+     Page Numbers
+  -------------------------------------------------------- */
 
-  function handlePageChange(page) {
-    if (page < 1 || page > totalPages || page === currentPage) {
+  const pageNumbers = getPageNumbers(safeCurrentPage, safeTotalPages);
+
+  /* --------------------------------------------------------
+     Page Change
+  -------------------------------------------------------- */
+
+  function changePage(page) {
+    if (page < 1 || page > safeTotalPages || page === safeCurrentPage) {
       return;
     }
 
     onPageChange?.(page);
   }
 
-  /* ======================================
-      Generate Page Numbers
-  ======================================= */
-
-  function getPageNumbers() {
-    const pages = [];
-
-    /*
-      Keep the pagination compact when
-      there are many pages.
-    */
-
-    if (totalPages <= 5) {
-      for (let page = 1; page <= totalPages; page += 1) {
-        pages.push(page);
-      }
-
-      return pages;
-    }
-
-    pages.push(1);
-
-    if (currentPage > 3) {
-      pages.push("...");
-    }
-
-    const startPage = Math.max(2, currentPage - 1);
-
-    const endPage = Math.min(totalPages - 1, currentPage + 1);
-
-    for (let page = startPage; page <= endPage; page += 1) {
-      pages.push(page);
-    }
-
-    if (currentPage < totalPages - 2) {
-      pages.push("...");
-    }
-
-    pages.push(totalPages);
-
-    return pages;
-  }
-
-  const pageNumbers = getPageNumbers();
-
   return (
     <nav
-      aria-label="Food package pagination"
+      aria-label="Food packages pagination"
       className="
-        mt-12
+        mt-10
 
         flex
+        flex-col
         items-center
-        justify-center
+        gap-4
 
-        gap-2
+        sm:flex-row
+        sm:justify-between
       "
     >
-      {/* ======================================
-          Previous Button
-      ======================================= */}
+      {/* ==================================================
+          Page Information
+      ================================================== */}
 
-      <button
-        type="button"
-        onClick={() => handlePageChange(currentPage - 1)}
-        disabled={currentPage === 1}
-        aria-label="Go to previous page"
+      <p
         className="
-          flex
-          h-11
-          w-11
+          text-sm
 
-          items-center
-          justify-center
-
-          rounded-xl
-
-          border
-          border-slate-300
-
-          bg-white
-
-          text-slate-700
-
-          transition
-
-          hover:border-orange-500
-          hover:text-orange-600
-
-          disabled:cursor-not-allowed
-          disabled:opacity-40
-          disabled:hover:border-slate-300
-          disabled:hover:text-slate-700
+          text-slate-500
         "
       >
-        <FaChevronLeft />
-      </button>
+        Page{" "}
+        <span
+          className="
+            font-semibold
 
-      {/* ======================================
-          Page Numbers
-      ======================================= */}
+            text-slate-700
+          "
+        >
+          {safeCurrentPage}
+        </span>{" "}
+        of{" "}
+        <span
+          className="
+            font-semibold
+
+            text-slate-700
+          "
+        >
+          {safeTotalPages}
+        </span>
+      </p>
+
+      {/* ==================================================
+          Controls
+      ================================================== */}
 
       <div
         className="
           flex
           items-center
-
-          gap-2
+          gap-1.5
         "
       >
-        {pageNumbers.map((page, index) => {
-          /* Ellipsis */
+        {/* ------------------------------------------------
+            Previous
+        ------------------------------------------------- */}
 
-          if (page === "...") {
+        <button
+          type="button"
+          onClick={() => changePage(safeCurrentPage - 1)}
+          disabled={safeCurrentPage === 1}
+          aria-label="Previous page"
+          className="
+            inline-flex
+            h-10
+            w-10
+
+            items-center
+            justify-center
+
+            rounded-lg
+
+            border
+            border-slate-200
+
+            bg-white
+
+            text-slate-600
+
+            transition
+
+            hover:border-orange-300
+            hover:text-orange-600
+
+            disabled:cursor-not-allowed
+            disabled:opacity-40
+            disabled:hover:border-slate-200
+            disabled:hover:text-slate-600
+
+            focus:outline-none
+
+            focus:ring-2
+            focus:ring-orange-100
+          "
+        >
+          <FaAngleLeft />
+        </button>
+
+        {/* ------------------------------------------------
+            Page Numbers
+        ------------------------------------------------- */}
+
+        {pageNumbers.map((page) => {
+          /* --------------------------------------------
+               Ellipsis
+            --------------------------------------------- */
+
+          if (typeof page !== "number") {
             return (
               <span
-                key={`ellipsis-${index}`}
+                key={page}
+                aria-hidden="true"
                 className="
-                    flex
-                    h-11
-                    min-w-8
+                    inline-flex
+                    h-10
+                    w-8
 
                     items-center
                     justify-center
 
-                    px-1
+                    text-sm
 
                     text-slate-400
                   "
-                aria-hidden="true"
               >
                 ...
               </span>
             );
           }
 
-          /* Page Button */
+          /* --------------------------------------------
+               Page Button
+            --------------------------------------------- */
 
-          const isActive = page === currentPage;
+          const isActive = page === safeCurrentPage;
 
           return (
             <button
               key={page}
               type="button"
-              onClick={() => handlePageChange(page)}
+              onClick={() => changePage(page)}
               aria-label={`Go to page ${page}`}
               aria-current={isActive ? "page" : undefined}
               className={`
-                  flex
-                  h-11
-                  min-w-11
+                  inline-flex
+                  h-10
+                  min-w-10
 
                   items-center
                   justify-center
 
-                  rounded-xl
-
-                  border
+                  rounded-lg
 
                   px-3
 
+                  text-sm
                   font-semibold
 
                   transition
 
+                  focus:outline-none
+
+                  focus:ring-2
+                  focus:ring-orange-100
+
                   ${
                     isActive
-                      ? "border-orange-600 bg-orange-600 text-white shadow-md"
-                      : "border-slate-300 bg-white text-slate-700 hover:border-orange-500 hover:text-orange-600"
+                      ? `
+                        bg-orange-600
+                        text-white
+                        shadow-sm
+                      `
+                      : `
+                        border
+                        border-slate-200
+                        bg-white
+                        text-slate-600
+
+                        hover:border-orange-300
+                        hover:text-orange-600
+                      `
                   }
                 `}
             >
@@ -220,47 +350,52 @@ export default function FoodPagination({
             </button>
           );
         })}
+
+        {/* ------------------------------------------------
+            Next
+        ------------------------------------------------- */}
+
+        <button
+          type="button"
+          onClick={() => changePage(safeCurrentPage + 1)}
+          disabled={safeCurrentPage === safeTotalPages}
+          aria-label="Next page"
+          className="
+            inline-flex
+            h-10
+            w-10
+
+            items-center
+            justify-center
+
+            rounded-lg
+
+            border
+            border-slate-200
+
+            bg-white
+
+            text-slate-600
+
+            transition
+
+            hover:border-orange-300
+            hover:text-orange-600
+
+            disabled:cursor-not-allowed
+            disabled:opacity-40
+            disabled:hover:border-slate-200
+            disabled:hover:text-slate-600
+
+            focus:outline-none
+
+            focus:ring-2
+            focus:ring-orange-100
+          "
+        >
+          <FaAngleRight />
+        </button>
       </div>
-
-      {/* ======================================
-          Next Button
-      ======================================= */}
-
-      <button
-        type="button"
-        onClick={() => handlePageChange(currentPage + 1)}
-        disabled={currentPage === totalPages}
-        aria-label="Go to next page"
-        className="
-          flex
-          h-11
-          w-11
-
-          items-center
-          justify-center
-
-          rounded-xl
-
-          border
-          border-slate-300
-
-          bg-white
-
-          text-slate-700
-
-          transition
-
-          hover:border-orange-500
-          hover:text-orange-600
-
-          disabled:cursor-not-allowed
-          disabled:opacity-40
-          disabled:hover:border-slate-300
-          disabled:hover:text-slate-700
-        "
-      >
-        <FaChevronRight />
-      </button>
     </nav>
   );
 }

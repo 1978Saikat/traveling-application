@@ -31,6 +31,7 @@ import {
   FaUsers,
   FaTaxi,
   FaMagnifyingGlass,
+  FaRotateLeft,
 } from "react-icons/fa6";
 
 export default function CabSearch() {
@@ -61,16 +62,38 @@ export default function CabSearch() {
     // Search API
   }
 
+  /* ========================================================
+     Reset Search
+  ======================================================== */
+
+  function handleReset() {
+    setSearchData(initialSearchData);
+
+    /*
+     * Tell the parent that the search has been cleared.
+     */
+
+    onSearch?.(initialSearchData);
+  }
+
   return (
     <section
       id="cab-search"
       className="
         bg-white
 
-        py-16
+        py-10
       "
     >
-      <div className="mx-auto max-w-7xl px-6">
+      <div
+        className="
+          mx-auto
+
+          max-w-7xl
+
+          px-6
+        "
+      >
         <form
           onSubmit={handleSubmit}
           className="
@@ -81,20 +104,20 @@ export default function CabSearch() {
 
             bg-white
 
-            p-8
+            p-5
 
-            shadow-xl
+            shadow-lg
           "
         >
           <div
             className="
               grid
 
-              gap-6
+              gap-4
 
               md:grid-cols-2
 
-              xl:grid-cols-6
+              lg:grid-cols-4
             "
           >
             {/* Pickup */}
@@ -108,6 +131,7 @@ export default function CabSearch() {
                   items-center
                   gap-2
 
+                  text-sm
                   font-semibold
 
                   text-slate-700
@@ -152,6 +176,7 @@ export default function CabSearch() {
                   items-center
                   gap-2
 
+                  text-sm
                   font-semibold
 
                   text-slate-700
@@ -196,6 +221,7 @@ export default function CabSearch() {
                   items-center
                   gap-2
 
+                  text-sm
                   font-semibold
 
                   text-slate-700
@@ -239,6 +265,7 @@ export default function CabSearch() {
                   items-center
                   gap-2
 
+                  text-sm
                   font-semibold
 
                   text-slate-700
@@ -282,6 +309,7 @@ export default function CabSearch() {
                   items-center
                   gap-2
 
+                  text-sm
                   font-semibold
 
                   text-slate-700
@@ -329,6 +357,7 @@ export default function CabSearch() {
                   items-center
                   gap-2
 
+                  text-sm
                   font-semibold
 
                   text-slate-700
@@ -365,39 +394,98 @@ export default function CabSearch() {
                 ))}
               </select>
             </div>
-          </div>
 
-          {/* Search Button */}
+            {/* Search Button */}
+            <div
+              className="flex
 
-          <div className="mt-8 text-center">
-            <button
-              type="submit"
-              className="
-                inline-flex
+                items-end
+
+                gap-2
+
+                md:col-span-2
+
+                lg:col-span-1"
+            >
+              <button
+                type="submit"
+                className="
+                flex
+                min-h-12
+
+                flex-1
+
                 items-center
-                gap-3
+                justify-center
+                gap-2
 
                 rounded-xl
 
                 bg-sky-600
 
-                px-10
-                py-4
+                px-5
+                py-3
 
-                font-semibold
+                text-sm
+                font-bold
 
                 text-white
 
                 transition
-                duration-300
 
                 hover:bg-sky-700
-                hover:shadow-xl
+
+                focus:outline-none
+
+                focus:ring-4
+                focus:ring-sky-600
               "
-            >
-              <FaMagnifyingGlass />
-              Search Cabs
-            </button>
+              >
+                <FaMagnifyingGlass />
+                Search Cabs
+              </button>
+              {/* Reset */}
+
+              <button
+                type="button"
+                onClick={handleReset}
+                className="
+                    flex
+                    min-h-12
+  
+                    items-center
+                    justify-center
+  
+                    rounded-xl
+  
+                    border
+                    border-slate-300
+  
+                    px-4
+                    py-3
+  
+                    text-sm
+                    font-semibold
+  
+                    text-slate-600
+  
+                    transition
+  
+                    hover:border-sky-700
+  
+                    hover:text-sky-700
+  
+                    focus:outline-none
+  
+                    focus:ring-4
+                    focus:ring-sky-700
+                  "
+                aria-label="Reset food search"
+                title="Reset search"
+              >
+                <FaRotateLeft />
+              </button>
+            </div>
           </div>
         </form>
       </div>

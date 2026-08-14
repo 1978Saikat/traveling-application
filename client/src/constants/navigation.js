@@ -12,12 +12,12 @@ export const navigation = [
     {
         id: 3,
         name: "Homestays",
-        path: "/search",
+        path: "/homestays",
     },
     {
         id: 4,
         name: "Hotels",
-        path: "/search",
+        path: "/hotels",
     },
     {
         id: 5,

@@ -40,7 +40,7 @@ export default function FeaturedCabs() {
       className="
         bg-slate-50
 
-        py-20
+        py-10
       "
     >
       <div
@@ -187,7 +187,7 @@ export default function FeaturedCabs() {
             View All CTA
         ======================================= */}
 
-        <div className="mt-16 text-center">
+        {/* <div className="mt-16 text-center">
           <Link
             to="/cab-services"
             className="
@@ -216,7 +216,7 @@ export default function FeaturedCabs() {
             Explore All Cab Services
             <FaArrowRight />
           </Link>
-        </div>
+        </div> */}
       </div>
     </section>
   );

@@ -7,18 +7,35 @@
 
    Responsibilities:
    • SEO
-   • Hero section
-   • Food package search
+   • Breadcrumbs
+   • Food Hero
+   • Food Search
+   • Featured Food Packages
    • Filtering
    • Sorting
-   • Featured packages
-   • Food package grid
    • Pagination
-   • CTA
+   • Food Package Grid
+   • Food CTA
+
+   Important:
+   ----------
+   Food is an add-on service.
+
+   The primary booking flow of the application is
+   Hotels / Homestays.
+
+   Food packages therefore do NOT handle:
+   • Accommodation booking dates
+   • Food-specific date booking
+   • Food-specific time booking
 
 ========================================================== */
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
+
+/* ==========================================================
+   Food Components
+========================================================== */
 
 import FoodHero from "@/components/food-packages/FoodHero";
 import FoodSearch from "@/components/food-packages/FoodSearch";
@@ -29,47 +46,55 @@ import FeaturedFood from "@/components/food-packages/FeaturedFood";
 import FoodPagination from "@/components/food-packages/FoodPagination";
 import FoodCTA from "@/components/food-packages/FoodCTA";
 
+/* ==========================================================
+   Food Data
+========================================================== */
+
 import foodPackages from "@/data/food-packages";
 
-// SEO components
+/* ==========================================================
+   SEO Components
+========================================================== */
+
 import SEO from "@/components/seo/SEO";
 import CanonicalUrl from "@/components/seo/CanonicalUrl";
 import StructuredData from "@/components/seo/StructuredData";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
+
+/* ==========================================================
+   Initial Filters
+========================================================== */
+
+const INITIAL_FILTERS = {
+  cuisines: [],
+  mealTypes: [],
+  dietaryOptions: [],
+  durations: [],
+  guestCapacity: [],
+  policies: [],
+  maxPrice: 5000,
+};
+
+/* ==========================================================
+   Pagination Configuration
+========================================================== */
+
+const ITEMS_PER_PAGE = 6;
+
+/* ==========================================================
+   FoodPackages Component
+========================================================== */
 
 export default function FoodPackages() {
   /* ========================================================
      State
   ======================================================== */
 
-  const [filters, setFilters] = useState({
-    cuisines: [],
-    mealTypes: [],
-    dietaryOptions: [],
-    durations: [],
-    guestCapacity: [],
-    policies: [],
-    maxPrice: 5000,
-  });
-
-  const [searchData, setSearchData] = useState({
-    destination: "",
-    date: "",
-    time: "",
-    mealType: "Any Meal",
-    guests: 1,
-    cuisine: "Any Cuisine",
-  });
+  const [filters, setFilters] = useState(INITIAL_FILTERS);
 
   const [sortBy, setSortBy] = useState("recommended");
 
   const [currentPage, setCurrentPage] = useState(1);
-
-  /* ========================================================
-     Pagination Configuration
-  ======================================================== */
-
-  const itemsPerPage = 6;
 
   /* ========================================================
      Filtering
@@ -77,40 +102,31 @@ export default function FoodPackages() {
 
   const filteredPackages = useMemo(() => {
     return foodPackages.filter((food) => {
-      /* ------------------------------------------
-         Destination
-      ------------------------------------------ */
-      const matchesDestination =
-        !searchData.destination ||
-        food.destination
-          ?.toLowerCase()
-          .includes(searchData.destination.toLowerCase().trim());
-
-      /* ------------------------------------------
-         Price
-      ------------------------------------------ */
+      /* --------------------------------------------------
+           Price
+        -------------------------------------------------- */
 
       const matchesPrice = (food.price?.current ?? 0) <= filters.maxPrice;
 
-      /* ------------------------------------------
-         Cuisine
-      ------------------------------------------ */
+      /* --------------------------------------------------
+           Cuisine
+        -------------------------------------------------- */
 
       const matchesCuisine =
         filters.cuisines.length === 0 ||
         filters.cuisines.includes(food.cuisine);
 
-      /* ------------------------------------------
-         Meal Type
-      ------------------------------------------ */
+      /* --------------------------------------------------
+           Meal Type
+        -------------------------------------------------- */
 
       const matchesMealType =
         filters.mealTypes.length === 0 ||
         filters.mealTypes.includes(food.mealType);
 
-      /* ------------------------------------------
-         Dietary Options
-      ------------------------------------------ */
+      /* --------------------------------------------------
+           Dietary Options
+        -------------------------------------------------- */
 
       const matchesDietary =
         filters.dietaryOptions.length === 0 ||
@@ -118,9 +134,9 @@ export default function FoodPackages() {
           food.dietaryOptions?.includes(option),
         );
 
-      /* ------------------------------------------
-         Duration
-      ------------------------------------------ */
+      /* --------------------------------------------------
+           Duration
+        -------------------------------------------------- */
 
       const matchesDuration =
         filters.durations.length === 0 ||
@@ -128,9 +144,9 @@ export default function FoodPackages() {
           matchesDurationFilter(food.duration, duration),
         );
 
-      /* ------------------------------------------
-         Guest Capacity
-      ------------------------------------------ */
+      /* --------------------------------------------------
+           Guest Capacity
+        -------------------------------------------------- */
 
       const matchesGuests =
         filters.guestCapacity.length === 0 ||
@@ -138,9 +154,9 @@ export default function FoodPackages() {
           matchesGuestFilter(food.guests, capacity),
         );
 
-      /* ------------------------------------------
-         Booking Policies
-      ------------------------------------------ */
+      /* --------------------------------------------------
+           Booking Policies
+        -------------------------------------------------- */
 
       const matchesPolicies =
         filters.policies.length === 0 ||
@@ -156,9 +172,9 @@ export default function FoodPackages() {
           return true;
         });
 
-      /* ------------------------------------------
-         Final Filter Result
-      ------------------------------------------ */
+      /* --------------------------------------------------
+           Final Filter Result
+        -------------------------------------------------- */
 
       return (
         matchesPrice &&
@@ -177,48 +193,53 @@ export default function FoodPackages() {
   ======================================================== */
 
   const sortedPackages = useMemo(() => {
+    /*
+     * Create a copy so that the original
+     * foodPackages data is never mutated.
+     */
+
     const packages = [...filteredPackages];
 
     switch (sortBy) {
-      /* ------------------------------------------
+      /* ----------------------------------------------------
          Price: Low to High
-      ------------------------------------------ */
+      ---------------------------------------------------- */
 
       case "price-low":
         return packages.sort(
           (a, b) => (a.price?.current ?? 0) - (b.price?.current ?? 0),
         );
 
-      /* ------------------------------------------
+      /* ----------------------------------------------------
          Price: High to Low
-      ------------------------------------------ */
+      ---------------------------------------------------- */
 
       case "price-high":
         return packages.sort(
           (a, b) => (b.price?.current ?? 0) - (a.price?.current ?? 0),
         );
 
-      /* ------------------------------------------
+      /* ----------------------------------------------------
          Highest Rated
-      ------------------------------------------ */
+      ---------------------------------------------------- */
 
       case "rating":
         return packages.sort(
           (a, b) => (b.rating?.score ?? 0) - (a.rating?.score ?? 0),
         );
 
-      /* ------------------------------------------
+      /* ----------------------------------------------------
          Most Popular
-      ------------------------------------------ */
+      ---------------------------------------------------- */
 
       case "popular":
         return packages.sort(
           (a, b) => (b.rating?.reviews ?? 0) - (a.rating?.reviews ?? 0),
         );
 
-      /* ------------------------------------------
-         Duration: Shortest
-      ------------------------------------------ */
+      /* ----------------------------------------------------
+         Shortest Duration
+      ---------------------------------------------------- */
 
       case "duration-short":
         return packages.sort(
@@ -226,9 +247,9 @@ export default function FoodPackages() {
             getDurationMinutes(a.duration) - getDurationMinutes(b.duration),
         );
 
-      /* ------------------------------------------
-         Duration: Longest
-      ------------------------------------------ */
+      /* ----------------------------------------------------
+         Longest Duration
+      ---------------------------------------------------- */
 
       case "duration-long":
         return packages.sort(
@@ -236,11 +257,12 @@ export default function FoodPackages() {
             getDurationMinutes(b.duration) - getDurationMinutes(a.duration),
         );
 
-      /* ------------------------------------------
+      /* ----------------------------------------------------
          Recommended
-      ------------------------------------------ */
+      ---------------------------------------------------- */
 
       case "recommended":
+
       default:
         return packages;
     }
@@ -252,35 +274,22 @@ export default function FoodPackages() {
 
   const totalPages = Math.max(
     1,
-    Math.ceil(sortedPackages.length / itemsPerPage),
+    Math.ceil(sortedPackages.length / ITEMS_PER_PAGE),
   );
 
   /*
-   * If filtering reduces the number of pages,
-   * make sure the current page remains valid.
+   * Prevent the current page from becoming
+   * invalid after filtering.
    */
 
-  useEffect(() => {
-    if (currentPage > totalPages) {
-      setCurrentPage(totalPages);
-    }
-  }, [currentPage, totalPages]);
+  const safeCurrentPage = Math.min(currentPage, totalPages);
 
-  const startIndex = (currentPage - 1) * itemsPerPage;
+  const startIndex = (safeCurrentPage - 1) * ITEMS_PER_PAGE;
 
   const paginatedPackages = sortedPackages.slice(
     startIndex,
-    startIndex + itemsPerPage,
+    startIndex + ITEMS_PER_PAGE,
   );
-
-  /* ========================================================
-     Filter Handler Search
-  ======================================================== */
-
-  function handleSearch(data) {
-    setSearchData(data);
-    setCurrentPage(1);
-  }
 
   /* ========================================================
      Filter Handler
@@ -290,8 +299,8 @@ export default function FoodPackages() {
     setFilters(updatedFilters);
 
     /*
-     * Whenever filters change,
-     * return to page 1.
+     * Always return to page 1
+     * after changing filters.
      */
 
     setCurrentPage(1);
@@ -305,8 +314,8 @@ export default function FoodPackages() {
     setSortBy(value);
 
     /*
-     * Whenever sorting changes,
-     * return to page 1.
+     * Always return to page 1
+     * after changing sorting.
      */
 
     setCurrentPage(1);
@@ -317,17 +326,30 @@ export default function FoodPackages() {
   ======================================================== */
 
   function handlePageChange(page) {
+    /*
+     * Ignore invalid page values.
+     */
+
+    if (page < 1 || page > totalPages) {
+      return;
+    }
+
     setCurrentPage(page);
 
     /*
-     * Scroll smoothly back to
-     * the results section.
+     * Scroll back to the results
+     * section after changing pages.
      */
 
-    document.getElementById("food-results")?.scrollIntoView({
-      behavior: "smooth",
-      block: "start",
-    });
+    const resultsSection = document.getElementById("food-results");
+
+    if (resultsSection) {
+      window.scrollTo({
+        top: resultsSection.offsetTop - 100,
+
+        behavior: "smooth",
+      });
+    }
   }
 
   /* ========================================================
@@ -348,6 +370,7 @@ export default function FoodPackages() {
       name: "Home",
       url: "/",
     },
+
     {
       name: "Food Packages",
       url: "/food-packages",
@@ -404,19 +427,20 @@ export default function FoodPackages() {
           Breadcrumbs
       ================================================== */}
 
-      <div
-        className="
-          mx-auto
-
-          max-w-7xl
-
-          px-6
-
-          pt-6
-        "
-      >
-        <Breadcrumbs items={breadcrumbData} />
-      </div>
+      <section className="border-b border-gray-200 bg-white">
+        <div
+          className="
+              mx-auto
+              max-w-7xl
+              px-4
+              py-4
+              sm:px-6
+              lg:px-8
+            "
+        >
+          <Breadcrumbs items={breadcrumbData} />
+        </div>
+      </section>
 
       {/* ==================================================
           Hero
@@ -428,16 +452,17 @@ export default function FoodPackages() {
           Search
       ================================================== */}
 
-      <FoodSearch onSearch={handleSearch} />
+      <FoodSearch />
 
       {/* ==================================================
           Featured Food
       ================================================== */}
-
-      <FeaturedFood foodPackages={foodPackages} />
+      <div className="hidden">
+        <FeaturedFood foodPackages={foodPackages} />
+      </div>
 
       {/* ==================================================
-          Results
+          Food Results
       ================================================== */}
 
       <section
@@ -445,7 +470,7 @@ export default function FoodPackages() {
         className="
           bg-slate-50
 
-          py-16
+          py-10
         "
       >
         <div
@@ -463,38 +488,48 @@ export default function FoodPackages() {
 
               gap-8
 
-              lg:grid-cols-[280px_1fr]
-
-              xl:grid-cols-[300px_1fr]
+              lg:grid-cols-4
             "
           >
             {/* ==========================================
                 Filters
             =========================================== */}
 
-            <div>
+            <aside>
               <FoodFilters onFilterChange={handleFilterChange} />
-            </div>
+            </aside>
 
             {/* ==========================================
                 Results
             =========================================== */}
 
-            <div>
+            <main className="lg:col-span-3">
+              {/* ------------------------------------------
+                  Sort
+              ------------------------------------------- */}
+
               <FoodSort
                 totalResults={sortedPackages.length}
                 sortBy={sortBy}
                 onSortChange={handleSortChange}
               />
 
-              <FoodGrid foodPackages={paginatedPackages} />
+              {/* ------------------------------------------
+                  Food Grid
+              ------------------------------------------- */}
+
+              <FoodGrid foods={paginatedPackages} />
+
+              {/* ------------------------------------------
+                  Pagination
+              ------------------------------------------- */}
 
               <FoodPagination
-                currentPage={currentPage}
+                currentPage={safeCurrentPage}
                 totalPages={totalPages}
                 onPageChange={handlePageChange}
               />
-            </div>
+            </main>
           </div>
         </div>
       </section>
@@ -512,20 +547,24 @@ export default function FoodPackages() {
    Helper Functions
 ========================================================== */
 
+/* ==========================================================
+   Get Duration in Minutes
+========================================================== */
+
 /*
- * Convert common duration strings
- * into approximate minutes.
+ * Converts values such as:
  *
- * Examples:
+ * "1 Hour"
+ * "1.5 Hours"
+ * "2 Hours"
+ * "2.5 Hours"
+ * "3 Hours"
  *
- * "1 Hour"       → 60
- * "1.5 Hours"   → 90
- * "2 Hours"     → 120
- * "2.5 Hours"   → 150
+ * into minutes.
  */
 
 function getDurationMinutes(duration = "") {
-  const value = duration.toLowerCase().trim();
+  const value = String(duration).toLowerCase().trim();
 
   const hoursMatch = value.match(/(\d+(?:\.\d+)?)\s*(?:hours?|hrs?|h)/);
 
@@ -538,9 +577,9 @@ function getDurationMinutes(duration = "") {
   return hours * 60 + minutes;
 }
 
-/*
- * Match duration filter.
- */
+/* ==========================================================
+   Duration Filter
+========================================================== */
 
 function matchesDurationFilter(duration = "", filter = "") {
   const minutes = getDurationMinutes(duration);
@@ -563,14 +602,14 @@ function matchesDurationFilter(duration = "", filter = "") {
   }
 }
 
-/*
- * Match guest capacity filter.
- */
+/* ==========================================================
+   Guest Capacity Filter
+========================================================== */
 
 function matchesGuestFilter(guests = {}, filter = "") {
-  const min = Number(guests.min ?? 0);
+  const min = Number(guests?.min ?? 0);
 
-  const max = Number(guests.max ?? min);
+  const max = Number(guests?.max ?? min);
 
   switch (filter) {
     case "1 - 2 Guests":

@@ -79,7 +79,7 @@ export default function HotelSort() {
         <div>
           <h2
             className="
-              text-xl
+              text-2xl
               font-bold
 
               text-slate-900
@@ -129,14 +129,26 @@ export default function HotelSort() {
             <FaArrowDownShortWide
               className="
                 text-sky-600
+                text-xl
               "
             />
+
+            <label
+              htmlFor="homestay-sort"
+              className="
+                font-medium
+
+                text-slate-700
+              "
+            >
+            </label>
 
             <select
               value={sortBy}
               onChange={handleSort}
               className="
                 rounded-xl
+                w-full
 
                 border
                 border-slate-300
@@ -181,6 +193,8 @@ export default function HotelSort() {
 
               border
               border-slate-300
+
+              hidden
             "
           >
             <button
@@ -191,6 +205,8 @@ export default function HotelSort() {
                 py-2
 
                 transition
+
+                
 
                 ${
                   viewMode === "grid"

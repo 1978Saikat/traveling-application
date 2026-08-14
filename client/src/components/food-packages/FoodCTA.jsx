@@ -3,332 +3,500 @@
 
    Purpose:
    --------
-   Call-to-action section for the Food Packages page.
+   Provides a final call-to-action for the Food Packages
+   section.
 
-   Displays:
-   • Strong closing message
-   • Supporting text
-   • Browse packages CTA
-   • Contact CTA
-   • Trust points
+   Responsibilities:
+   • Explain the value of adding food to a trip
+   • Direct users back to the Food Packages section
+   • Provide a secondary link to the main accommodation
+     booking flow
 
+   Important:
+   ----------
+   Food is an add-on service.
+
+   This component does NOT:
+   • handle food booking
+   • handle dates
+   • handle times
+   • handle availability
+   • manage package state
 ========================================================== */
 
-import { Link } from "react-router-dom";
+import { FaArrowRight, FaBowlFood, FaCheck } from "react-icons/fa6";
 
-import { FaArrowRight, FaBowlFood, FaCheck, FaUtensils } from "react-icons/fa6";
+/* ==========================================================
+   FoodCTA Component
+========================================================== */
 
 export default function FoodCTA() {
   return (
     <section
+      id="food-cta"
       className="
-        relative
-
         overflow-hidden
 
-        bg-gradient-to-br
-        from-orange-700
-        via-orange-600
-        to-amber-500
+        bg-slate-900
 
-        py-20
+        py-16
 
-        lg:py-24
+        sm:py-20
       "
     >
-      {/* ======================================
-          Decorative Background
-      ======================================= */}
-
       <div
         className="
-          absolute
-          -right-32
-          -top-32
-
-          h-80
-          w-80
-
-          rounded-full
-
-          bg-white/10
-
-          blur-3xl
-        "
-        aria-hidden="true"
-      />
-
-      <div
-        className="
-          absolute
-          -bottom-40
-          -left-32
-
-          h-96
-          w-96
-
-          rounded-full
-
-          bg-white/10
-
-          blur-3xl
-        "
-        aria-hidden="true"
-      />
-
-      {/* ======================================
-          Content
-      ======================================= */}
-
-      <div
-        className="
-          relative
-          z-10
-
           mx-auto
 
-          max-w-5xl
+          max-w-7xl
 
           px-6
-
-          text-center
-
-          text-white
         "
       >
-        {/* Icon */}
-
         <div
           className="
-            mx-auto
+            relative
 
-            flex
-            h-16
-            w-16
+            overflow-hidden
 
-            items-center
-            justify-center
+            rounded-3xl
 
-            rounded-2xl
+            bg-orange-600
 
-            bg-white/15
+            px-6
+            py-10
 
-            text-3xl
+            shadow-xl
 
-            backdrop-blur
-          "
-          aria-hidden="true"
-        >
-          <FaUtensils />
-        </div>
+            sm:px-10
+            sm:py-12
 
-        {/* Badge */}
-
-        <span
-          className="
-            mt-6
-
-            inline-flex
-            items-center
-            gap-2
-
-            rounded-full
-
-            bg-white/10
-
-            px-5
-            py-2
-
-            text-sm
-            font-semibold
-
-            backdrop-blur
+            lg:px-14
+            lg:py-14
           "
         >
-          <FaBowlFood />
-          Make Your Journey Delicious
-        </span>
+          {/* ==================================================
+              Decorative Background
+          ================================================== */}
 
-        {/* Heading */}
-
-        <h2
-          className="
-            mt-6
-
-            text-3xl
-            font-black
-
-            leading-tight
-
-            sm:text-4xl
-
-            lg:text-5xl
-          "
-        >
-          Your Next Great Meal
-          <span className="block text-amber-100">
-            Could Be Part of Your Journey
-          </span>
-        </h2>
-
-        {/* Description */}
-
-        <p
-          className="
-            mx-auto
-            mt-6
-
-            max-w-3xl
-
-            text-lg
-            leading-8
-
-            text-orange-50
-
-            lg:text-xl
-          "
-        >
-          From traditional local recipes to unforgettable dining experiences,
-          discover food that helps you experience every destination in a more
-          meaningful way.
-        </p>
-
-        {/* ======================================
-            CTA Buttons
-        ======================================= */}
-
-        <div
-          className="
-            mt-9
-
-            flex
-            flex-col
-
-            items-center
-            justify-center
-
-            gap-4
-
-            sm:flex-row
-          "
-        >
-          <Link
-            to="/food-packages#food-search"
+          <div
+            aria-hidden="true"
             className="
-              inline-flex
-              items-center
-              justify-center
-              gap-3
+              absolute
+              -right-20
+              -top-20
 
-              rounded-xl
+              h-56
+              w-56
 
-              bg-white
+              rounded-full
 
-              px-8
-              py-4
+              bg-white/10
+            "
+          />
 
-              font-bold
+          <div
+            aria-hidden="true"
+            className="
+              absolute
+              -bottom-24
+              -left-16
 
-              text-orange-700
+              h-64
+              w-64
 
-              shadow-lg
+              rounded-full
 
-              transition
-              duration-300
+              bg-white/10
+            "
+          />
 
-              hover:-translate-y-1
-              hover:shadow-2xl
+          {/* ==================================================
+              Content
+          ================================================== */}
+
+          <div
+            className="
+              relative
+              z-10
+
+              grid
+
+              gap-10
+
+              lg:grid-cols-[1fr_auto]
+
+              lg:items-center
             "
           >
-            Explore Food Packages
-            <FaArrowRight />
-          </Link>
+            {/* =================================================
+                Main Content
+            ================================================= */}
 
-          <Link
-            to="/contact"
-            className="
-              inline-flex
-              items-center
-              justify-center
-              gap-3
+            <div>
+              {/* ----------------------------------------------
+                  Icon
+              ----------------------------------------------- */}
 
-              rounded-xl
+              <div
+                className="
+                  mb-5
 
-              border
-              border-white/50
+                  flex
+                  h-14
+                  w-14
 
-              px-8
-              py-4
+                  items-center
+                  justify-center
 
-              font-semibold
+                  rounded-2xl
 
-              text-white
+                  bg-white/15
 
-              transition
-              duration-300
+                  text-2xl
 
-              hover:bg-white
-              hover:text-orange-700
-            "
-          >
-            Contact Us
-          </Link>
-        </div>
+                  text-white
+                "
+              >
+                <FaBowlFood />
+              </div>
 
-        {/* ======================================
-            Trust Points
-        ======================================= */}
+              {/* ----------------------------------------------
+                  Eyebrow
+              ----------------------------------------------- */}
 
-        <div
-          className="
-            mt-10
+              <p
+                className="
+                  text-sm
+                  font-bold
+                  uppercase
+                  tracking-wider
 
-            flex
-            flex-wrap
+                  text-orange-100
+                "
+              >
+                Complete Your Trip
+              </p>
 
-            items-center
-            justify-center
+              {/* ----------------------------------------------
+                  Heading
+              ----------------------------------------------- */}
 
-            gap-x-8
-            gap-y-4
+              <h2
+                className="
+                  mt-2
 
-            text-sm
+                  max-w-2xl
 
-            text-orange-50
-          "
-        >
-          <span
-            className="
-              inline-flex
-              items-center
-              gap-2
-            "
-          >
-            <FaCheck />
-            Authentic Experiences
-          </span>
+                  text-3xl
+                  font-extrabold
+                  leading-tight
 
-          <span
-            className="
-              inline-flex
-              items-center
-              gap-2
-            "
-          >
-            <FaCheck />
-            Easy Booking
-          </span>
+                  text-white
 
-          <span
-            className="
-              inline-flex
-              items-center
-              gap-2
-            "
-          >
-            <FaCheck />
-            Verified Packages
-          </span>
+                  sm:text-4xl
+                "
+              >
+                Add a Taste of the Destination to Your Stay
+              </h2>
+
+              {/* ----------------------------------------------
+                  Description
+              ----------------------------------------------- */}
+
+              <p
+                className="
+                  mt-4
+
+                  max-w-2xl
+
+                  text-base
+                  leading-relaxed
+
+                  text-orange-50
+
+                  sm:text-lg
+                "
+              >
+                Make your trip more memorable with authentic local food
+                experiences and convenient meal packages available as an add-on
+                to your accommodation.
+              </p>
+
+              {/* =================================================
+                  Benefits
+              ================================================= */}
+
+              <div
+                className="
+                  mt-7
+
+                  grid
+
+                  gap-3
+
+                  sm:grid-cols-2
+                "
+              >
+                {/* Benefit 1 */}
+
+                <div
+                  className="
+                    flex
+                    items-center
+                    gap-3
+
+                    text-sm
+                    font-medium
+
+                    text-white
+                  "
+                >
+                  <span
+                    className="
+                      flex
+                      h-6
+                      w-6
+
+                      shrink-0
+
+                      items-center
+                      justify-center
+
+                      rounded-full
+
+                      bg-white/15
+                    "
+                  >
+                    <FaCheck
+                      className="
+                        text-xs
+                      "
+                    />
+                  </span>
+                  Authentic local cuisines
+                </div>
+
+                {/* Benefit 2 */}
+
+                <div
+                  className="
+                    flex
+                    items-center
+                    gap-3
+
+                    text-sm
+                    font-medium
+
+                    text-white
+                  "
+                >
+                  <span
+                    className="
+                      flex
+                      h-6
+                      w-6
+
+                      shrink-0
+
+                      items-center
+                      justify-center
+
+                      rounded-full
+
+                      bg-white/15
+                    "
+                  >
+                    <FaCheck
+                      className="
+                        text-xs
+                      "
+                    />
+                  </span>
+                  Flexible meal options
+                </div>
+
+                {/* Benefit 3 */}
+
+                <div
+                  className="
+                    flex
+                    items-center
+                    gap-3
+
+                    text-sm
+                    font-medium
+
+                    text-white
+                  "
+                >
+                  <span
+                    className="
+                      flex
+                      h-6
+                      w-6
+
+                      shrink-0
+
+                      items-center
+                      justify-center
+
+                      rounded-full
+
+                      bg-white/15
+                    "
+                  >
+                    <FaCheck
+                      className="
+                        text-xs
+                      "
+                    />
+                  </span>
+                  Vegetarian-friendly choices
+                </div>
+
+                {/* Benefit 4 */}
+
+                <div
+                  className="
+                    flex
+                    items-center
+                    gap-3
+
+                    text-sm
+                    font-medium
+
+                    text-white
+                  "
+                >
+                  <span
+                    className="
+                      flex
+                      h-6
+                      w-6
+
+                      shrink-0
+
+                      items-center
+                      justify-center
+
+                      rounded-full
+
+                      bg-white/15
+                    "
+                  >
+                    <FaCheck
+                      className="
+                        text-xs
+                      "
+                    />
+                  </span>
+                  Easy add-on experience
+                </div>
+              </div>
+            </div>
+
+            {/* =================================================
+                Actions
+            ================================================= */}
+
+            <div
+              className="
+                flex
+                flex-col
+
+                gap-3
+
+                lg:min-w-56
+              "
+            >
+              {/* ----------------------------------------------
+                  Explore Food
+              ----------------------------------------------- */}
+
+              <a
+                href="#food-results"
+                className="
+                  inline-flex
+
+                  items-center
+                  justify-center
+                  gap-2
+
+                  rounded-xl
+
+                  bg-white
+
+                  px-6
+                  py-3.5
+
+                  text-sm
+                  font-bold
+
+                  text-orange-600
+
+                  shadow-sm
+
+                  transition
+
+                  hover:bg-orange-50
+
+                  focus:outline-none
+
+                  focus:ring-4
+                  focus:ring-white/30
+                "
+              >
+                Explore Food Packages
+                <FaArrowRight
+                  className="
+                    transition-transform
+                    duration-300
+
+                    hover:translate-x-1
+                  "
+                />
+              </a>
+
+              {/* ----------------------------------------------
+                  Accommodation
+              ----------------------------------------------- */}
+
+              <a
+                href="/hotels"
+                className="
+                  inline-flex
+
+                  items-center
+                  justify-center
+
+                  rounded-xl
+
+                  border
+                  border-white/40
+
+                  px-6
+                  py-3.5
+
+                  text-sm
+                  font-bold
+
+                  text-white
+
+                  transition
+
+                  hover:bg-white/10
+
+                  focus:outline-none
+
+                  focus:ring-4
+                  focus:ring-white/30
+                "
+              >
+                Find Your Stay
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </section>

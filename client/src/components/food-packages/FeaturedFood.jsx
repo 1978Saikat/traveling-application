@@ -3,49 +3,76 @@
 
    Purpose:
    --------
-   Displays selected / featured food experiences.
+   Displays featured Food Packages.
 
-   Data:
-   -----
-   Receives food packages through the `foodPackages` prop.
+   Responsibilities:
+   • Receive food packages from parent
+   • Select featured packages
+   • Display featured packages using FoodCard
 
-   Only packages with:
-   featured: true
+   Parent:
+   --------
+   FoodPackages.jsx
 
-   should be displayed.
-
+   Important:
+   ----------
+   This component does NOT:
+   • filter normal search results
+   • sort packages
+   • paginate packages
+   • handle booking
+   • handle date/time
 ========================================================== */
 
-import { Link } from "react-router-dom";
+import { FaArrowRight, FaBowlFood, FaStar } from "react-icons/fa6";
 
-import {
-  FaArrowRight,
-  FaBowlFood,
-  FaLocationDot,
-  FaStar,
-} from "react-icons/fa6";
+import FoodCard from "./FoodCard";
+
+/* ==========================================================
+   FeaturedFood Component
+========================================================== */
 
 export default function FeaturedFood({ foodPackages = [] }) {
-  /* ======================================
-      Get Featured Packages
-  ======================================= */
+  /* --------------------------------------------------------
+     Select Featured Packages
+  -------------------------------------------------------- */
 
-  const featuredPackages = foodPackages.filter((food) => food.featured);
+  const featuredPackages = foodPackages.filter(
+    (food) => food?.featured === true,
+  );
 
-  /* ======================================
-      Don't render section if empty
-  ======================================= */
+  /* --------------------------------------------------------
+     Empty State
+  -------------------------------------------------------- */
 
-  if (!featuredPackages.length) {
+  if (featuredPackages.length === 0) {
     return null;
   }
 
+  /* --------------------------------------------------------
+     Limit Featured Section
+  -------------------------------------------------------- */
+
+  /*
+   * We don't want the Featured section to become too long.
+   *
+   * The main Food Packages section already provides the
+   * complete list with filtering, sorting and pagination.
+   */
+
+  const visiblePackages = featuredPackages.slice(0, 3);
+
+  /* ========================================================
+     Render
+  ======================================================== */
+
   return (
     <section
+      id="featured-food"
       className="
-        bg-orange-50
+        bg-white
 
-        py-20
+        py-16
       "
     >
       <div
@@ -57,23 +84,28 @@ export default function FeaturedFood({ foodPackages = [] }) {
           px-6
         "
       >
-        {/* ======================================
+        {/* ==================================================
             Section Header
-        ======================================= */}
+        ================================================== */}
 
         <div
           className="
+            mb-8
+
             flex
             flex-col
-
-            gap-5
+            gap-4
 
             md:flex-row
             md:items-end
             md:justify-between
           "
         >
-          <div>
+          {/* ----------------------------------------------
+              Heading
+          ----------------------------------------------- */}
+
+          <div >
             <span
               className="
                 inline-flex
@@ -93,7 +125,7 @@ export default function FeaturedFood({ foodPackages = [] }) {
                 text-orange-700
               "
             >
-              <FaBowlFood />
+              <FaStar />
               Handpicked Experiences
             </span>
 
@@ -109,385 +141,120 @@ export default function FeaturedFood({ foodPackages = [] }) {
                 sm:text-4xl
               "
             >
-              Featured Food Experiences
+              Featured Food Packages
             </h2>
 
             <p
               className="
-                mt-4
+                mt-3
 
                 max-w-2xl
-
-                text-lg
-                leading-8
 
                 text-slate-600
               "
             >
-              Discover some of our most-loved culinary experiences, carefully
-              selected to help you taste the best of every destination.
+              Discover some of our most popular local food experiences,
+              carefully selected for travelers.
             </p>
           </div>
 
-          <Link
-            to="/food-packages"
+          {/* ----------------------------------------------
+              Featured Count
+          ----------------------------------------------- */}
+
+          <div
             className="
               inline-flex
-              shrink-0
               items-center
               gap-2
 
+              text-sm
               font-semibold
 
-              text-orange-700
-
-              transition
-
-              hover:text-orange-800
+              text-slate-500
             "
           >
-            View All Food Packages
-            <FaArrowRight />
-          </Link>
+            <FaBowlFood
+              className="
+                text-orange-600
+              "
+            />
+            {featuredPackages.length} featured{" "}
+            {featuredPackages.length === 1 ? "experience" : "experiences"}
+          </div>
         </div>
 
-        {/* ======================================
-            Featured Grid
-        ======================================= */}
+        {/* ==================================================
+            Featured Food Grid
+        ================================================== */}
 
         <div
           className="
-            mt-12
-
             grid
 
-            gap-7
+            grid-cols-1
+
+            gap-6
 
             md:grid-cols-2
 
-            lg:grid-cols-3
+            xl:grid-cols-3
           "
         >
-          {featuredPackages.slice(0, 3).map((food) => (
-            <article
-              key={food.id}
-              className="
-                  group
-
-                  overflow-hidden
-
-                  rounded-3xl
-
-                  border
-                  border-slate-200
-
-                  bg-white
-
-                  shadow-sm
-
-                  transition-all
-                  duration-300
-
-                  hover:-translate-y-1
-                  hover:shadow-xl
-                "
-            >
-              {/* ==================================
-                    Image
-                =================================== */}
-
-              <div
-                className="
-                    relative
-
-                    h-64
-
-                    overflow-hidden
-                  "
-              >
-                <img
-                  src={food.image}
-                  alt={`${food.name} in ${food.destination}`}
-                  loading="lazy"
-                  className="
-                      h-full
-                      w-full
-
-                      object-cover
-
-                      transition-transform
-                      duration-500
-
-                      group-hover:scale-105
-                    "
-                />
-
-                {/* Featured Badge */}
-
-                <span
-                  className="
-                      absolute
-                      left-5
-                      top-5
-
-                      rounded-full
-
-                      bg-orange-600
-
-                      px-4
-                      py-2
-
-                      text-xs
-                      font-bold
-                      uppercase
-                      tracking-wide
-
-                      text-white
-
-                      shadow-lg
-                    "
-                >
-                  Featured
-                </span>
-
-                {/* Cuisine */}
-
-                <span
-                  className="
-                      absolute
-                      right-5
-                      top-5
-
-                      rounded-full
-
-                      bg-white/95
-
-                      px-4
-                      py-2
-
-                      text-sm
-                      font-semibold
-
-                      text-slate-900
-
-                      shadow-sm
-                    "
-                >
-                  {food.cuisine}
-                </span>
-              </div>
-
-              {/* ==================================
-                    Content
-                =================================== */}
-
-              <div className="p-6">
-                {/* Rating */}
-
-                <div
-                  className="
-                      flex
-                      items-center
-                      justify-between
-
-                      gap-4
-                    "
-                >
-                  <span
-                    className="
-                        inline-flex
-                        items-center
-                        gap-2
-
-                        rounded-lg
-
-                        bg-emerald-50
-
-                        px-3
-                        py-2
-
-                        text-sm
-                        font-semibold
-
-                        text-slate-800
-                      "
-                  >
-                    <FaStar className="text-yellow-500" />
-
-                    {food.rating?.score}
-
-                    <span
-                      className="
-                          font-normal
-
-                          text-slate-500
-                        "
-                    >
-                      ({food.rating?.reviews})
-                    </span>
-                  </span>
-
-                  <span
-                    className="
-                        text-sm
-                        font-medium
-
-                        text-orange-700
-                      "
-                  >
-                    {food.mealType}
-                  </span>
-                </div>
-
-                {/* Name */}
-
-                <h3
-                  className="
-                      mt-5
-
-                      text-xl
-                      font-bold
-
-                      leading-tight
-
-                      text-slate-900
-                    "
-                >
-                  {food.name}
-                </h3>
-
-                {/* Destination */}
-
-                <div
-                  className="
-                      mt-3
-
-                      flex
-                      items-center
-                      gap-2
-
-                      text-sm
-
-                      text-slate-600
-                    "
-                >
-                  <FaLocationDot
-                    className="
-                        text-orange-600
-                      "
-                  />
-
-                  {food.destination}
-                </div>
-
-                {/* Description */}
-
-                <p
-                  className="
-                      mt-4
-
-                      line-clamp-2
-
-                      text-sm
-                      leading-6
-
-                      text-slate-600
-                    "
-                >
-                  {food.description}
-                </p>
-
-                {/* ==================================
-                      Footer
-                  =================================== */}
-
-                <div
-                  className="
-                      mt-6
-
-                      flex
-                      items-end
-                      justify-between
-
-                      gap-4
-
-                      border-t
-                      border-slate-200
-
-                      pt-5
-                    "
-                >
-                  {/* Price */}
-
-                  <div>
-                    <p
-                      className="
-                          text-xs
-
-                          text-slate-500
-                        "
-                    >
-                      Starting from
-                    </p>
-
-                    <div
-                      className="
-                          mt-1
-
-                          text-xl
-                          font-bold
-
-                          text-slate-900
-                        "
-                    >
-                      ₹{food.price?.current?.toLocaleString()}
-                    </div>
-
-                    <p
-                      className="
-                          text-xs
-
-                          text-slate-500
-                        "
-                    >
-                      {food.price?.unit}
-                    </p>
-                  </div>
-
-                  {/* Details */}
-
-                  <Link
-                    to={`/food-packages/${food.slug}`}
-                    className="
-                        inline-flex
-                        items-center
-                        gap-2
-
-                        rounded-xl
-
-                        bg-orange-600
-
-                        px-5
-                        py-3
-
-                        text-sm
-                        font-semibold
-
-                        text-white
-
-                        transition
-
-                        hover:bg-orange-700
-                      "
-                  >
-                    Explore
-                    <FaArrowRight />
-                  </Link>
-                </div>
-              </div>
-            </article>
+          {visiblePackages.map((food) => (
+            <FoodCard key={food.id} food={food} />
           ))}
         </div>
+
+        {/* ==================================================
+            Section Footer
+        ================================================== */}
+
+        {featuredPackages.length > 3 && (
+          <div
+            className="
+              mt-8
+
+              flex
+              justify-center
+            "
+          >
+            <a
+              href="#food-results"
+              className="
+                inline-flex
+                items-center
+                gap-2
+
+                rounded-xl
+
+                border
+                border-orange-600
+
+                px-5
+                py-3
+
+                text-sm
+                font-bold
+
+                text-orange-600
+
+                transition
+
+                hover:bg-orange-600
+                hover:text-white
+
+                focus:outline-none
+
+                focus:ring-4
+                focus:ring-orange-100
+              "
+            >
+              Explore All Food Packages
+              <FaArrowRight />
+            </a>
+          </div>
+        )}
       </div>
     </section>
   );

@@ -1,9 +1,32 @@
+import { useParams } from "react-router-dom";
+
+/* ==========================================================
+   SEO COMPONENTS
+========================================================== */
+
 import SEO from "@/components/seo/SEO";
 import StructuredData from "@/components/seo/StructuredData";
 
-import hotelDetails from "@/data/hotelDetails";
+/* ==========================================================
+   HOTEL DATA
 
-import Breadcrumb from "@/components/common/Breadcrumb";
+   hotels.js is the SINGLE source of truth for hotel data.
+
+   hotelDetails.js has been deleted.
+========================================================== */
+
+import hotels from "@/data/hotels";
+
+/* ==========================================================
+   COMMON COMPONENTS
+========================================================== */
+
+import NotFound from "@/pages/NotFound/NotFound";
+import Breadcrumbs from "@/components/seo/Breadcrumbs";
+
+/* ==========================================================
+   HOTEL DETAILS COMPONENTS
+========================================================== */
 
 import HotelGallery from "@/components/hotelDetails/HotelGallery";
 import HotelInfo from "@/components/hotelDetails/HotelInfo";
@@ -16,91 +39,312 @@ import NearbyPlaces from "@/components/hotelDetails/NearbyPlaces";
 import HotelMap from "@/components/hotelDetails/HotelMap";
 import SimilarHotels from "@/components/hotelDetails/SimilarHotels";
 
+/* ==========================================================
+   HOTEL DETAILS PAGE
+========================================================== */
+
 export default function HotelDetails() {
+  /* ========================================================
+     GET HOTEL ID FROM URL
+
+     Examples:
+     /hotel/1
+     /hotel/2
+     /hotel/3
+  ======================================================== */
+
+  const { slug } = useParams();
+
+  /* ========================================================
+     FIND CURRENT HOTEL
+
+     The hotel is retrieved directly from hotels.js.
+
+     There is no separate hotelDetails.js file.
+  ======================================================== */
+
+  const hotel = hotels.find((item) => item.slug === slug);
+
+  /* ========================================================
+     HANDLE INVALID HOTEL ID
+
+     Example:
+     /hotel/999
+
+     If no matching hotel exists, show the NotFound page.
+  ======================================================== */
+
+  if (!hotel) {
+    return <NotFound />;
+  }
+
+  /* ========================================================
+     SEO DATA
+  ======================================================== */
+
+  const seoTitle = hotel.metaTitle || `${hotel.name} | TravelMate`;
+
+  const seoDescription =
+    hotel.metaDescription || hotel.shortDescription || hotel.description;
+
+  /* ========================================================
+     BREADCRUMBS
+
+     IMPORTANT:
+     Breadcrumbs.jsx now expects:
+
+     {
+       name: "...",
+       url: "..."
+     }
+
+     The previous version used:
+     {
+       label: "...",
+       href: "..."
+     }
+
+     Using name/url keeps this page consistent with
+     the shared Breadcrumbs component.
+  ======================================================== */
+
+  const breadcrumbData = [
+    {
+      name: "Home",
+      url: "/",
+    },
+
+    {
+      name: "Hotels",
+      url: "/hotels",
+    },
+
+    {
+      name: `${hotel.location.city}, ${hotel.location.state}`,
+      url: "/homestay",
+    },
+
+    {
+      name: hotel.name,
+      url: `/hotels/${hotel.slug}`,
+    },
+  ];
+
+  /* ========================================================
+     STRUCTURED DATA
+
+     Uses the current hotel object from hotels.js.
+
+     No hotel information comes from another data file.
+  ======================================================== */
+
+  const structuredData = {
+    "@context": "https://schema.org",
+
+    "@type": "Hotel",
+
+    name: hotel.name,
+
+    description: hotel.description,
+
+    url: hotel.canonical,
+
+    image: hotel.images,
+
+    address: {
+      "@type": "PostalAddress",
+
+      streetAddress: hotel.location.address,
+
+      addressLocality: hotel.location.city,
+
+      addressRegion: hotel.location.state,
+
+      addressCountry: hotel.location.country,
+    },
+
+    starRating: {
+      "@type": "Rating",
+
+      ratingValue: hotel.rating.score,
+
+      bestRating: 10,
+    },
+  };
+
+  /* ========================================================
+     RENDER
+  ======================================================== */
+
   return (
-    <main className="min-h-screen bg-slate-50">
+    <>
+      {/* ==================================================
+          SEO
+      ================================================== */}
 
       <SEO
-        title="Home"
-        description="Discover hotels, homestays, cab services and food packages across India with TravelMate."
+        title={seoTitle}
+        description={seoDescription}
         keywords={[
+          hotel.name,
+          hotel.category,
+          hotel.type,
+          hotel.location.city,
+          hotel.location.state,
           "TravelMate",
-          "Hotels",
-          "Homestays",
+          "Hotel Booking",
           "Travel Booking",
-          "Cab Services",
-          "Food Packages",
-          "India Tourism",
         ]}
-        canonical="/"
+        canonical={hotel.canonical}
       />
 
-      {/* Breadcrumb */}
+      <StructuredData data={structuredData} />
+
+      {/* ==================================================
+          BREADCRUMBS
+
+          Breadcrumbs.jsx already provides:
+          - max-width
+          - horizontal padding
+          - responsive spacing
+
+          Therefore we do not wrap it inside another
+          max-w-7xl container here.
+      ================================================== */}
       <section className="border-b border-gray-200 bg-white">
-        <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
-          <Breadcrumb
-            items={[
-              {
-                label: "Home",
-                href: "/",
-              },
-              {
-                label: "Search",
-                href: "/search",
-              },
-              {
-                label: hotelDetails.location,
-                href: "/search",
-              },
-              {
-                label: hotelDetails.name,
-              },
-            ]}
-          />
-        </div>
+        <div
+          className="
+            mx-auto
+            max-w-7xl
+            px-4
+            py-4
+            sm:px-6
+            lg:px-8
+          "
+        >
+      <Breadcrumbs items={breadcrumbData} />
+      </div>
       </section>
 
-      {/* Hotel Gallery */}
+      {/* ==================================================
+          HOTEL GALLERY
 
-      <section className="mx-auto max-w-7xl px-4 pt-8 sm:px-6 lg:px-8">
-        <HotelGallery images={hotelDetails.gallery} />
+          `images` is the canonical hotel image array.
+
+          The same image array can safely be used by
+          HotelGallery.
+      ================================================== */}
+
+      <section
+        className="
+          mx-auto
+          max-w-7xl
+          px-4
+          pt-8
+
+          sm:px-6
+          lg:px-8
+        "
+      >
+        <HotelGallery images={hotel.images} />
       </section>
 
-      {/* Main Content */}
+      {/* ==================================================
+          MAIN HOTEL CONTENT
+      ================================================== */}
 
-      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-        <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_380px]">
-          {/* Left Content */}
+      <section
+        className="
+          mx-auto
+          max-w-7xl
+          px-4
+          py-10
+
+          sm:px-6
+          lg:px-8
+        "
+      >
+        <div
+          className="
+            grid
+            gap-8
+
+            lg:grid-cols-[minmax(0,1fr)_380px]
+          "
+        >
+          {/* ==============================================
+              LEFT CONTENT
+          ============================================== */}
 
           <div className="space-y-8">
-            <HotelInfo hotel={hotelDetails} />
+            {/* --------------------------------------------
+                Hotel Information
+            -------------------------------------------- */}
 
-            <Amenities amenities={hotelDetails.amenities} />
+            <HotelInfo hotel={hotel} />
 
-            <AboutHotel about={hotelDetails.about} />
+            {/* --------------------------------------------
+                Amenities
+            -------------------------------------------- */}
 
-            <RoomList rooms={hotelDetails.rooms} />
+            <Amenities amenities={hotel.amenities} />
+
+            {/* --------------------------------------------
+                About Hotel
+            -------------------------------------------- */}
+
+            <AboutHotel about={hotel.about} />
+
+            {/* --------------------------------------------
+                Room Types
+            -------------------------------------------- */}
+
+            <RoomList rooms={hotel.roomTypes} />
+
+            {/* --------------------------------------------
+                Guest Reviews
+            -------------------------------------------- */}
 
             <ReviewSection
-              hotel={hotelDetails}
-              summary={hotelDetails.reviewSummary}
-              reviews={hotelDetails.reviews}
+              hotel={hotel}
+              summary={hotel.reviewSummary}
+              reviews={hotel.reviews}
             />
 
-            <NearbyPlaces nearbyPlaces={hotelDetails.nearbyPlaces} />
+            {/* --------------------------------------------
+                Nearby Places
+            -------------------------------------------- */}
 
-            <HotelMap map={hotelDetails.map} />
+            <NearbyPlaces nearbyPlaces={hotel.nearbyPlaces} />
 
-            <SimilarHotels hotels={hotelDetails.similarHotels} />
+            {/* --------------------------------------------
+                Hotel Map
+            -------------------------------------------- */}
+
+            <HotelMap map={hotel.map} />
+
+            {/* --------------------------------------------
+                Similar Hotels
+            -------------------------------------------- */}
+
+            {/* <SimilarHotels hotels={hotel.similarHotels} /> */}
           </div>
 
-          {/* Booking Sidebar */}
+          {/* ==============================================
+              BOOKING SIDEBAR
+          ============================================== */}
 
-          <aside className="lg:sticky lg:top-24 lg:self-start">
-            <BookingCard hotel={hotelDetails} />
+          <aside
+            className="
+              lg:sticky
+              lg:top-24
+              lg:self-start
+            "
+          >
+            <BookingCard hotel={hotel} />
           </aside>
         </div>
       </section>
-    </main>
+    </>
   );
 }

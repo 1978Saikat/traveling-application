@@ -78,6 +78,8 @@ export default function CabSort({
 
         shadow-sm
 
+        items-center
+
         md:flex-row
         md:items-center
         md:justify-between
@@ -110,15 +112,12 @@ export default function CabSort({
 
       {/* Sort */}
 
-      <div className="flex items-center gap-3">
-        <FaArrowDownWideShort
-          className="
-            text-xl
-
-            text-sky-600
-          "
-        />
-
+      <div
+        className="flex items-center gap-3 
+        w-full
+        sm:w-auto
+        "
+      >
         <label
           htmlFor="cab-sort"
           className="
@@ -127,7 +126,13 @@ export default function CabSort({
             text-slate-700
           "
         >
-          Sort By
+          <FaArrowDownWideShort
+            className="
+            text-xl
+
+            text-sky-600
+          "
+          />
         </label>
 
         <select
@@ -150,10 +155,16 @@ export default function CabSort({
             transition
 
             focus:border-sky-600
+
+            w-full
           "
         >
           {sortOptions.map((option) => (
-            <option key={option.value} value={option.value}>
+            <option
+              key={option.value}
+              value={option.value}
+              className="text-sm"
+            >
               {option.label}
             </option>
           ))}

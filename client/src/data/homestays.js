@@ -13,17 +13,12 @@
 
 const homestays = [
     {
-        id: 1,
-
-        /* ======================================
-           SEO
-        ====================================== */
-
-        slug: "himalayan-family-homestay",
-
         /* ======================================
            Basic Information
         ====================================== */
+        id: 1,
+
+        slug: "himalayan-family-homestay",
 
         name: "Himalayan Family Homestay",
 
@@ -36,6 +31,18 @@ const homestays = [
         type: "Entire Home",
 
         featured: true,
+
+        /* ------------------------------------------------------
+           SEO
+        ------------------------------------------------------ */
+
+        metaTitle:
+            "Himalayan Family Homestay | Entire Home in Darjeeling | TravelMate",
+
+        metaDescription:
+            "Nestled in the hills of Darjeeling, this family-operated homestay offers comfortable rooms, traditional cuisine, and an unforgettable local experience.",
+
+        canonical: "/homestays/himalayan-family-homestay",
 
         /* ======================================
            Location
@@ -62,6 +69,12 @@ const homestays = [
             "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=900&auto=format&fit=crop&q=80",
 
         gallery: [
+            "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=900",
+            "https://images.unsplash.com/photo-1445019980597-93fa8acb246c?w=900",
+            "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=900",
+        ],
+        
+        images: [
             "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=900",
             "https://images.unsplash.com/photo-1445019980597-93fa8acb246c?w=900",
             "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=900",
@@ -169,6 +182,18 @@ const homestays = [
 
         featured: true,
 
+        /* ------------------------------------------------------
+           SEO
+        ------------------------------------------------------ */
+
+        metaTitle:
+            "Green Valley Farmstay | Private Room in Coorg | TravelMate",
+
+        metaDescription:
+            "A peaceful farmstay offering organic food, plantation walks, and traditional village experiences.",
+
+        canonical: "/homestays/green-valley-farmstay",
+
         location: {
             city: "Coorg",
             state: "Karnataka",
@@ -264,6 +289,18 @@ const homestays = [
         type: "Entire Home",
 
         featured: false,
+
+        /* ------------------------------------------------------
+           SEO
+        ------------------------------------------------------ */
+
+        metaTitle:
+            "River Side Heritage Home | Entire Home in Majuli | TravelMate",
+
+        metaDescription:
+            "Stay with a welcoming local family and discover authentic village life, regional cuisine, and scenic river views.",
+
+        canonical: "/homestays/river-side-heritage-home",
 
         location: {
             city: "Majuli",

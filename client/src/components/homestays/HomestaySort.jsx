@@ -100,33 +100,41 @@ export default function HomestaySort({
         <p className="mt-1 text-slate-500">{totalResults} homestays found</p>
       </div>
 
-      {/* Sort */}
+      <div
+        className="
+            flex
+            flex-wrap
 
-      <div className="flex items-center gap-3">
-        <FaArrowDownWideShort
-          className="
+            items-center
+
+            gap-4
+          "
+      >
+        {/* Sort */}
+
+        <div className="flex items-center gap-3">
+          <FaArrowDownWideShort
+            className="
             text-xl
 
             text-emerald-600
           "
-        />
+          />
 
-        <label
-          htmlFor="homestay-sort"
-          className="
+          <label
+            htmlFor="homestay-sort"
+            className="
             font-medium
 
             text-slate-700
           "
-        >
-          Sort By
-        </label>
+          ></label>
 
-        <select
-          id="homestay-sort"
-          value={sortBy}
-          onChange={(event) => onSortChange?.(event.target.value)}
-          className="
+          <select
+            id="homestay-sort"
+            value={sortBy}
+            onChange={(event) => onSortChange?.(event.target.value)}
+            className="
             rounded-xl
 
             border
@@ -135,7 +143,7 @@ export default function HomestaySort({
             bg-white
 
             px-4
-            py-3
+            py-2
 
             outline-none
 
@@ -143,13 +151,14 @@ export default function HomestaySort({
 
             focus:border-emerald-600
           "
-        >
-          {sortOptions.map((option) => (
-            <option key={option.value} value={option.value}>
-              {option.label}
-            </option>
-          ))}
-        </select>
+          >
+            {sortOptions.map((option) => (
+              <option key={option.value} value={option.value}>
+                {option.label}
+              </option>
+            ))}
+          </select>
+        </div>
       </div>
     </div>
   );

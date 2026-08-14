@@ -63,7 +63,7 @@ export default function HotelsFAQ() {
   }
 
   return (
-    <section className="bg-slate-50 py-20">
+    <section className="bg-slate-50 py-8">
       <div className="mx-auto max-w-5xl px-6">
         {/* Section Heading */}
 

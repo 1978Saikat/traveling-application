@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+
 import {
   FaHeart,
   FaLocationDot,
@@ -11,20 +12,121 @@ import {
   FaCheck,
 } from "react-icons/fa6";
 
+/*
+============================================================
+HotelCard
+
+Purpose:
+Display one hotel from the Search Results page.
+
+Data Source:
+src/data/hotels.js
+
+Important:
+This component follows the existing hotel data structure.
+
+For example:
+
+hotel.pricing.current
+hotel.pricing.original
+
+hotel.rating.score
+hotel.rating.reviews
+hotel.rating.stars
+
+hotel.policies.freeCancellation
+
+hotel.availability.roomsLeft
+============================================================
+*/
+
 export default function HotelCard({ hotel }) {
+  /*
+  ============================================================
+  PRICE DATA
+
+  We store the current and original prices in variables.
+
+  This makes the JSX easier to read and avoids repeatedly
+  accessing deeply nested properties.
+  ============================================================
+  */
+
+  const currentPrice = hotel.pricing.current;
+  const originalPrice = hotel.pricing.original;
+
+  /*
+  Calculate how much the customer saves.
+
+  Example:
+
+  Original price = ₹6499
+  Current price  = ₹4999
+
+  Saving = ₹1500
+  */
+
+  const savings = originalPrice - currentPrice;
+
+  /*
+  ============================================================
+  LOCATION
+
+  The hotel data stores location as an object:
+
+  location: {
+    city: "Darjeeling",
+    state: "West Bengal",
+    country: "India"
+  }
+
+  We create a readable location string for the card.
+  ============================================================
+  */
+
+  const location = [hotel.location.city, hotel.location.state]
+    .filter(Boolean)
+    .join(", ");
+
+  /*
+  ============================================================
+  PHOTO COUNT
+
+  The hotel data stores images inside:
+
+  hotel.images
+
+  Therefore the number of photos is:
+
+  hotel.images.length
+  ============================================================
+  */
+
+  const photoCount = hotel.images?.length ?? 0;
+
+  /*
+  ============================================================
+  AVAILABILITY
+
+  The hotel data stores the remaining rooms inside:
+
+  hotel.availability.roomsLeft
+  ============================================================
+  */
+
+  const roomsLeft = hotel.availability.roomsLeft;
+
   return (
     <article
       className="
         overflow-hidden
         rounded-3xl
         border
-        border-gray-200
+        border-slate-200
         bg-white
         shadow-sm
-        transition-all
-        duration-300
-        hover:-translate-y-1
-        hover:shadow-xl
+        transition
+        hover:shadow-lg
       "
     >
       <div
@@ -37,12 +139,25 @@ export default function HotelCard({ hotel }) {
         "
       >
         {/* ================================================= */}
-        {/* IMAGE */}
+        {/* IMAGE SECTION */}
         {/* ================================================= */}
 
         <div className="relative">
+          {/*
+          ----------------------------------------------------
+          Hotel Thumbnail
+
+          hotels.js uses:
+
+          thumbnail:
+            "/images/hotels/.../thumb.jpg"
+
+          So we use hotel.thumbnail instead of hotel.image.
+          ----------------------------------------------------
+          */}
+
           <img
-            src={hotel.image}
+            src={hotel.thumbnail}
             alt={hotel.name}
             className="
               h-52
@@ -55,7 +170,9 @@ export default function HotelCard({ hotel }) {
             "
           />
 
-          {/* Property Type */}
+          {/* -----------------------------------------------
+              Property Type
+          ------------------------------------------------ */}
 
           <span
             className="
@@ -77,9 +194,16 @@ export default function HotelCard({ hotel }) {
             {hotel.type}
           </span>
 
-          {/* Wishlist */}
+          {/* -----------------------------------------------
+              Wishlist Button
+
+              This is currently UI only.
+              Later we can connect it to wishlist state.
+          ------------------------------------------------ */}
 
           <button
+            type="button"
+            aria-label={`Add ${hotel.name} to wishlist`}
             className="
               absolute
               right-5
@@ -105,7 +229,11 @@ export default function HotelCard({ hotel }) {
             <FaHeart />
           </button>
 
-          {/* Photos */}
+          {/* -----------------------------------------------
+              Photo Count
+
+              hotel.images is an array, so we use its length.
+          ------------------------------------------------ */}
 
           <div
             className="
@@ -128,12 +256,13 @@ export default function HotelCard({ hotel }) {
               text-white
             "
           >
-            <FaCamera />+{hotel.photos} Photos
+            <FaCamera />
+            {photoCount} Photos
           </div>
         </div>
 
         {/* ================================================= */}
-        {/* DETAILS */}
+        {/* HOTEL DETAILS */}
         {/* ================================================= */}
 
         <div
@@ -146,7 +275,9 @@ export default function HotelCard({ hotel }) {
             md:p-8
           "
         >
-          {/* Hotel Name */}
+          {/* -----------------------------------------------
+              Hotel Name
+          ------------------------------------------------ */}
 
           <h2
             className="
@@ -158,87 +289,117 @@ export default function HotelCard({ hotel }) {
             {hotel.name}
           </h2>
 
+          {/* -----------------------------------------------
+              Location and Star Rating
+          ------------------------------------------------ */}
+
           <div
             className="
-            flex
-            flex-wrap
-            justify-between
-            items-baseline
-          "
+              flex
+              flex-wrap
+              items-baseline
+              justify-between
+            "
           >
             {/* Location */}
 
             <div
               className="
-              mt-3
+                mt-3
 
-              flex
-              items-center
-              gap-2
+                flex
+                items-center
+                gap-2
 
-              text-gray-500
-            "
+                text-gray-500
+              "
             >
               <FaLocationDot className="text-sky-600" />
 
-              {hotel.location}
+              {location}
             </div>
 
-            {/* Stars */}
+            {/* ---------------------------------------------
+                Star Rating
+
+                hotels.js stores:
+
+                rating: {
+                  stars: 4
+                }
+
+                So we use hotel.rating.stars.
+            --------------------------------------------- */}
 
             <div
               className="
-              mt-4
+                mt-4
 
-              flex
-              items-center
-              gap-1
-            "
+                flex
+                items-center
+                gap-1
+              "
+              aria-label={`${hotel.rating.stars} star property`}
             >
               {Array.from({
-                length: hotel.stars,
+                length: hotel.rating.stars,
               }).map((_, index) => (
                 <FaStar key={index} className="text-yellow-400" />
               ))}
             </div>
 
-            {/* Rating */}
+            {/* ---------------------------------------------
+                Guest Rating
+
+                hotels.js stores:
+
+                rating: {
+                  score: 9.1,
+                  reviews: 245
+                }
+            --------------------------------------------- */}
 
             <div
               className="
-              mt-6
+                mt-6
 
-              flex
-              flex-wrap
-              items-center
-              gap-4
-            "
+                flex
+                flex-wrap
+                items-center
+                gap-4
+              "
             >
+              {/* Rating Score */}
+
               <div
                 className="
-                rounded-xl
-                bg-green-600
+                  rounded-xl
+                  bg-green-600
 
-                px-5
-                py-3
+                  px-5
+                  py-3
 
-                text-lg
-                font-bold
-                text-white
-              "
+                  text-lg
+                  font-bold
+                  text-white
+                "
               >
-                {hotel.rating}
+                {hotel.rating.score}
               </div>
+
+              {/* Rating Description and Review Count */}
 
               <div>
                 <p className="text-lg font-semibold">Excellent</p>
 
-                <p className="text-gray-500">{hotel.reviews} Reviews</p>
+                <p className="text-gray-500">{hotel.rating.reviews} Reviews</p>
               </div>
             </div>
           </div>
 
-          {/* Amenities */}
+          {/* =================================================
+              AMENITIES
+          ================================================= */}
 
           <div
             className="
@@ -249,6 +410,8 @@ export default function HotelCard({ hotel }) {
               gap-3
             "
           >
+            {/* Free WiFi */}
+
             {hotel.amenities.includes("Free WiFi") && (
               <div
                 className="
@@ -269,6 +432,8 @@ export default function HotelCard({ hotel }) {
                 Free WiFi
               </div>
             )}
+
+            {/* Parking */}
 
             {hotel.amenities.includes("Parking") && (
               <div
@@ -291,6 +456,8 @@ export default function HotelCard({ hotel }) {
               </div>
             )}
 
+            {/* Restaurant */}
+
             {hotel.amenities.includes("Restaurant") && (
               <div
                 className="
@@ -311,6 +478,8 @@ export default function HotelCard({ hotel }) {
                 Restaurant
               </div>
             )}
+
+            {/* Mountain View */}
 
             {hotel.amenities.includes("Mountain View") && (
               <div
@@ -334,28 +503,66 @@ export default function HotelCard({ hotel }) {
             )}
           </div>
 
-          {/* ================================================= */}
-          {/* BOOKING BENEFITS */}
-          {/* ================================================= */}
+          {/* =================================================
+              BOOKING BENEFITS
+          ================================================= */}
 
-          <div className="mt-8 flex flex-wrap gap-6">
-            {hotel.freeCancellation && (
-              <div className="flex items-center gap-3 text-green-600">
+          <div
+            className="
+              mt-8
+
+              flex
+              flex-wrap
+              gap-6
+            "
+          >
+            {/* Free Cancellation */}
+
+            {hotel.policies.freeCancellation && (
+              <div
+                className="
+                  flex
+                  items-center
+                  gap-3
+                  text-green-600
+                "
+              >
                 <FaCheck />
+
                 <span className="font-medium">Free Cancellation</span>
               </div>
             )}
 
-            {hotel.breakfastIncluded && (
-              <div className="flex items-center gap-3 text-green-600">
+            {/* Breakfast */}
+
+            {hotel.policies.breakfastIncluded && (
+              <div
+                className="
+                  flex
+                  items-center
+                  gap-3
+                  text-green-600
+                "
+              >
                 <FaCheck />
+
                 <span className="font-medium">Breakfast Included</span>
               </div>
             )}
 
-            {hotel.payAtProperty && (
-              <div className="flex items-center gap-3 text-green-600">
+            {/* Pay at Property */}
+
+            {hotel.policies.payAtProperty && (
+              <div
+                className="
+                  flex
+                  items-center
+                  gap-3
+                  text-green-600
+                "
+              >
                 <FaCheck />
+
                 <span className="font-medium">Pay at Property</span>
               </div>
             )}
@@ -379,12 +586,15 @@ export default function HotelCard({ hotel }) {
 
             md:justify-between
 
-            xl:justify-center            
+            xl:justify-center
+
             xl:border-l
             xl:border-t-0
           "
         >
-          {/* Availability */}
+          {/* -----------------------------------------------
+              AVAILABILITY
+          ------------------------------------------------ */}
 
           <div
             className="
@@ -401,15 +611,19 @@ export default function HotelCard({ hotel }) {
             "
           >
             <p className="font-semibold text-red-600">
-              Only {hotel.availability} room
-              {hotel.availability > 1 ? "s" : ""} left
+              Only {roomsLeft} room
+              {roomsLeft > 1 ? "s" : ""} left
             </p>
           </div>
 
-          {/* Price */}
+          {/* -----------------------------------------------
+              PRICE
+          ------------------------------------------------ */}
 
           <div className="mt-4 xl:mt-8">
             <p className="text-sm text-gray-500">Per Night</p>
+
+            {/* Current Price */}
 
             <h2
               className="
@@ -421,8 +635,10 @@ export default function HotelCard({ hotel }) {
                 text-slate-900
               "
             >
-              ₹{hotel.price.toLocaleString()}
+              ₹{currentPrice.toLocaleString()}
             </h2>
+
+            {/* Original Price */}
 
             <p
               className="
@@ -434,15 +650,25 @@ export default function HotelCard({ hotel }) {
                 line-through
               "
             >
-              ₹{hotel.originalPrice.toLocaleString()}
+              ₹{originalPrice.toLocaleString()}
             </p>
 
-            <p className="mt-2 text-green-600 font-medium">
-              Save ₹{(hotel.originalPrice - hotel.price).toLocaleString()}
+            {/* Savings */}
+
+            <p
+              className="
+                mt-2
+                font-medium
+                text-green-600
+              "
+            >
+              Save ₹{savings.toLocaleString()}
             </p>
           </div>
 
-          {/* Buttons */}
+          {/* =================================================
+              ACTION BUTTONS
+          ================================================= */}
 
           <div
             className="
@@ -454,8 +680,10 @@ export default function HotelCard({ hotel }) {
               gap-4
             "
           >
+            {/* View Details */}
+
             <Link
-              to={`/hotel/${hotel.id}`}
+              to={`/hotels/${hotel.slug}`}
               className="
                 flex
                 items-center
@@ -466,8 +694,8 @@ export default function HotelCard({ hotel }) {
                 border
                 border-sky-600
 
-                py-3
                 px-3
+                py-3
 
                 font-semibold
                 text-sky-600
@@ -480,8 +708,10 @@ export default function HotelCard({ hotel }) {
               View Details
             </Link>
 
+            {/* Book Now */}
+
             <Link
-              to={`/hotel/${hotel.id}`}
+              to="/booking"
               className="
                 rounded-xl
 
@@ -489,9 +719,9 @@ export default function HotelCard({ hotel }) {
 
                 py-3
 
+                text-center
                 font-semibold
                 text-white
-                text-center
 
                 transition
 

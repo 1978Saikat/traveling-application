@@ -101,9 +101,9 @@ export default function CabGrid({ cabs = [] }) {
 
           gap-8
 
-          md:grid-cols-2
+          md:grid-cols-1
 
-          xl:grid-cols-3
+          xl:grid-cols-1
         "
       >
         {cabs.map((cab) => (

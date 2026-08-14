@@ -2,113 +2,446 @@ import {
   FaWifi,
   FaCar,
   FaUtensils,
-  FaSpa,
-  FaDumbbell,
-  FaWaterLadder,
   FaMountain,
+  FaSpa,
+  FaPersonSwimming,
+  FaDumbbell,
   FaBellConcierge,
-  FaPlaneDeparture,
-  FaUsers,
-  FaMartiniGlass,
-  FaHeadset,
+  FaPlane,
+  FaPeopleGroup,
+  FaWineGlass,
+  FaClock,
   FaShirt,
   FaBriefcase,
   FaMugHot,
   FaSnowflake,
-  FaCircleCheck,
+  FaHotel,
 } from "react-icons/fa6";
 
+/*
+============================================================
+AMENITIES COMPONENT
+------------------------------------------------------------
+This component displays all amenities available at the hotel.
+
+Data comes from:
+    src/data/hotels.js
+
+Expected usage from HotelDetails.jsx:
+
+    <Amenities amenities={hotel.amenities} />
+
+Example data:
+
+    amenities: [
+      "Free WiFi",
+      "Free Parking",
+      "Restaurant",
+      "Spa & Wellness",
+      "Swimming Pool",
+      "Fitness Center",
+      "Mountain View",
+      "Room Service",
+      "Airport Shuttle",
+      "Family Rooms",
+      "Bar",
+      "24 Hour Front Desk",
+      "Laundry Service",
+      "Business Centre",
+      "Breakfast Included",
+      "Air Conditioning",
+    ]
+
+This component does NOT contain hotel-specific data.
+It only receives the amenities array through props.
+============================================================
+*/
+
 export default function Amenities({ amenities = [] }) {
-  const amenityIcons = {
-    "Free WiFi": <FaWifi />,
-    "Free Parking": <FaCar />,
-    Restaurant: <FaUtensils />,
-    "Spa & Wellness": <FaSpa />,
-    "Swimming Pool": <FaWaterLadder />,
-    "Fitness Center": <FaDumbbell />,
-    "Mountain View": <FaMountain />,
-    "Room Service": <FaBellConcierge />,
-    "Airport Shuttle": <FaPlaneDeparture />,
-    "Family Rooms": <FaUsers />,
-    Bar: <FaMartiniGlass />,
-    "24 Hour Front Desk": <FaHeadset />,
-    "Laundry Service": <FaShirt />,
-    "Business Centre": <FaBriefcase />,
-    "Breakfast Included": <FaMugHot />,
-    "Air Conditioning": <FaSnowflake />,
-  };
+  /*
+  ==========================================================
+  HANDLE EMPTY AMENITIES
+  ----------------------------------------------------------
+  If a hotel does not have any amenities, we don't render
+  an empty section.
+  ==========================================================
+  */
+
+  if (!amenities.length) {
+    return null;
+  }
 
   return (
-    <section className="rounded-3xl border border-gray-200 bg-white p-6 shadow-sm md:p-8">
-      {/* Heading */}
+    <section
+      className="
+        rounded-3xl
+        border
+        border-gray-200
+        bg-white
+        p-5
+        shadow-sm
 
-      <div className="mb-8">
-        <h2 className="text-3xl font-bold text-slate-900">Amenities</h2>
+        md:p-6
+        lg:p-8
+      "
+    >
+      {/* ====================================================
+          SECTION HEADER
+      ==================================================== */}
+
+      <div>
+        <h2 className="text-2xl font-bold text-slate-900 lg:text-3xl">
+          Amenities & Facilities
+        </h2>
 
         <p className="mt-2 text-gray-500">
-          Everything you need for a comfortable and memorable stay.
+          Everything you need for a comfortable and relaxing stay.
         </p>
       </div>
 
-      {/* Amenities Grid */}
+      {/* ====================================================
+          AMENITIES GRID
+      ==================================================== */}
 
-      <div className="grid gap-4 grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 sm:grid-cols-3">
-        {amenities.map((item) => (
-          <div
-            key={item}
-            className="
-              flex
-              items-center
-              gap-2
+      <div
+        className="
+          mt-6
+          grid
+          grid-cols-1
+          gap-3
 
-              rounded-2xl
-              border
-              border-gray-200
-
-              bg-white
-
-              px-4
-              sm:px-1
-              py-2
-
-              transition
-              duration-300
-
-              hover:-translate-y-1
-              hover:border-sky-300
-              hover:shadow-md
-            "
-          >
-            <div
-              className="
-                flex
-                w-12
-                items-center
-                justify-center
-
-                rounded-xl
-
-                text-xl
-                text-sky-600
-              "
-            >
-              {amenityIcons[item] || <FaCircleCheck />}
-            </div>
-
-            <span className="font-medium text-slate-700">{item}</span>
-          </div>
+          sm:grid-cols-3
+          lg:grid-cols-2
+        "
+      >
+        {amenities.map((amenity) => (
+          <AmenityItem key={amenity} amenity={amenity} />
         ))}
-      </div>
-
-      {/* Bottom Note */}
-
-      <div className="mt-10 rounded-2xl bg-sky-50 p-5">
-        <p className="leading-7 text-gray-600">
-          All amenities are included to provide a relaxing and enjoyable stay.
-          Some premium services may require prior reservation or additional
-          charges.
-        </p>
       </div>
     </section>
   );
+}
+
+/*
+============================================================
+AMENITY ITEM
+------------------------------------------------------------
+Responsible for displaying one individual amenity.
+
+Example:
+
+    Free WiFi
+
+    [ WiFi icon ] Free WiFi
+============================================================
+*/
+
+function AmenityItem({ amenity }) {
+  /*
+  ==========================================================
+  GET ICON
+  ----------------------------------------------------------
+  The icon is selected based on the amenity name.
+
+  If a new amenity is added to hotels.js and no specific
+  icon exists here, getAmenityIcon() returns a default icon.
+  ==========================================================
+  */
+
+  const icon = getAmenityIcon(amenity);
+
+  return (
+    <div
+      className="
+        flex
+        items-center
+        gap-3
+
+        rounded-2xl
+        border
+        border-gray-200
+
+        bg-slate-50
+
+        px-4
+        py-4
+
+        transition
+        duration-200
+
+        hover:border-sky-200
+        hover:bg-sky-50
+      "
+    >
+      {/* Amenity Icon */}
+
+      <div
+        className="
+          flex
+          h-10
+          w-10
+          shrink-0
+          items-center
+          justify-center
+
+          rounded-xl
+
+          bg-sky-100
+          text-sky-600
+        "
+      >
+        {icon}
+      </div>
+
+      {/* Amenity Name */}
+
+      <span
+        className="
+          text-sm
+          font-medium
+          leading-5
+          text-slate-700
+        "
+      >
+        {amenity}
+      </span>
+    </div>
+  );
+}
+
+/*
+============================================================
+AMENITY ICON MAPPING
+------------------------------------------------------------
+This function converts the amenity name from hotels.js
+into the appropriate React Icon.
+
+Important:
+The DATA remains in hotels.js.
+
+This function only controls the presentation/icon.
+
+Example:
+
+    "Free WiFi"       → FaWifi
+    "Free Parking"    → FaCar
+    "Restaurant"      → FaUtensils
+============================================================
+*/
+
+function getAmenityIcon(amenity) {
+  const normalizedAmenity = amenity.toLowerCase();
+
+  /*
+  ----------------------------------------------------------
+  INTERNET / WIFI
+  ----------------------------------------------------------
+  */
+
+  if (normalizedAmenity.includes("wifi")) {
+    return <FaWifi />;
+  }
+
+  /*
+  ----------------------------------------------------------
+  PARKING / CAR
+  ----------------------------------------------------------
+  */
+
+  if (
+    normalizedAmenity.includes("parking") ||
+    normalizedAmenity.includes("car")
+  ) {
+    return <FaCar />;
+  }
+
+  /*
+  ----------------------------------------------------------
+  RESTAURANT / DINING
+  ----------------------------------------------------------
+  */
+
+  if (
+    normalizedAmenity.includes("restaurant") ||
+    normalizedAmenity.includes("dining")
+  ) {
+    return <FaUtensils />;
+  }
+
+  /*
+  ----------------------------------------------------------
+  SPA / WELLNESS
+  ----------------------------------------------------------
+  */
+
+  if (
+    normalizedAmenity.includes("spa") ||
+    normalizedAmenity.includes("wellness")
+  ) {
+    return <FaSpa />;
+  }
+
+  /*
+  ----------------------------------------------------------
+  SWIMMING POOL
+  ----------------------------------------------------------
+  */
+
+  if (
+    normalizedAmenity.includes("pool") ||
+    normalizedAmenity.includes("swimming")
+  ) {
+    return <FaPersonSwimming />;
+  }
+
+  /*
+  ----------------------------------------------------------
+  FITNESS
+  ----------------------------------------------------------
+  */
+
+  if (
+    normalizedAmenity.includes("fitness") ||
+    normalizedAmenity.includes("gym")
+  ) {
+    return <FaDumbbell />;
+  }
+
+  /*
+  ----------------------------------------------------------
+  MOUNTAIN / VIEW
+  ----------------------------------------------------------
+  */
+
+  if (
+    normalizedAmenity.includes("mountain") ||
+    normalizedAmenity.includes("view")
+  ) {
+    return <FaMountain />;
+  }
+
+  /*
+  ----------------------------------------------------------
+  ROOM SERVICE
+  ----------------------------------------------------------
+  */
+
+  if (
+    normalizedAmenity.includes("room service") ||
+    normalizedAmenity.includes("concierge")
+  ) {
+    return <FaBellConcierge />;
+  }
+
+  /*
+  ----------------------------------------------------------
+  AIRPORT SHUTTLE
+  ----------------------------------------------------------
+  */
+
+  if (
+    normalizedAmenity.includes("airport") ||
+    normalizedAmenity.includes("shuttle")
+  ) {
+    return <FaPlane />;
+  }
+
+  /*
+  ----------------------------------------------------------
+  FAMILY ROOMS
+  ----------------------------------------------------------
+  */
+
+  if (
+    normalizedAmenity.includes("family") ||
+    normalizedAmenity.includes("children")
+  ) {
+    return <FaPeopleGroup />;
+  }
+
+  /*
+  ----------------------------------------------------------
+  BAR
+  ----------------------------------------------------------
+  */
+
+  if (
+    normalizedAmenity.includes("bar") ||
+    normalizedAmenity.includes("alcohol")
+  ) {
+    return <FaWineGlass />;
+  }
+
+  /*
+  ----------------------------------------------------------
+  FRONT DESK
+  ----------------------------------------------------------
+  */
+
+  if (
+    normalizedAmenity.includes("front desk") ||
+    normalizedAmenity.includes("24 hour")
+  ) {
+    return <FaClock />;
+  }
+
+  /*
+  ----------------------------------------------------------
+  LAUNDRY
+  ----------------------------------------------------------
+  */
+
+  if (
+    normalizedAmenity.includes("laundry") ||
+    normalizedAmenity.includes("washing")
+  ) {
+    return <FaShirt />;
+  }
+
+  /*
+  ----------------------------------------------------------
+  BUSINESS FACILITIES
+  ----------------------------------------------------------
+  */
+
+  if (
+    normalizedAmenity.includes("business") ||
+    normalizedAmenity.includes("meeting")
+  ) {
+    return <FaBriefcase />;
+  }
+
+  /*
+  ----------------------------------------------------------
+  BREAKFAST
+  ----------------------------------------------------------
+  */
+
+  if (normalizedAmenity.includes("breakfast")) {
+    return <FaMugHot />;
+  }
+
+  /*
+  ----------------------------------------------------------
+  AIR CONDITIONING
+  ----------------------------------------------------------
+  */
+
+  if (
+    normalizedAmenity.includes("air conditioning") ||
+    normalizedAmenity.includes("ac")
+  ) {
+    return <FaSnowflake />;
+  }
+
+  /*
+  ----------------------------------------------------------
+  DEFAULT ICON
+  ----------------------------------------------------------
+  If a future amenity does not have a specific icon mapping,
+  use a simple hotel icon rather than breaking the UI.
+  ----------------------------------------------------------
+  */
+
+  return <FaHotel />;
 }

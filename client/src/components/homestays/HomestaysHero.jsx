@@ -31,12 +31,14 @@ export default function HomestaysHero() {
         relative
 
         flex
-        min-h-[650px]
 
         items-center
         justify-center
 
         overflow-hidden
+
+        pt-28
+        pb-24
       "
     >
       {/* ======================================

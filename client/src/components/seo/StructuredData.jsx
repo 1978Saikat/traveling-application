@@ -1,39 +1,44 @@
-/* ==========================================================
-   StructuredData.jsx
-
-   Purpose:
-   --------
-   Renders Schema.org JSON-LD structured data.
-
-   Used By:
-   --------
-   • Home
-   • About
-   • Hotels
-   • Hotel Details
-   • FAQ
-   • Traveler Stories
-   • Future Dynamic Pages
-
-   Benefits:
-   ---------
-   • Google Rich Results
-   • Better SEO
-   • Backend Ready
-   • Reusable
-
-========================================================== */
-
 import { Helmet } from "react-helmet-async";
 
 import { organizationSEO, siteSEO } from "@/data/seo";
 
-/* ==========================================================
-   Component
-========================================================== */
+/*
+============================================================
+StructuredData.jsx
+
+Purpose:
+Reusable Schema.org JSON-LD component.
+
+Supported:
+- Organization
+- CollectionPage
+- Hotel
+- LodgingBusiness
+- FAQ
+- Article
+- Breadcrumb
+- WebPage
+- Custom schema objects
+
+This component is intentionally reusable across
+all current and future pages.
+============================================================
+*/
 
 export default function StructuredData({ type = "Organization", data = {} }) {
+  /*
+  ==========================================================
+  BUILD SCHEMA
+  ==========================================================
+  */
+
   const schema = buildSchema(type, data);
+
+  /*
+  ==========================================================
+  RENDER JSON-LD
+  ==========================================================
+  */
 
   return (
     <Helmet>
@@ -42,14 +47,41 @@ export default function StructuredData({ type = "Organization", data = {} }) {
   );
 }
 
-/* ==========================================================
-   Schema Builder
-========================================================== */
+/*
+============================================================
+SCHEMA BUILDER
+============================================================
+*/
 
 function buildSchema(type, data) {
+  /*
+  ----------------------------------------------------------
+  If the caller already provides a complete Schema.org
+  object, preserve it.
+
+  This is useful for dynamic detail pages such as:
+  HotelDetails
+  HomestayDetails
+  DestinationDetails
+  ----------------------------------------------------------
+  */
+
+  if (data && typeof data === "object" && data["@type"]) {
+    return {
+      "@context": data["@context"] || "https://schema.org",
+      ...data,
+    };
+  }
+
   switch (type) {
+    case "CollectionPage":
+      return collectionPageSchema(data);
+
     case "Hotel":
       return hotelSchema(data);
+
+    case "LodgingBusiness":
+      return lodgingBusinessSchema(data);
 
     case "FAQ":
       return faqSchema(data);
@@ -60,15 +92,20 @@ function buildSchema(type, data) {
     case "Breadcrumb":
       return breadcrumbSchema(data);
 
+    case "WebPage":
+      return webPageSchema(data);
+
     case "Organization":
     default:
       return organizationSchema();
   }
 }
 
-/* ==========================================================
-   Organization Schema
-========================================================== */
+/*
+============================================================
+ORGANIZATION SCHEMA
+============================================================
+*/
 
 function organizationSchema() {
   return {
@@ -91,50 +128,195 @@ function organizationSchema() {
     address: {
       "@type": "PostalAddress",
 
-      addressCountry: organizationSEO.address.addressCountry,
+      addressCountry: organizationSEO.address?.addressCountry || "IN",
     },
   };
 }
 
-/* ==========================================================
-   Hotel Schema
-========================================================== */
+/*
+============================================================
+COLLECTION PAGE SCHEMA
+============================================================
+*/
+
+function collectionPageSchema(data) {
+  return {
+    "@context": "https://schema.org",
+
+    "@type": "CollectionPage",
+
+    name: data.name || "",
+
+    description: data.description || "",
+
+    url: data.url || "",
+  };
+}
+
+/*
+============================================================
+HOTEL SCHEMA
+============================================================
+*/
 
 function hotelSchema(data) {
-  return {
+  const schema = {
     "@context": "https://schema.org",
 
     "@type": "Hotel",
 
-    name: data.name,
+    name: data.name || "",
 
-    image: data.image,
+    description: data.description || "",
 
-    description: data.description,
+    image: data.image || data.images || [],
 
-    address: {
-      "@type": "PostalAddress",
-
-      addressLocality: data.location,
-
-      addressCountry: "India",
-    },
-
-    aggregateRating: data.rating
-      ? {
-          "@type": "AggregateRating",
-
-          ratingValue: data.rating,
-
-          reviewCount: data.reviews,
-        }
-      : undefined,
+    url: data.url || data.canonical || "",
   };
+
+  /*
+  ----------------------------------------------------------
+  Address
+  ----------------------------------------------------------
+  */
+
+  if (data.location) {
+    if (typeof data.location === "string") {
+      schema.address = {
+        "@type": "PostalAddress",
+
+        addressLocality: data.location,
+
+        addressCountry: "IN",
+      };
+    } else {
+      schema.address = {
+        "@type": "PostalAddress",
+
+        streetAddress: data.location.address || "",
+
+        addressLocality: data.location.city || "",
+
+        addressRegion: data.location.state || "",
+
+        addressCountry: data.location.country || "IN",
+      };
+    }
+  }
+
+  /*
+  ----------------------------------------------------------
+  Rating
+  ----------------------------------------------------------
+  */
+
+  if (data.rating) {
+    const ratingScore =
+      typeof data.rating === "object" ? data.rating.score : data.rating;
+
+    const reviewCount =
+      typeof data.rating === "object" ? data.rating.reviews : data.reviews;
+
+    if (ratingScore) {
+      schema.aggregateRating = {
+        "@type": "AggregateRating",
+
+        ratingValue: ratingScore,
+
+        reviewCount: reviewCount || 0,
+
+        bestRating: 10,
+
+        worstRating: 1,
+      };
+    }
+  }
+
+  return schema;
 }
 
-/* ==========================================================
-   FAQ Schema
-========================================================== */
+/*
+============================================================
+LODGING BUSINESS SCHEMA
+
+Used for:
+- Homestays
+- Vacation rentals
+- Similar accommodation types
+============================================================
+*/
+
+function lodgingBusinessSchema(data) {
+  const schema = {
+    "@context": "https://schema.org",
+
+    "@type": "LodgingBusiness",
+
+    name: data.name || "",
+
+    description: data.description || data.shortDescription || "",
+
+    url: data.url || data.canonical || "",
+
+    image: data.image || data.images || data.gallery || data.thumbnail || [],
+  };
+
+  /*
+  ----------------------------------------------------------
+  Address
+  ----------------------------------------------------------
+  */
+
+  if (data.location) {
+    schema.address = {
+      "@type": "PostalAddress",
+
+      streetAddress: data.location.address || "",
+
+      addressLocality: data.location.city || "",
+
+      addressRegion: data.location.state || "",
+
+      addressCountry: data.location.country || "IN",
+    };
+  }
+
+  /*
+  ----------------------------------------------------------
+  Rating
+  ----------------------------------------------------------
+  */
+
+  if (data.rating) {
+    const score =
+      typeof data.rating === "object" ? data.rating.score : data.rating;
+
+    const reviews =
+      typeof data.rating === "object" ? data.rating.reviews : data.reviews;
+
+    if (score) {
+      schema.aggregateRating = {
+        "@type": "AggregateRating",
+
+        ratingValue: score,
+
+        reviewCount: reviews || 0,
+
+        bestRating: 10,
+
+        worstRating: 1,
+      };
+    }
+  }
+
+  return schema;
+}
+
+/*
+============================================================
+FAQ SCHEMA
+============================================================
+*/
 
 function faqSchema(data) {
   return {
@@ -156,9 +338,11 @@ function faqSchema(data) {
   };
 }
 
-/* ==========================================================
-   Article Schema
-========================================================== */
+/*
+============================================================
+ARTICLE SCHEMA
+============================================================
+*/
 
 function articleSchema(data) {
   return {
@@ -166,31 +350,59 @@ function articleSchema(data) {
 
     "@type": "Article",
 
-    headline: data.title,
+    headline: data.title || "",
 
-    image: data.image,
+    image: data.image || [],
 
-    description: data.description,
+    description: data.description || "",
 
     author: {
       "@type": "Person",
 
-      name: data.author,
+      name: data.author || "",
     },
 
     publisher: {
       "@type": "Organization",
 
       name: siteSEO.siteName,
+
+      url: siteSEO.siteUrl,
+
+      logo: organizationSEO.logo,
     },
 
-    datePublished: data.datePublished,
+    datePublished: data.datePublished || undefined,
+
+    dateModified: data.dateModified || data.datePublished || undefined,
   };
 }
 
-/* ==========================================================
-   Breadcrumb Schema
-========================================================== */
+/*
+============================================================
+WEB PAGE SCHEMA
+============================================================
+*/
+
+function webPageSchema(data) {
+  return {
+    "@context": "https://schema.org",
+
+    "@type": "WebPage",
+
+    name: data.name || "",
+
+    description: data.description || "",
+
+    url: data.url || "",
+  };
+}
+
+/*
+============================================================
+BREADCRUMB SCHEMA
+============================================================
+*/
 
 function breadcrumbSchema(data) {
   return {
@@ -198,14 +410,24 @@ function breadcrumbSchema(data) {
 
     "@type": "BreadcrumbList",
 
-    itemListElement: (data.items || []).map((item, index) => ({
-      "@type": "ListItem",
+    itemListElement: (data.items || []).map((item, index) => {
+      const itemUrl = item.url || item.href || "";
 
-      position: index + 1,
+      return {
+        "@type": "ListItem",
 
-      name: item.name,
+        position: index + 1,
 
-      item: `${siteSEO.siteUrl}${item.url}`,
-    })),
+        name: item.name || item.label || "",
+
+        ...(itemUrl
+          ? {
+              item: itemUrl.startsWith("http")
+                ? itemUrl
+                : `${siteSEO.siteUrl}${itemUrl}`,
+            }
+          : {}),
+      };
+    }),
   };
 }
