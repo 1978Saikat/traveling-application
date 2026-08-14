@@ -53,8 +53,8 @@ import FoodPackages from "@/pages/FoodPackages/FoodPackages";
    Traveler Stories
 ========================================================== */
 
-import TravelerStories from "@/pages/travelerStories/TravelerStories";
-import StoryDetails from "@/pages/travelerStories/StoryDetails";
+import TravelerStories from "@/pages/TravelerStories/TravelerStories";
+import StoryDetails from "@/pages/TravelerStories/StoryDetails";
 
 /* ==========================================================
    Booking
