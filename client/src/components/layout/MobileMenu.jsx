@@ -1,9 +1,54 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { IoClose } from "react-icons/io5";
+import { useEffect, useState } from "react";
 
 import { navigation } from "../../constants/navigation";
 
 export default function MobileMenu({ menuOpen, setMenuOpen }) {
+  const [authUser, setAuthUser] = useState(null);
+  const navigate = useNavigate();
+
+  const loadAuthUser = () => {
+    const storedAuth = localStorage.getItem("travelmateAuth");
+
+    if (storedAuth) {
+      try {
+        const parsedAuth = JSON.parse(storedAuth);
+        setAuthUser(parsedAuth);
+      } catch {
+        localStorage.removeItem("travelmateAuth");
+        setAuthUser(null);
+      }
+    } else {
+      setAuthUser(null);
+    }
+  };
+
+  useEffect(() => {
+    loadAuthUser();
+
+    const handleAuthChange = () => {
+      loadAuthUser();
+    };
+
+    window.addEventListener("travelmateAuthChange", handleAuthChange);
+
+    return () => {
+      window.removeEventListener("travelmateAuthChange", handleAuthChange);
+    };
+  }, [menuOpen]);
+
+  const handleLogout = () => {
+    localStorage.removeItem("travelmateAuth");
+
+    setAuthUser(null);
+    setMenuOpen(false);
+
+    window.dispatchEvent(new Event("travelmateAuthChange"));
+
+    navigate("/");
+  };
+
   return (
     <>
       {/* Overlay */}
@@ -72,44 +117,89 @@ export default function MobileMenu({ menuOpen, setMenuOpen }) {
                 {item.name}
               </Link>
             ))}
+
+            {/* Dashboard - Logged In Users Only */}
+            {authUser && (
+              <Link
+                to="/dashboard"
+                onClick={() => setMenuOpen(false)}
+                className="
+                  block
+                  rounded-xl
+                  px-4
+                  py-3
+                  text-lg
+                  font-medium
+                  text-slate-700
+                  transition
+                  hover:bg-sky-50
+                  hover:text-sky-600
+                "
+              >
+                Dashboard
+              </Link>
+            )}
           </nav>
         </div>
 
-        {/* Buttons */}
+        {/* Authentication Buttons */}
         <div className="border-t p-6 lg:hidden">
-          <Link
-            to="/login"
-            onClick={() => setMenuOpen(false)}
-            className="
-              mb-3
-              block
-              rounded-xl
-              border
-              border-sky-600
-              py-3
-              text-center
-              font-semibold
-              text-sky-600
-            "
-          >
-            Login
-          </Link>
+          {!authUser ? (
+            <>
+              <Link
+                to="/login"
+                onClick={() => setMenuOpen(false)}
+                className="
+                  mb-3
+                  block
+                  rounded-xl
+                  border
+                  border-sky-600
+                  py-3
+                  text-center
+                  font-semibold
+                  text-sky-600
+                "
+              >
+                Login
+              </Link>
 
-          <Link
-            to="/register"
-            onClick={() => setMenuOpen(false)}
-            className="
-              block
-              rounded-xl
-              bg-sky-600
-              py-3
-              text-center
-              font-semibold
-              text-white
-            "
-          >
-            Register
-          </Link>
+              <Link
+                to="/register"
+                onClick={() => setMenuOpen(false)}
+                className="
+                  block
+                  rounded-xl
+                  bg-sky-600
+                  py-3
+                  text-center
+                  font-semibold
+                  text-white
+                "
+              >
+                Register
+              </Link>
+            </>
+          ) : (
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="
+                block
+                w-full
+                rounded-xl
+                bg-red-500
+                py-3
+                text-center
+                font-semibold
+                text-white
+                transition
+                hover:bg-red-600
+              "
+            >
+              Logout
+            </button>
+          )}
         </div>
       </aside>
     </>

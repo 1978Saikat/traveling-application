@@ -5,7 +5,8 @@ import SearchBar from "../search/SearchBar";
 import MobileSearchBar from "../search/MobileSearchBar";
 import SearchFilterModal from "../search/SearchFilterModal";
 
-import heroImage from "@/assets/images/hero/hero-1.png";
+// import heroImage from "@/assets/images/hero/tea_garden_cinematic_pan.mp4";
+import heroImage from "@/assets/images/about/aboutHero.mp4";
 
 export default function Hero() {
   const [showFilters, setShowFilters] = useState(false);
@@ -19,10 +20,34 @@ export default function Hero() {
           bg-cover
           bg-center
         "
-        style={{
-          backgroundImage: `url(${heroImage})`,
-        }}
+        // style={{
+        //   backgroundImage: `url(${heroImage})`,
+        // }}
       >
+        {/* ======================================
+                  Background Video
+              ======================================= */}
+
+        <video
+          className="
+                  absolute
+                  inset-0
+        
+                  h-full
+                  w-full
+        
+                  object-cover
+                "
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+        >
+          <source src={heroImage} type="video/mp4" />
+          Your browser does not support the video tag.
+        </video>
+
         {/* Dark Overlay */}
         <div className="absolute inset-0 bg-black/45" />
 

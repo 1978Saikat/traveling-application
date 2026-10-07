@@ -70,11 +70,29 @@ import Dashboard from "@/pages/Dashboard/Dashboard";
 import Admin from "@/pages/Admin/Admin";
 
 /* ==========================================================
+   Notifications Page
+========================================================== */
+
+import Notifications from "@/pages/Notifications/Notifications";
+
+/* ==========================================================
    Error Page
 ========================================================== */
 
 import NotFound from "@/pages/NotFound/NotFound";
 
+/* ==========================================================
+   Admin Page
+========================================================== */
+import AdminLayout from "@/layouts/AdminLayout";
+import AdminDashboard from "@/pages/Admin/Dashboard/AdminDashboard";
+import AdminBookings from "@/pages/Admin/Bookings/AdminBookings";
+import AdminBookingDetails from "@/pages/Admin/Bookings/AdminBookingDetails";
+import AdminHotels from "@/pages/Admin/Hotels/AdminHotels";
+import AdminHomestays from "@/pages/Admin/Hotels/AdminHomestays";
+import AdminUsers from "@/pages/Admin/Users/AdminUsers";
+import AdminReviews from "@/pages/Admin/Reviews/AdminReviews";
+import AdminSettings from "@/pages/admin/AdminSettings";
 /* ==========================================================
    App Routes
 ========================================================== */
@@ -156,14 +174,29 @@ export default function AppRoutes() {
         {/* ==================================================
             User Dashboard
         ================================================== */}
-
+        <Route path="/notifications" element={<Notifications />} />
+        
         <Route path="/dashboard" element={<Dashboard />} />
 
         {/* ==================================================
             Admin
         ================================================== */}
 
-        <Route path="/admin" element={<Admin />} />
+        {/* <Route path="/admin" element={<Admin />} /> */}
+
+        <Route element={<AdminLayout />}>
+          <Route path="/admin" element={<AdminDashboard />} />
+          <Route path="/admin/bookings" element={<AdminBookings />} />
+          <Route
+            path="/admin/bookings/:bookingId"
+            element={<AdminBookingDetails />}
+          />
+          <Route path="/admin/hotels" element={<AdminHotels />} />
+          <Route path="/admin/homestays" element={<AdminHomestays />} />
+          <Route path="/admin/users" element={<AdminUsers />} />
+          <Route path="/admin/reviews" element={<AdminReviews />} />
+          <Route path="/admin/settings" element={<AdminSettings />} />
+        </Route>
 
         {/* ==================================================
             404
