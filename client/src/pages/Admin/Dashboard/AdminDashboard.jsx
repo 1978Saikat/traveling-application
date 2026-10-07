@@ -56,6 +56,21 @@ const recentBookings = [
   },
 ];
 
+const bookingAnalytics = [
+  { month: "Jan", bookings: 42 },
+  { month: "Feb", bookings: 56 },
+  { month: "Mar", bookings: 48 },
+  { month: "Apr", bookings: 71 },
+  { month: "May", bookings: 65 },
+  { month: "Jun", bookings: 84 },
+  { month: "Jul", bookings: 92 },
+  { month: "Aug", bookings: 78 },
+  { month: "Sep", bookings: 96 },
+  { month: "Oct", bookings: 88 },
+  { month: "Nov", bookings: 105 },
+  { month: "Dec", bookings: 118 },
+];
+
 const AdminDashboard = () => {
   return (
     <div className="space-y-6">
@@ -113,9 +128,114 @@ const AdminDashboard = () => {
             </select>
           </div>
 
-          {/* Temporary chart area */}
-          <div className="mt-6 flex h-64 items-center justify-center rounded-lg bg-gray-50">
-            <p className="text-sm text-gray-400">Booking analytics chart</p>
+          {/* Booking analytics chart */}
+          <div className="mt-6 rounded-lg bg-gray-50 p-4">
+            <div className="relative h-56">
+              {/* Horizontal grid lines */}
+              <div className="absolute inset-0 flex flex-col justify-between">
+                {[120, 90, 60, 30, 0].map((value) => (
+                  <div key={value} className="flex items-center">
+                    <span className="w-8 text-right text-[10px] text-gray-400">
+                      {value}
+                    </span>
+
+                    <div className="ml-3 h-px flex-1 bg-gray-200" />
+                  </div>
+                ))}
+              </div>
+
+              {/* Chart */}
+              <div className="absolute inset-0 pl-11">
+                <svg
+                  viewBox="0 0 1000 220"
+                  preserveAspectRatio="none"
+                  className="h-full w-full"
+                >
+                  {/* Area */}
+                  <path
+                    d="
+            M 0 143
+            L 91 117
+            L 182 132
+            L 273 90
+            L 364 103
+            L 455 66
+            L 546 51
+            L 637 80
+            L 728 44
+            L 819 58
+            L 910 27
+            L 1000 4
+            L 1000 220
+            L 0 220
+            Z
+          "
+                    fill="rgb(14 165 233 / 0.08)"
+                  />
+
+                  {/* Line */}
+                  <path
+                    d="
+            M 0 143
+            L 91 117
+            L 182 132
+            L 273 90
+            L 364 103
+            L 455 66
+            L 546 51
+            L 637 80
+            L 728 44
+            L 819 58
+            L 910 27
+            L 1000 4
+          "
+                    fill="none"
+                    stroke="rgb(14 165 233)"
+                    strokeWidth="3"
+                    vectorEffect="non-scaling-stroke"
+                  />
+
+                  {/* Data points */}
+                  {[
+                    [0, 143],
+                    [91, 117],
+                    [182, 132],
+                    [273, 90],
+                    [364, 103],
+                    [455, 66],
+                    [546, 51],
+                    [637, 80],
+                    [728, 44],
+                    [819, 58],
+                    [910, 27],
+                    [1000, 4],
+                  ].map(([cx, cy], index) => (
+                    <circle
+                      key={index}
+                      cx={cx}
+                      cy={cy}
+                      r="5"
+                      fill="white"
+                      stroke="rgb(14 165 233)"
+                      strokeWidth="3"
+                      vectorEffect="non-scaling-stroke"
+                    />
+                  ))}
+                </svg>
+              </div>
+            </div>
+
+            {/* Month labels */}
+            <div className="ml-11 mt-2 grid grid-cols-12">
+              {bookingAnalytics.map((item) => (
+                <span
+                  key={item.month}
+                  className="text-center text-[10px] text-gray-400"
+                >
+                  {item.month}
+                </span>
+              ))}
+            </div>
           </div>
         </div>
 
