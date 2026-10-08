@@ -92,7 +92,7 @@ import AdminHotels from "@/pages/Admin/Hotels/AdminHotels";
 import AdminHomestays from "@/pages/Admin/Hotels/AdminHomestays";
 import AdminUsers from "@/pages/Admin/Users/AdminUsers";
 import AdminReviews from "@/pages/Admin/Reviews/AdminReviews";
-import AdminSettings from "@/pages/admin/AdminSettings";
+import AdminSettings from "@/pages/Admin/AdminSettings";
 /* ==========================================================
    App Routes
 ========================================================== */
@@ -175,7 +175,7 @@ export default function AppRoutes() {
             User Dashboard
         ================================================== */}
         <Route path="/notifications" element={<Notifications />} />
-        
+
         <Route path="/dashboard" element={<Dashboard />} />
 
         {/* ==================================================
