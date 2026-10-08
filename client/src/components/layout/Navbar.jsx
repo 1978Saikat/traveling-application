@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { FaBell, FaUserCircle } from "react-icons/fa";
 import { HiOutlineMenuAlt3 } from "react-icons/hi";
 
@@ -13,6 +13,7 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [authUser, setAuthUser] = useState(null);
   const [showNotifications, setShowNotifications] = useState(false);
+  const navigate = useNavigate();
 
   const loadAuthUser = () => {
     const storedAuth = localStorage.getItem("travelmateAuth");
@@ -59,6 +60,8 @@ export default function Navbar() {
     setShowNotifications(false);
 
     window.dispatchEvent(new Event("travelmateAuthChange"));
+
+    navigate("/");
   };
 
   const notifications = [
