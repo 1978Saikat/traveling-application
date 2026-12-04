@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 const stats = [
   {
     label: "Total Bookings",
@@ -299,12 +301,12 @@ const AdminDashboard = () => {
             </p>
           </div>
 
-          <button
-            type="button"
-            className="text-sm font-medium text-gray-700 hover:text-gray-900"
+          <Link
+            to="/admin/bookings"
+            className="text-sm font-medium text-blue-600 hover:text-blue-700"
           >
-            View all
-          </button>
+            View All
+          </Link>
         </div>
 
         <div className="overflow-x-auto">
