@@ -33,7 +33,22 @@ import {
   FaUsers,
 } from "react-icons/fa6";
 
-export default function BookingSummary() {
+export default function BookingSummary({ property, guests = 2 }) {
+  const propertyImage =
+    property?.thumbnail ||
+    property?.images?.[0] ||
+    property?.gallery?.[0] ||
+    "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1200&auto=format&fit=crop&q=80";
+
+  const propertyName = property?.name || "The Himalayan Retreat";
+
+  const propertyAddress =
+    property?.location?.address || "Mall Road, Darjeeling";
+
+  const roomName =
+    property?.roomTypes?.[0]?.name ||
+    property?.type ||
+    "Deluxe Mountain View Room";
   return (
     <aside
       className="
@@ -102,8 +117,8 @@ export default function BookingSummary() {
 
         <div className="overflow-hidden rounded-2xl">
           <img
-            src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1200&auto=format&fit=crop&q=80"
-            alt="The Himalayan Retreat"
+            src={propertyImage}
+            alt={propertyName}
             className="
               h-52
               w-full
@@ -130,7 +145,7 @@ export default function BookingSummary() {
               text-slate-900
             "
           >
-            The Himalayan Retreat
+            {propertyName}
           </h3>
 
           <div
@@ -146,7 +161,7 @@ export default function BookingSummary() {
           >
             <FaLocationDot className="text-sky-600" />
 
-            <span className="text-sm">Mall Road, Darjeeling</span>
+            <span className="text-sm">{propertyAddress}</span>
           </div>
         </div>
 
@@ -184,7 +199,7 @@ export default function BookingSummary() {
               text-slate-900
             "
           >
-            Deluxe Mountain View Room
+            {roomName}
           </h4>
         </div>
 
@@ -268,7 +283,9 @@ export default function BookingSummary() {
               <span className="text-gray-600">Guests</span>
             </div>
 
-            <span className="font-medium">2 Adults</span>
+            <span className="font-medium">
+              {guests} {guests === 1 ? "Adult" : "Adults"}
+            </span>
           </div>
         </div>
       </div>

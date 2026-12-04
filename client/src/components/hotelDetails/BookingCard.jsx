@@ -1,3 +1,4 @@
+import { useNavigate } from "react-router-dom";
 import {
   FaCircleCheck,
   FaClock,
@@ -37,6 +38,10 @@ guest information directly from the selected hotel.
 */
 
 export default function BookingCard({ hotel }) {
+
+  const navigate = useNavigate();
+
+
   /*
   ==========================================================
   SAFETY CHECK
@@ -135,6 +140,32 @@ export default function BookingCard({ hotel }) {
   */
 
   const isAvailable = roomsLeft > 0;
+
+  const handleBooking = () => {
+    const bookingState = {
+      propertyType: "hotel",
+      propertyId: hotel.id,
+      propertySlug: hotel.slug,
+      guests: hotel.guests ?? 2,
+    };
+
+    const isLoggedIn = localStorage.getItem("travelmateAuth");
+
+    if (!isLoggedIn) {
+      navigate("/login", {
+        state: {
+          from: "/booking",
+          bookingState,
+        },
+      });
+
+      return;
+    }
+
+    navigate("/booking", {
+      state: bookingState,
+    });
+  };
 
   return (
     <aside
@@ -332,6 +363,7 @@ export default function BookingCard({ hotel }) {
 
       <button
         type="button"
+        onClick={handleBooking}
         disabled={!isAvailable}
         className={`
           mt-8

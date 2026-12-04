@@ -1,5 +1,5 @@
-import { Link, useNavigate, useParams } from "react-router-dom";
-import { useState } from "react";
+import { Link, useParams } from "react-router-dom";
+import { useMemo, useState } from "react";
 
 import adminBookings from "@/data/adminBookings";
 
@@ -125,28 +125,123 @@ import adminBookings from "@/data/adminBookings";
 //   },
 // ];
 
+const BOOKINGS_KEY = "travelmateBookings";
+const PAYMENTS_KEY = "travelmatePaymentSubmissions";
+
+const readStorage = (key) => {
+  try {
+    return JSON.parse(localStorage.getItem(key) || "[]");
+  } catch {
+    return [];
+  }
+};
+
+const formatDate = (value) => {
+  if (!value) return "Not provided";
+  const date = new Date(value);
+  return Number.isNaN(date.getTime())
+    ? value
+    : date.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+};
+
 const statusStyles = {
   Confirmed: "bg-green-50 text-green-700 ring-green-600/20",
   Pending: "bg-yellow-50 text-yellow-700 ring-yellow-600/20",
   Cancelled: "bg-red-50 text-red-700 ring-red-600/20",
+  "Payment Pending": "bg-yellow-50 text-yellow-700 ring-yellow-600/20",
+  "Payment Verification Pending": "bg-amber-50 text-amber-700 ring-amber-600/20",
+  "Payment Rejected": "bg-red-50 text-red-700 ring-red-600/20",
 };
 
 const paymentStyles = {
   Paid: "bg-green-50 text-green-700 ring-green-600/20",
+  Verified: "bg-green-50 text-green-700 ring-green-600/20",
   Pending: "bg-yellow-50 text-yellow-700 ring-yellow-600/20",
+  "Pending Verification": "bg-amber-50 text-amber-700 ring-amber-600/20",
+  "Not Submitted": "bg-gray-100 text-gray-600 ring-gray-500/20",
+  Rejected: "bg-red-50 text-red-700 ring-red-600/20",
   Refunded: "bg-gray-100 text-gray-600 ring-gray-500/20",
 };
 
 const AdminBookingDetails = () => {
   const { bookingId } = useParams();
-  const navigate = useNavigate();
-
+  const [refreshKey, setRefreshKey] = useState(0);
   const [bookingStatus, setBookingStatus] = useState(null);
   const [isEditMode, setIsEditMode] = useState(false);
 
-  const booking = adminBookings.find((item) => item.id === bookingId);
+  const { booking, paymentSubmission, isLiveBooking } = useMemo(() => {
+    const storedBookings = readStorage(BOOKINGS_KEY);
+    const submissions = readStorage(PAYMENTS_KEY);
+    const storedBooking = storedBookings.find((item) => item.id === bookingId);
+    const submission = submissions.find((item) => item.bookingId === bookingId);
+
+    if (storedBooking) {
+      return {
+        isLiveBooking: true,
+        paymentSubmission: submission || null,
+        booking: {
+          id: storedBooking.id,
+          guest: storedBooking.guestName || storedBooking.guest || "Customer",
+          email: storedBooking.email || "Not provided",
+          phone: storedBooking.phone || "Not provided",
+          property: submission?.propertyName || storedBooking.propertyName || storedBooking.property || `${storedBooking.propertyType || "Property"} booking`,
+          type: storedBooking.propertyType === "homestay" ? "Homestay" : storedBooking.propertyType === "hotel" ? "Hotel" : storedBooking.propertyType || "Booking",
+          room: storedBooking.roomName || storedBooking.room || "Not provided",
+          checkIn: formatDate(storedBooking.checkIn || storedBooking.checkInDate),
+          checkOut: formatDate(storedBooking.checkOut || storedBooking.checkOutDate),
+          guests: storedBooking.guests ?? submission?.guests ?? "Not provided",
+          nights: storedBooking.nights ?? "Not provided",
+          amount: Number(storedBooking.totalAmount ?? storedBooking.amount ?? submission?.amount ?? 0),
+          paymentStatus: storedBooking.paymentStatus || "Not Submitted",
+          paymentMethod: submission?.paymentMethod || "Not submitted",
+          status: storedBooking.bookingStatus || storedBooking.status || "Payment Pending",
+        },
+      };
+    }
+
+    return {
+      booking: adminBookings.find((item) => item.id === bookingId),
+      paymentSubmission: null,
+      isLiveBooking: false,
+    };
+  }, [bookingId, refreshKey]);
 
   const currentStatus = bookingStatus || booking?.status;
+
+  const updatePaymentDecision = (decision) => {
+    const now = new Date().toISOString();
+    const storedBookings = readStorage(BOOKINGS_KEY);
+    const submissions = readStorage(PAYMENTS_KEY);
+
+    const updatedBookings = storedBookings.map((item) =>
+      item.id === bookingId
+        ? {
+            ...item,
+            bookingStatus: decision === "approve" ? "Confirmed" : "Payment Rejected",
+            paymentStatus: decision === "approve" ? "Verified" : "Rejected",
+            ...(decision === "approve" ? { verifiedAt: now } : { rejectedAt: now }),
+            updatedAt: now,
+          }
+        : item,
+    );
+
+    const updatedSubmissions = submissions.map((item) =>
+      item.bookingId === bookingId
+        ? {
+            ...item,
+            paymentStatus: decision === "approve" ? "Verified" : "Rejected",
+            ...(decision === "approve"
+              ? { verifiedAt: now, verifiedBy: "admin" }
+              : { rejectedAt: now, rejectionReason: "Payment details could not be verified." }),
+          }
+        : item,
+    );
+
+    localStorage.setItem(BOOKINGS_KEY, JSON.stringify(updatedBookings));
+    localStorage.setItem(PAYMENTS_KEY, JSON.stringify(updatedSubmissions));
+    setBookingStatus(decision === "approve" ? "Confirmed" : "Payment Rejected");
+    setRefreshKey((value) => value + 1);
+  };
 
   if (!booking) {
     return (
@@ -200,31 +295,49 @@ const AdminBookingDetails = () => {
 
         <span
           className={`inline-flex w-fit rounded-full px-3 py-1.5 text-sm font-medium ring-1 ring-inset ${
-            statusStyles[currentStatus]
+            statusStyles[currentStatus] || "bg-gray-100 text-gray-600 ring-gray-500/20"
           }`}
         >
           {currentStatus}
         </span>
 
         <div className="flex flex-wrap items-center gap-2">
-          {currentStatus === "Pending" && (
+          {isLiveBooking && paymentSubmission?.paymentStatus === "Pending Verification" && (
+            <>
+              <button
+                type="button"
+                onClick={() => updatePaymentDecision("approve")}
+                className="rounded-lg bg-green-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-green-700"
+              >
+                Approve Payment
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  const confirmed = window.confirm("Are you sure you want to reject this payment submission?");
+                  if (confirmed) updatePaymentDecision("reject");
+                }}
+                className="rounded-lg border border-red-200 bg-white px-4 py-2 text-sm font-medium text-red-600 transition hover:bg-red-50"
+              >
+                Reject Payment
+              </button>
+            </>
+          )}
+
+          {!isLiveBooking && currentStatus === "Pending" && (
             <button
               type="button"
-              onClick={() => {
-                setBookingStatus("Confirmed");
-              }}
+              onClick={() => setBookingStatus("Confirmed")}
               className="rounded-lg bg-green-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-green-700"
             >
               Approve
             </button>
           )}
 
-          {currentStatus !== "Cancelled" && (
+          {!isLiveBooking && currentStatus !== "Cancelled" && (
             <button
               type="button"
-              onClick={() => {
-                setBookingStatus("Cancelled");
-              }}
+              onClick={() => setBookingStatus("Cancelled")}
               className="rounded-lg border border-red-200 bg-white px-4 py-2 text-sm font-medium text-red-600 transition hover:bg-red-50"
             >
               Cancel
@@ -509,7 +622,7 @@ const AdminBookingDetails = () => {
 
                 <span
                   className={`mt-2 inline-flex rounded-full px-2.5 py-1 text-xs font-medium ring-1 ring-inset ${
-                    paymentStyles[booking.paymentStatus]
+                    paymentStyles[booking.paymentStatus] || "bg-gray-100 text-gray-600 ring-gray-500/20"
                   }`}
                 >
                   {booking.paymentStatus}
@@ -525,6 +638,25 @@ const AdminBookingDetails = () => {
                   {booking.paymentMethod}
                 </p>
               </div>
+
+              {paymentSubmission && (
+                <>
+                  <div>
+                    <p className="text-xs font-medium uppercase tracking-wide text-gray-400">Transaction Reference</p>
+                    <p className="mt-1 break-all text-sm font-medium text-gray-900">{paymentSubmission.transactionReference || "Not provided"}</p>
+                  </div>
+                  <div>
+                    <p className="text-xs font-medium uppercase tracking-wide text-gray-400">Payment Date</p>
+                    <p className="mt-1 text-sm text-gray-700">{formatDate(paymentSubmission.paymentDate)}</p>
+                  </div>
+                  {paymentSubmission.remarks && (
+                    <div>
+                      <p className="text-xs font-medium uppercase tracking-wide text-gray-400">Remarks</p>
+                      <p className="mt-1 text-sm text-gray-700">{paymentSubmission.remarks}</p>
+                    </div>
+                  )}
+                </>
+              )}
             </div>
           </section>
 

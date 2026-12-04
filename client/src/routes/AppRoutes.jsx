@@ -93,6 +93,7 @@ import AdminHomestays from "@/pages/Admin/Hotels/AdminHomestays";
 import AdminUsers from "@/pages/Admin/Users/AdminUsers";
 import AdminReviews from "@/pages/Admin/Reviews/AdminReviews";
 import AdminSettings from "@/pages/Admin/AdminSettings";
+import Payment from "@/pages/Payment/Payment";
 /* ==========================================================
    App Routes
 ========================================================== */
@@ -100,38 +101,21 @@ import AdminSettings from "@/pages/Admin/AdminSettings";
 export default function AppRoutes() {
   return (
     <Routes>
-      {/* ====================================================
+      {/* =========================================
           Main Application Layout
-      ==================================================== */}
+      ========================================= */}
 
       <Route element={<MainLayout />}>
-        {/* --------------------------------------------------
-            Main Pages
-        -------------------------------------------------- */}
-
         <Route path="/" element={<Home />} />
-
         <Route path="/about" element={<About />} />
-
         <Route path="/contact" element={<Contact />} />
 
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-
         <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
-
         <Route path="/refund-policy" element={<RefundPolicy />} />
-
         <Route path="/faq" element={<Faq />} />
 
-        {/* ==================================================
-            Destinations
-        ================================================== */}
-
         <Route path="/destinations/:slug" element={<DestinationDetails />} />
-
-        {/* ==================================================
-            Accommodation
-        ================================================== */}
 
         <Route path="/hotels" element={<Hotels />} />
         <Route path="/hotels/:slug" element={<HotelDetails />} />
@@ -141,69 +125,48 @@ export default function AppRoutes() {
 
         <Route path="/search" element={<Search />} />
 
-        {/* ==================================================
-            Add-on Services
-        ================================================== */}
-
         <Route path="/cab-services" element={<CabServices />} />
-
         <Route path="/food-packages" element={<FoodPackages />} />
 
-        {/* ==================================================
-            Traveler Stories
-        ================================================== */}
-
         <Route path="/traveler-stories" element={<TravelerStories />} />
-
         <Route path="/traveler-stories/:id" element={<StoryDetails />} />
-
-        {/* ==================================================
-            Booking
-        ================================================== */}
 
         <Route path="/booking" element={<Booking />} />
 
-        {/* ==================================================
-            Authentication
-        ================================================== */}
-
         <Route path="/login" element={<Login />} />
-
         <Route path="/register" element={<Register />} />
 
-        {/* ==================================================
-            User Dashboard
-        ================================================== */}
         <Route path="/notifications" element={<Notifications />} />
-
         <Route path="/dashboard" element={<Dashboard />} />
 
-        {/* ==================================================
-            Admin
-        ================================================== */}
-
-        {/* <Route path="/admin" element={<Admin />} /> */}
-
-        <Route element={<AdminLayout />}>
-          <Route path="/admin" element={<AdminDashboard />} />
-          <Route path="/admin/bookings" element={<AdminBookings />} />
-          <Route
-            path="/admin/bookings/:bookingId"
-            element={<AdminBookingDetails />}
-          />
-          <Route path="/admin/hotels" element={<AdminHotels />} />
-          <Route path="/admin/homestays" element={<AdminHomestays />} />
-          <Route path="/admin/users" element={<AdminUsers />} />
-          <Route path="/admin/reviews" element={<AdminReviews />} />
-          <Route path="/admin/settings" element={<AdminSettings />} />
-        </Route>
-
-        {/* ==================================================
-            404
-        ================================================== */}
-
-        <Route path="*" element={<NotFound />} />
+        <Route path="/payment" element={<Payment />} />
       </Route>
+
+      {/* =========================================
+          Admin Layout (Without MainLayout Footer)
+      ========================================= */}
+
+      <Route element={<AdminLayout />}>
+        <Route path="/admin" element={<AdminDashboard />} />
+        <Route path="/admin/bookings" element={<AdminBookings />} />
+
+        <Route
+          path="/admin/bookings/:bookingId"
+          element={<AdminBookingDetails />}
+        />
+
+        <Route path="/admin/hotels" element={<AdminHotels />} />
+        <Route path="/admin/homestays" element={<AdminHomestays />} />
+        <Route path="/admin/users" element={<AdminUsers />} />
+        <Route path="/admin/reviews" element={<AdminReviews />} />
+        <Route path="/admin/settings" element={<AdminSettings />} />
+      </Route>
+
+      {/* =========================================
+          404 Page
+      ========================================= */}
+
+      <Route path="*" element={<NotFound />} />
     </Routes>
   );
 }

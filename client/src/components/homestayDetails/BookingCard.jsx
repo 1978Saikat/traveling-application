@@ -63,7 +63,29 @@ export default function BookingCard({ homestay }) {
   ======================================================== */
 
   const handleBooking = () => {
-    navigate("/booking");
+    const bookingState = {
+      propertyType: "homestay",
+      propertyId: homestay.id,
+      propertySlug: homestay.slug,
+      guests: guests,
+    };
+
+    const isLoggedIn = localStorage.getItem("travelmateAuth");
+
+    if (!isLoggedIn) {
+      navigate("/login", {
+        state: {
+          from: "/booking",
+          bookingState,
+        },
+      });
+
+      return;
+    }
+
+    navigate("/booking", {
+      state: bookingState,
+    });
   };
 
   /* ========================================================

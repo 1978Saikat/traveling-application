@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { FaEye, FaEyeSlash, FaLock, FaUser } from "react-icons/fa";
 
 import SEO from "@/components/seo/SEO";
@@ -7,6 +7,7 @@ import StructuredData from "@/components/seo/StructuredData";
 
 export default function Login() {
   const navigate = useNavigate();
+  const location = useLocation();
 
   const [userId, setUserId] = useState("");
   const [password, setPassword] = useState("");
@@ -31,7 +32,13 @@ export default function Login() {
 
       window.dispatchEvent(new Event("travelmateAuthChange"));
 
-      navigate("/dashboard");
+      if (location.state?.from === "/booking") {
+        navigate("/booking", {
+          state: location.state.bookingState,
+        });
+      } else {
+        navigate("/dashboard");
+      }
       return;
     }
 

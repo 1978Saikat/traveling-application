@@ -73,7 +73,7 @@ export default function Hero() {
             {/* Heading */}
             <h1
               className="
-                max-w-4xl
+                max-w-6xl
                 font-bold
                 leading-tight
                 text-white

@@ -1,4 +1,8 @@
 import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
+
+import hotels from "@/data/hotels";
+import homestays from "@/data/homestays";
 import {
   FaCalendarCheck,
   FaClock,
@@ -12,7 +16,8 @@ import {
 } from "react-icons/fa";
 import SEO from "@/components/seo/SEO";
 import StructuredData from "@/components/seo/StructuredData";
-const himalayanFamilyHomestayImage = "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=900";
+const himalayanFamilyHomestayImage =
+  "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=900";
 
 const stats = [
   {
@@ -37,34 +42,65 @@ const stats = [
   },
 ];
 
-const recentBookings = [
-  {
-    id: "TM-1008",
-    property: "Himalayan Family Homestay",
-    location: "Manali, Himachal Pradesh",
-    type: "Homestay",
-    dates: "12 Oct 2026 - 15 Oct 2026",
-    status: "Upcoming",
-  },
-  {
-    id: "TM-1007",
-    property: "Mountain View Hotel",
-    location: "Shimla, Himachal Pradesh",
-    type: "Hotel",
-    dates: "20 Sep 2026 - 22 Sep 2026",
-    status: "Completed",
-  },
-  {
-    id: "TM-1006",
-    property: "Riverside Retreat",
-    location: "Rishikesh, Uttarakhand",
-    type: "Homestay",
-    dates: "05 Aug 2026 - 07 Aug 2026",
-    status: "Completed",
-  },
-];
+// const recentBookings = [
+//   {
+//     id: "TM-1008",
+//     property: "Himalayan Family Homestay",
+//     location: "Manali, Himachal Pradesh",
+//     type: "Homestay",
+//     dates: "12 Oct 2026 - 15 Oct 2026",
+//     status: "Upcoming",
+//   },
+//   {
+//     id: "TM-1007",
+//     property: "Mountain View Hotel",
+//     location: "Shimla, Himachal Pradesh",
+//     type: "Hotel",
+//     dates: "20 Sep 2026 - 22 Sep 2026",
+//     status: "Completed",
+//   },
+//   {
+//     id: "TM-1006",
+//     property: "Riverside Retreat",
+//     location: "Rishikesh, Uttarakhand",
+//     type: "Homestay",
+//     dates: "05 Aug 2026 - 07 Aug 2026",
+//     status: "Completed",
+//   },
+// ];
 
 export default function Dashboard() {
+  const [recentBookings, setRecentBookings] = useState([]);
+
+  useEffect(() => {
+    try {
+      const savedBookings = JSON.parse(
+        localStorage.getItem("travelmateBookings") || "[]",
+      );
+
+      if (!Array.isArray(savedBookings)) {
+        setRecentBookings([]);
+        return;
+      }
+
+      // Sort bookings by creation date (newest first)
+      const sortedBookings = [...savedBookings]
+        .filter(
+          (booking) =>
+            booking.propertyType &&
+            booking.propertyId !== undefined &&
+            booking.propertyId !== null,
+        )
+        .sort(
+          (a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0),
+        );
+
+      setRecentBookings(sortedBookings.slice(0, 5));
+    } catch (error) {
+      console.error("Unable to load recent bookings:", error);
+      setRecentBookings([]);
+    }
+  }, []);
   return (
     <>
       <SEO
@@ -321,53 +357,155 @@ export default function Dashboard() {
 
             <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
               <div className="divide-y divide-slate-100">
-                {recentBookings.map((booking) => (
-                  <div
-                    key={booking.id}
-                    className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5"
-                  >
-                    <div className="flex min-w-0 items-start gap-4">
-                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-500">
-                        {booking.type === "Hotel" ? (
-                          <FaHotel size={17} />
-                        ) : (
-                          <FaHome size={17} />
-                        )}
-                      </div>
+                {recentBookings.length > 0 ? (
+                  recentBookings.map((booking) => {
+                    // Find the selected property
+                    const propertyList =
+                      booking.propertyType === "hotel" ? hotels : homestays;
 
-                      <div className="min-w-0">
-                        <h3 className="truncate text-sm font-semibold text-slate-900">
-                          {booking.property}
-                        </h3>
+                    const property = propertyList.find(
+                      (item) =>
+                        item.id === booking.propertyId ||
+                        item.slug === booking.propertySlug,
+                    );
 
-                        <p className="mt-1 flex items-center gap-1 text-xs text-slate-500">
-                          <FaMapMarkerAlt size={10} />
-                          {booking.location}
-                        </p>
+                    const propertyName =
+                      property?.name ||
+                      booking.propertyName ||
+                      "Property details unavailable";
 
-                        <p className="mt-1 text-xs text-slate-400">
-                          {booking.dates}
-                        </p>
-                      </div>
-                    </div>
+                    const propertyLocation = property?.location;
 
-                    <div className="flex items-center justify-between gap-4 sm:justify-end">
-                      <span
-                        className={`rounded-full px-3 py-1 text-xs font-medium ${
-                          booking.status === "Upcoming"
-                            ? "bg-emerald-50 text-emerald-600"
-                            : "bg-slate-100 text-slate-500"
-                        }`}
+                    const locationText =
+                      typeof propertyLocation === "string"
+                        ? propertyLocation
+                        : propertyLocation?.address ||
+                          [propertyLocation?.city, propertyLocation?.state]
+                            .filter(Boolean)
+                            .join(", ") ||
+                          property?.address ||
+                          "Location not available";
+
+                    // Booking and payment statuses
+                    const bookingStatus =
+                      booking.bookingStatus || "Payment Pending";
+
+                    const paymentStatus =
+                      booking.paymentStatus || "Not Submitted";
+
+                    const bookingStatusLabel =
+                      bookingStatus === "Confirmed"
+                        ? "Payment Done"
+                        : bookingStatus;
+
+                    const paymentStatusLabel =
+                      paymentStatus === "Verified"
+                        ? "Verification Completed"
+                        : paymentStatus;
+
+                    // Booking status styling
+                    const bookingStatusClass =
+                      bookingStatus === "Confirmed"
+                        ? "bg-emerald-50 text-emerald-600"
+                        : bookingStatus === "Payment Verification Pending"
+                          ? "bg-amber-50 text-amber-600"
+                          : bookingStatus === "Payment Rejected"
+                            ? "bg-red-50 text-red-600"
+                            : "bg-slate-100 text-slate-600";
+
+                    // Payment status styling
+                    const paymentStatusClass =
+                      paymentStatus === "Verified"
+                        ? "bg-emerald-50 text-emerald-600"
+                        : paymentStatus === "Pending Verification"
+                          ? "bg-amber-50 text-amber-600"
+                          : paymentStatus === "Rejected"
+                            ? "bg-red-50 text-red-600"
+                            : "bg-slate-100 text-slate-600";
+
+                    return (
+                      <div
+                        key={booking.id}
+                        className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5"
                       >
-                        {booking.status}
-                      </span>
+                        {/* Property Information */}
+                        <div className="flex min-w-0 items-start gap-4">
+                          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-500">
+                            {booking.propertyType === "hotel" ? (
+                              <FaHotel size={17} />
+                            ) : (
+                              <FaHome size={17} />
+                            )}
+                          </div>
 
-                      <span className="text-xs font-medium text-slate-400">
-                        {booking.id}
-                      </span>
-                    </div>
+                          <div className="min-w-0">
+                            <h3 className="truncate text-sm font-semibold text-slate-900">
+                              {propertyName}
+                            </h3>
+
+                            <p className="mt-1 flex items-center gap-1 text-xs text-slate-500">
+                              <FaMapMarkerAlt size={10} />
+                              {locationText}
+                            </p>
+
+                            <p className="mt-1 text-xs text-slate-400">
+                              {booking.guests} Guests
+                            </p>
+                          </div>
+                        </div>
+
+                        {/* Booking and Payment Status */}
+                        <div className="flex flex-wrap items-center gap-2 sm:justify-end justify-between">
+                          <span
+                            className={`rounded-full px-3 py-1 text-xs font-medium ${bookingStatusClass}`}
+                          >
+                            {/* {bookingStatus} */}
+                            {bookingStatusLabel}
+                          </span>
+
+                          <span
+                            className={`rounded-full px-3 py-1 text-xs font-medium ${paymentStatusClass}`}
+                          >
+                            {/* {paymentStatus} */}
+                            {paymentStatusLabel}
+                          </span>
+
+                          <span className="text-xs font-medium text-slate-400">
+                            {booking.id}
+                          </span>
+
+                          {/* Complete Payment Button */}
+                          {paymentStatus === "Not Submitted" && (
+                            <Link
+                              to="/payment"
+                              state={{
+                                propertyType: booking.propertyType,
+                                propertyId: booking.propertyId,
+                                propertySlug: booking.propertySlug,
+                                guests: booking.guests,
+                                bookingId: booking.id,
+                              }}
+                              className="rounded-lg bg-sky-600 px-3 py-2 text-xs font-semibold text-white transition hover:bg-sky-700"
+                            >
+                              Complete Payment
+                            </Link>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })
+                ) : (
+                  <div className="p-8 text-center">
+                    <p className="text-sm font-medium text-slate-600">
+                      No bookings found.
+                    </p>
+
+                    <p className="mt-1 text-xs text-slate-400">
+                      Your bookings will appear here once you make a
+                      reservation.
+                    </p>
                   </div>
-                ))}
+                )}
               </div>
             </div>
           </div>

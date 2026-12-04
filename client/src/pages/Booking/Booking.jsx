@@ -1,3 +1,8 @@
+import { useLocation } from "react-router-dom";
+
+import hotels from "@/data/hotels";
+import homestays from "@/data/homestays";
+
 import BookingProgress from "@/components/booking/BookingProgress";
 import GuestDetailsForm from "@/components/booking/GuestDetailsForm";
 import FoodAddons from "@/components/booking/FoodAddons";
@@ -13,6 +18,19 @@ import HelpfulInformation from "@/components/booking/HelpfulInformation";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 
 export default function Booking() {
+
+  const location = useLocation();
+
+  const bookingState = location.state || {};
+
+  const { propertyType, propertyId, propertySlug, guests = 2 } = bookingState;
+
+  const propertyList = propertyType === "hotel" ? hotels : homestays;
+
+  const selectedProperty = propertyList.find(
+    (property) => property.id === propertyId || property.slug === propertySlug,
+  );
+  
   /*
   ==========================================================
   BREADCRUMBS
@@ -139,13 +157,18 @@ export default function Booking() {
                 lg:top-24
               "
             >
-              <BookingSummary />
+              <BookingSummary property={selectedProperty} guests={guests} />
 
               <PriceBreakdown />
 
               <CouponCard />
 
-              <PaymentButton />
+              <PaymentButton
+                propertyType={propertyType}
+                propertyId={propertyId}
+                propertySlug={propertySlug}
+                guests={guests}
+              />
             </aside>
           </div>
         </div>

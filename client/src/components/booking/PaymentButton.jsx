@@ -32,8 +32,73 @@
 ========================================================== */
 
 import { FaLock, FaCreditCard, FaShieldHalved } from "react-icons/fa6";
+import { useNavigate } from "react-router-dom";
 
-export default function PaymentButton() {
+export default function PaymentButton({
+  propertyType,
+  propertyId,
+  propertySlug,
+  guests,
+}) {
+  const navigate = useNavigate();
+
+  const handleProceedToPayment = () => {
+    try {
+      // Generate a unique booking ID
+      const bookingId = `BOOK-${Date.now()}`;
+
+      // Create booking record
+      const bookingRecord = {
+        id: bookingId,
+
+        propertyType,
+        propertyId,
+        propertySlug,
+        guests,
+
+        totalAmount: 43920,
+
+        bookingStatus: "Payment Pending",
+        paymentStatus: "Not Submitted",
+
+        createdAt: new Date().toISOString(),
+      };
+
+      // Get existing bookings
+      const existingBookings = JSON.parse(
+        localStorage.getItem("travelmateBookings") || "[]",
+      );
+
+      // Validate existing storage
+      if (!Array.isArray(existingBookings)) {
+        throw new Error("Invalid booking storage format.");
+      }
+
+      // Save new booking
+      existingBookings.push(bookingRecord);
+
+      localStorage.setItem(
+        "travelmateBookings",
+        JSON.stringify(existingBookings),
+      );
+
+      // Navigate to Payment page
+      navigate("/payment", {
+        state: {
+          propertyType,
+          propertyId,
+          propertySlug,
+          guests,
+          bookingId,
+        },
+      });
+    } catch (error) {
+      console.error("Booking creation error:", error);
+
+      alert("Unable to create your booking. Please try again.");
+    }
+  };
+
   return (
     <section
       className="
@@ -124,6 +189,7 @@ export default function PaymentButton() {
 
         <button
           type="button"
+          onClick={handleProceedToPayment}
           className="
             flex
             w-full
@@ -254,7 +320,7 @@ export default function PaymentButton() {
 
                   bg-slate-50
 
-                  px-4
+                  px-2
                   py-3
 
                   text-center
