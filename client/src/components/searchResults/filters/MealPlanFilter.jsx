@@ -1,102 +1,42 @@
-/* ==========================================================
-   MealPlanFilter.jsx
-
-   Purpose:
-   --------
-   Displays the Meal Plan filter used in the
-   Search page.
-
-   Used By:
-   --------
-   • FilterSidebar
-   • FilterDrawer
-
-========================================================== */
-import FilterSection from "./FilterSection";
 import { mealPlans } from "@/data/filters";
+import FilterSection from "./FilterSection";
 
-export default function MealPlanFilter() {
+export default function MealPlanFilter({ value = [], onChange }) {
+  const handleChange = (mealName) => {
+    const updatedValue = value.includes(mealName)
+      ? value.filter((item) => item !== mealName)
+      : [...value, mealName];
+
+    onChange(updatedValue);
+  };
+
   return (
-    <FilterSection title="Meal Plan">
-
-      {/* ======================================
-          Meal Plan List
-      ======================================= */}
-
-      <div className="mt-5">
+    <FilterSection title="Meal Plans">
+      <div className="space-y-3">
         {mealPlans.map((meal) => {
           const Icon = meal.icon;
 
           return (
             <label
               key={meal.id}
-              className="
-                flex
-                cursor-pointer
-                items-start
-                gap-3
-                select-none
-              "
+              className="flex cursor-pointer items-start gap-3 text-sm"
             >
-              {/* Checkbox */}
-
               <input
                 type="checkbox"
-                value={meal.id}
-                className="
-                  mt-1
-                  h-5
-                  w-5
-                  rounded
-                  accent-sky-600
-                "
+                checked={value.includes(meal.name)}
+                onChange={() => handleChange(meal.name)}
+                className="mt-1 h-4 w-4 rounded border-slate-300 text-sky-600 focus:ring-sky-500"
               />
 
-              {/* Icon */}
-
-              <div
-                className="
-                  flex
-                  h-10
-                  w-10
-                  shrink-0
-                  items-center
-                  justify-center
-                  rounded-full
-                  bg-sky-100
-                "
-              >
-                <Icon
-                  className="
-                    text-lg
-                    text-sky-600
-                  "
-                />
-              </div>
-
-              {/* Meal Details */}
-
-              <div>
-                <p
-                  className="
-                    font-medium
-                    text-slate-800
-                  "
-                >
+              <span>
+                <span className="flex items-center gap-2 font-medium text-slate-700">
+                  <Icon className="text-slate-400" />
                   {meal.name}
-                </p>
-
-                <p
-                  className="
-                    mt-1
-                    text-sm
-                    leading-5
-                    text-slate-500
-                  "
-                >
+                </span>
+                <span className="text-xs text-slate-400">
                   {meal.description}
-                </p>
-              </div>
+                </span>
+              </span>
             </label>
           );
         })}

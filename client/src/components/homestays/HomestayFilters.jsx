@@ -42,7 +42,7 @@ export default function HomestayFilters() {
   function FilterSection({ title, category, options }) {
     return (
       <div className="border-b border-slate-200 pb-6">
-        <h3 className="mb-4 text-lg font-semibold text-slate-900">{title}</h3>
+        <h3 className="mb-4 text-sm font-semibold text-slate-900">{title}</h3>
 
         <div className="space-y-3">
           {options.map((option) => (
@@ -68,7 +68,7 @@ export default function HomestayFilters() {
                 "
               />
 
-              <span className="text-slate-700">{option}</span>
+              <span className="text-slate-700 text-sm">{option}</span>
             </label>
           ))}
         </div>
@@ -93,9 +93,9 @@ export default function HomestayFilters() {
     >
       <h2
         className="
-          mb-8
+          mb-2
 
-          text-2xl
+          text-lg
           font-bold
 
           text-slate-900
@@ -108,7 +108,7 @@ export default function HomestayFilters() {
         {/* Price */}
 
         <div className="border-b border-slate-200 pb-6">
-          <h3 className="mb-4 text-lg font-semibold text-slate-900">
+          <h3 className="mb-4 text-sm font-semibold text-slate-900">
             Price Per Night
           </h3>
 

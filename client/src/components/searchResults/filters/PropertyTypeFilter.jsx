@@ -1,52 +1,30 @@
-/* ==========================================================
-   PropertyTypeFilter.jsx
-========================================================== */
-
 import { propertyTypes } from "@/data/filters";
 import FilterSection from "./FilterSection";
 
-export default function PropertyTypeFilter() {
+export default function PropertyTypeFilter({ value = [], onChange }) {
+  const handleChange = (typeName) => {
+    const updatedValue = value.includes(typeName)
+      ? value.filter((item) => item !== typeName)
+      : [...value, typeName];
+
+    onChange(updatedValue);
+  };
+
   return (
     <FilterSection title="Property Type">
-      {/* ======================================
-          Property List
-      ======================================= */}
-
-      <div className="mt-5">
+      <div className="space-y-3">
         {propertyTypes.map((type) => (
           <label
             key={type.id}
-            className="
-              flex
-              cursor-pointer
-              select-none
-              items-center
-              gap-3
-            "
+            className="flex cursor-pointer items-center gap-3 text-sm text-slate-600"
           >
-            {/* Checkbox */}
-
             <input
               type="checkbox"
-              value={type.id}
-              className="
-                h-5
-                w-5
-                rounded
-                accent-sky-600
-              "
+              checked={value.includes(type.name)}
+              onChange={() => handleChange(type.name)}
+              className="h-4 w-4 rounded border-slate-300 text-sky-600 focus:ring-sky-500"
             />
-
-            {/* Label */}
-
-            <span
-              className="
-                text-base
-                text-slate-700
-              "
-            >
-              {type.name}
-            </span>
+            {type.name}
           </label>
         ))}
       </div>

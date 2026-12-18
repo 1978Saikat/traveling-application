@@ -1,132 +1,31 @@
-/* ==========================================================
-   PriceRangeFilter.jsx
-
-   Purpose:
-   --------
-   Displays the Price Range filter used on the
-   Search page.
-
-   This component is shared by:
-
-   • FilterSidebar (Desktop)
-   • FilterDrawer (Mobile)
-
-   Future Enhancements:
-   --------------------
-   • Dual Range Slider
-   • React Hook Form
-   • Backend Integration
-   • Currency Selection
-   • Saved Filter Preferences
-
-   Learning Notes:
-   ---------------
-   The current version uses a single slider
-   controlled by the parent component.
-
-========================================================== */
 import FilterSection from "./FilterSection";
-export default function PriceRangeFilter({ maxPrice, setMaxPrice }) {
+
+export default function PriceRangeFilter({ maxPrice = 20000, onChange }) {
   return (
     <FilterSection title="Price Range">
+      <div className="space-y-4">
+        <div className="flex items-center justify-between text-sm">
+          <span className="text-slate-500">₹2,000</span>
+          <span className="font-semibold text-slate-800">
+            ₹{Number(maxPrice).toLocaleString("en-IN")}
+          </span>
+        </div>
 
-      {/* ======================================
-          Price Labels
-      ======================================= */}
-
-      <div
-        className="
-          mt-5
-
-          flex
-          items-center
-          justify-between
-        "
-      >
-        {/* Minimum Price */}
-
-        <span
-          className="
-            rounded-lg
-
-            bg-slate-100
-
-            px-3
-            py-2
-
-            text-sm
-            font-medium
-
-            text-slate-700
-          "
-        >
-          ₹2,000
-        </span>
-
-        {/* Maximum Price */}
-
-        <span
-          className="
-            rounded-lg
-
-            bg-slate-100
-
-            px-3
-            py-2
-
-            text-sm
-            font-medium
-
-            text-slate-700
-          "
-        >
-          ₹{maxPrice.toLocaleString("en-IN")}
-        </span>
-      </div>
-
-      {/* ======================================
-          Price Slider
-      ======================================= */}
-
-      <div className="mt-6">
         <input
           type="range"
           min="2000"
           max="20000"
           step="500"
           value={maxPrice}
-          onChange={(event) => setMaxPrice(Number(event.target.value))}
-          className="
-            h-2
-            w-full
-
-            cursor-pointer
-
-            accent-sky-600
-          "
+          onChange={(e) => onChange(Number(e.target.value))}
+          className="w-full cursor-pointer accent-sky-600"
         />
+
+        <div className="flex justify-between text-xs text-slate-400">
+          <span>₹2,000</span>
+          <span>₹20,000+</span>
+        </div>
       </div>
-
-      {/* ======================================
-          Selected Price
-      ======================================= */}
-
-      <p
-        className="
-          mt-4
-
-          text-center
-
-          text-sm
-
-          text-slate-500
-        "
-      >
-        Showing hotels up to{" "}
-        <span className="font-semibold text-sky-600">
-          ₹{maxPrice.toLocaleString("en-IN")}
-        </span>
-      </p>
     </FilterSection>
   );
 }

@@ -7,7 +7,7 @@ export default function FeatureCard({ feature }) {
         group
         rounded-2xl
         bg-white
-        p-5 md:p-8
+        p-5 md:p-4
         shadow-md
         transition-all
         duration-300
@@ -15,12 +15,12 @@ export default function FeatureCard({ feature }) {
         hover:shadow-xl
       "
     >
-      <div className="mb-4 flex items-center gap-3">
-        <div className="inline-flex rounded-full bg-blue-100 p-3">
-          <Icon className="text-xl md:text-3xl text-sky-600" />
+      <div className="mb-2 flex items-center gap-3">
+        <div className="inline-flex rounded-full bg-blue-100 p-2">
+          <Icon className="text-xl md:text-lg text-sky-600" />
         </div>
 
-        <h3 className="text-lg md:text-xl font-semibold">{feature.title}</h3>
+        <h3 className="text-lg md:text-sm font-semibold">{feature.title}</h3>
       </div>
 
       <p className="text-sm md:text-base text-gray-600">

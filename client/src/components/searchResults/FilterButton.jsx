@@ -4,7 +4,7 @@ export default function FilterButton({ onFilterClick, onSortClick }) {
   return (
     <div
       className="
-        mb-6
+        mb-3
         flex
         gap-4
 
@@ -24,7 +24,7 @@ export default function FilterButton({ onFilterClick, onSortClick }) {
           bg-white
 
           px-5
-          py-4
+          py-2
 
           shadow-sm
 
@@ -37,7 +37,7 @@ export default function FilterButton({ onFilterClick, onSortClick }) {
         <div className="flex items-center justify-center gap-3">
           <FaFilter className="text-lg" />
 
-          <span className="font-semibold">Filters</span>
+          <span className="font-medium">Filters</span>
         </div>
       </button>
 
@@ -54,7 +54,7 @@ export default function FilterButton({ onFilterClick, onSortClick }) {
           bg-white
 
           px-5
-          py-4
+          py-2
 
           shadow-sm
 
@@ -67,7 +67,7 @@ export default function FilterButton({ onFilterClick, onSortClick }) {
         <div className="flex items-center justify-center gap-3">
           <FaArrowDownWideShort className="text-lg" />
 
-          <span className="font-semibold">Sort</span>
+          <span className="font-medium">Sort</span>
         </div>
       </button>
     </div>

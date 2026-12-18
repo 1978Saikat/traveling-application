@@ -70,7 +70,7 @@ export default function HotelGrid({ hotels = [] }) {
   ======================================= */
 
   return (
-    <section id="hotel-list" className="py-12">
+    <section id="hotel-list" className="py-8">
       <div
         className="
           grid

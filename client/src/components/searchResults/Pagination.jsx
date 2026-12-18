@@ -4,18 +4,17 @@ export default function Pagination() {
   return (
     <nav
       className="
-        mt-12
+        mt-2
         flex
-        flex-col
         items-center
         justify-between
-        gap-6
+        gap-2
 
         rounded-3xl
         border
         border-gray-200
         bg-white
-        p-6
+        p-2
         shadow-sm
 
         md:flex-row
@@ -32,11 +31,12 @@ export default function Pagination() {
           border
           border-gray-300
 
-          px-5
-          py-3
+          px-3
+          py-2
 
           font-medium
           text-slate-700
+          text-xs
 
           transition
 
@@ -45,7 +45,7 @@ export default function Pagination() {
         "
       >
         <FaChevronLeft />
-        Previous
+        <span class="hidden sm:inline">Previous</span>
       </button>
 
       {/* Page Numbers */}
@@ -53,8 +53,8 @@ export default function Pagination() {
         <button
           className="
             flex
-            h-11
-            w-11
+            h-8
+            w-8
             items-center
             justify-center
 
@@ -64,6 +64,7 @@ export default function Pagination() {
 
             font-semibold
             text-white
+            text-xs
           "
         >
           1
@@ -74,8 +75,8 @@ export default function Pagination() {
             key={page}
             className="
               flex
-              h-11
-              w-11
+              h-8
+              w-8
               items-center
               justify-center
 
@@ -85,6 +86,7 @@ export default function Pagination() {
               border-gray-300
 
               font-semibold
+              text-xs
 
               transition
 
@@ -108,18 +110,19 @@ export default function Pagination() {
           rounded-xl
           bg-sky-600
 
-          px-5
-          py-3
+          px-3
+          py-2
 
           font-medium
           text-white
+          text-xs
 
           transition
 
           hover:bg-sky-700
         "
       >
-        Next
+        <span class="hidden sm:inline">Next</span>
         <FaChevronRight />
       </button>
     </nav>

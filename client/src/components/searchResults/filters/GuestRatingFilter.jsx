@@ -1,75 +1,38 @@
-/* ==========================================================
-   GuestRatingFilter.jsx
-
-   Purpose:
-   --------
-   Displays the Guest Rating filter used in the
-   Search page.
-
-   Used By:
-   --------
-   • FilterSidebar
-   • FilterDrawer
-
-========================================================== */
-import FilterSection from "./FilterSection";
 import { guestRatings } from "@/data/filters";
+import FilterSection from "./FilterSection";
 
-export default function GuestRatingFilter() {
+export default function GuestRatingFilter({ value = [], onChange }) {
+  const handleChange = (rating) => {
+    const updatedValue = value.includes(rating)
+      ? value.filter((item) => item !== rating)
+      : [...value, rating];
+
+    onChange(updatedValue);
+  };
+
   return (
     <FilterSection title="Guest Rating">
-
-      {/* ======================================
-          Rating List
-      ======================================= */}
-
-      <div className="mt-5 space-y-4">
+      <div className="space-y-3">
         {guestRatings.map((rating) => (
           <label
             key={rating.id}
-            className="
-              flex
-              cursor-pointer
-              items-start
-              gap-3
-              select-none
-            "
+            className="flex cursor-pointer items-start gap-3 text-sm"
           >
-            {/* Checkbox */}
-
             <input
               type="checkbox"
-              value={rating.id}
-              className="
-                mt-1
-                h-5
-                w-5
-                rounded
-                accent-sky-600
-              "
+              checked={value.includes(rating.id)}
+              onChange={() => handleChange(rating.id)}
+              className="mt-1 h-4 w-4 rounded border-slate-300 text-sky-600 focus:ring-sky-500"
             />
 
-            {/* Rating Information */}
-
-            <div>
-              <p
-                className="
-                  font-medium
-                  text-slate-800
-                "
-              >
+            <span>
+              <span className="block font-medium text-slate-700">
                 {rating.label}
-              </p>
-
-              <p
-                className="
-                  text-sm
-                  text-slate-500
-                "
-              >
+              </span>
+              <span className="text-xs text-slate-400">
                 {rating.description}
-              </p>
-            </div>
+              </span>
+            </span>
           </label>
         ))}
       </div>

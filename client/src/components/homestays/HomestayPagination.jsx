@@ -57,13 +57,13 @@ export default function HomestayPagination({
   return (
     <nav
       className="
-        mt-16
+        mt-2
 
         flex
         items-center
         justify-center
 
-        gap-3
+        gap-2
       "
       aria-label="Homestay Pagination"
     >

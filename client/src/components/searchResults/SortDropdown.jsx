@@ -1,126 +1,73 @@
 import { FaArrowDownWideShort } from "react-icons/fa6";
 
-export default function SortDropdown() {
+const sortOptions = [
+  { label: "Recommended", value: "recommended" },
+  { label: "Price: Low to High", value: "price-low" },
+  { label: "Price: High to Low", value: "price-high" },
+  { label: "Highest Rated", value: "rating" },
+  { label: "Most Reviewed", value: "reviews" },
+  { label: "Newest First", value: "newest" },
+  { label: "Best Discount", value: "discount" },
+];
+
+export default function SortDropdown({
+  sortBy = "recommended",
+  onSortChange,
+  totalProperties = 0,
+  showingFrom = 0,
+  showingTo = 0,
+}) {
   return (
-    <section
-      className="
-        mb-8
+    <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+      {/* Property Count */}
 
-        rounded-3xl
-        border
-        border-gray-200
+      <div>
+        <p className="text-sm text-slate-600">
+          Showing{" "}
+          <span className="font-semibold text-slate-900">
+            {showingFrom}-{showingTo}
+          </span>{" "}
+          of{" "}
+          <span className="font-semibold text-slate-900">
+            {totalProperties}
+          </span>{" "}
+          properties
+        </p>
+      </div>
 
-        bg-white
+      {/* Sort Dropdown */}
 
-        p-6
-
-        shadow-sm
-      "
-    >
-      <div
-        className="
-          flex
-          flex-col
-          gap-5
-
-          lg:flex-col
-          lg:items-start
-          lg:justify-between
-
-          xl:flex-row
-          xl:items-center
-        "
-      >
-        {/* Left */}
-
-        <div>
-          <h2
-            className="
-              text-2xl
-              font-bold
-              text-slate-900
-            "
-          >
-            126 Properties Found
-          </h2>
-
-          <p className="mt-2 text-gray-500">
-            Showing the best available stays for your search.
-          </p>
-        </div>
-
-        {/* Right */}
-
-        <div
-          className="
-            flex
-            items-center
-            gap-4
-
-            lg:justify-between
-            lg:w-full
-            
-            xl:w-auto
-          "
+      <div className="flex items-center gap-3">
+        <label
+          htmlFor="sort-properties"
+          className="hidden text-sm font-medium text-slate-600 sm:block"
         >
-          <div
-            className="
-              flex
-              items-center
-              gap-3
+          Sort By:
+        </label>
 
-              rounded-xl
-
-              bg-slate-100
-
-              px-4
-              py-3
-            "
-          >
-            <FaArrowDownWideShort className="text-sky-600" />
-
-            <span className="font-medium">Sort By</span>
-          </div>
+        <div className="relative">
+          <FaArrowDownWideShort className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 sm:hidden" />
 
           <select
-            className="
-              min-w-[240px]
-
-              rounded-xl
-
-              border
-              border-gray-300
-
-              bg-white
-
-              px-5
-              py-3
-
-              font-medium
-
-              outline-none
-
-              transition
-
-              focus:border-sky-500
-            "
+            id="sort-properties"
+            value={sortBy}
+            onChange={(e) => onSortChange(e.target.value)}
+            className="cursor-pointer appearance-none rounded-lg border border-slate-200 bg-white py-2.5 pl-3 pr-9 text-sm font-medium text-slate-700 outline-none transition focus:border-sky-500 focus:ring-2 focus:ring-sky-100 sm:min-w-52 sm:pl-4"
           >
-            <option>Recommended</option>
-
-            <option>Price: Low to High</option>
-
-            <option>Price: High to Low</option>
-
-            <option>Highest Rated</option>
-
-            <option>Most Reviewed</option>
-
-            <option>Newest First</option>
-
-            <option>Best Discount</option>
+            {sortOptions.map((option) => (
+              <option key={option.value} value={option.value}>
+                {option.label}
+              </option>
+            ))}
           </select>
+
+          {/* Dropdown Arrow */}
+
+          <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-500">
+            ▼
+          </span>
         </div>
       </div>
-    </section>
+    </div>
   );
 }

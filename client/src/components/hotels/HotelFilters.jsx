@@ -104,10 +104,11 @@ export default function HotelFilters() {
           Price
       ======================================= */}
 
-      <div className="mt-8">
+      <div className="mt-2">
         <h3
           className="
             font-semibold
+            text-sm
 
             text-slate-800
           "
@@ -150,11 +151,11 @@ export default function HotelFilters() {
           Star Rating
       ======================================= */}
 
-      <div className="mt-10">
+      <div className="mt-3">
         <h3
           className="
             font-semibold
-
+            text-sm
             text-slate-800
           "
         >
@@ -166,7 +167,7 @@ export default function HotelFilters() {
             key={star}
             className="
               mt-3
-
+              text-sm
               flex
               items-center
               gap-3
@@ -192,7 +193,7 @@ export default function HotelFilters() {
         <h3
           className="
             font-semibold
-
+            text-sm
             text-slate-800
           "
         >
@@ -204,7 +205,7 @@ export default function HotelFilters() {
             key={type}
             className="
               mt-3
-
+              text-sm
               flex
               items-center
               gap-3
@@ -231,7 +232,7 @@ export default function HotelFilters() {
         <h3
           className="
             font-semibold
-
+            text-sm
             text-slate-800
           "
         >
@@ -249,7 +250,7 @@ export default function HotelFilters() {
             key={item}
             className="
               mt-3
-
+              text-sm
               flex
               items-center
               gap-3
@@ -276,7 +277,7 @@ export default function HotelFilters() {
         <h3
           className="
             font-semibold
-
+            text-sm
             text-slate-800
           "
         >
@@ -286,7 +287,7 @@ export default function HotelFilters() {
         <label
           className="
             mt-4
-
+            text-sm
             flex
             items-center
             gap-3
@@ -306,7 +307,7 @@ export default function HotelFilters() {
         <label
           className="
             mt-3
-
+            text-sm
             flex
             items-center
             gap-3
@@ -326,7 +327,7 @@ export default function HotelFilters() {
         <label
           className="
             mt-3
-
+            text-sm
             flex
             items-center
             gap-3

@@ -1,65 +1,30 @@
-/* ==========================================================
-   StarRatingFilter.jsx
-
-   Purpose:
-   --------
-   Displays the Star Rating filter used in the
-   Search page.
-
-   Used By:
-   --------
-   • FilterSidebar
-   • FilterDrawer
-
-========================================================== */
-
 import { starRatings } from "@/data/filters";
 import FilterSection from "./FilterSection";
 
-export default function StarRatingFilter() {
+export default function StarRatingFilter({ value = [], onChange }) {
+  const handleChange = (rating) => {
+    const updatedValue = value.includes(rating)
+      ? value.filter((item) => item !== rating)
+      : [...value, rating];
+
+    onChange(updatedValue);
+  };
+
   return (
     <FilterSection title="Star Rating">
-      
-
-      {/* ======================================
-          Rating List
-      ======================================= */}
-
-      <div className="mt-5">
+      <div className="space-y-3">
         {starRatings.map((rating) => (
           <label
             key={rating.id}
-            className="
-              flex
-              cursor-pointer
-              select-none
-              items-center
-              gap-3
-            "
+            className="flex cursor-pointer items-center gap-3 text-sm text-slate-600"
           >
-            {/* Checkbox */}
-
             <input
               type="checkbox"
-              value={rating.id}
-              className="
-                h-5
-                w-5
-                rounded
-                accent-sky-600
-              "
+              checked={value.includes(rating.id)}
+              onChange={() => handleChange(rating.id)}
+              className="h-4 w-4 rounded border-slate-300 text-sky-600 focus:ring-sky-500"
             />
-
-            {/* Label */}
-
-            <span
-              className="
-                text-base
-                text-slate-700
-              "
-            >
-              {rating.label}
-            </span>
+            <span>{rating.label}</span>
           </label>
         ))}
       </div>

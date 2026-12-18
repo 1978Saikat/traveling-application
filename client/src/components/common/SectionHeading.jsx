@@ -1,6 +1,6 @@
 export default function SectionHeading({ badge, title, description }) {
   return (
-    <div className="mx-auto mb-16 max-w-3xl text-center">
+    <div className="mx-auto mb-6 max-w-3xl text-center">
       {badge && (
         <span
           className="

@@ -12,725 +12,285 @@ import {
   FaCheck,
 } from "react-icons/fa6";
 
-/*
-============================================================
-HotelCard
-
-Purpose:
-Display one hotel from the Search Results page.
-
-Data Source:
-src/data/hotels.js
-
-Important:
-This component follows the existing hotel data structure.
-
-For example:
-
-hotel.pricing.current
-hotel.pricing.original
-
-hotel.rating.score
-hotel.rating.reviews
-hotel.rating.stars
-
-hotel.policies.freeCancellation
-
-hotel.availability.roomsLeft
-============================================================
-*/
-
 export default function HotelCard({ hotel }) {
-  /*
-  ============================================================
-  PRICE DATA
+  // ----------------------------------
+  // Pricing
+  // ----------------------------------
 
-  We store the current and original prices in variables.
+  const currentPrice = Number(hotel.pricing?.current ?? 0);
+  const originalPrice = Number(hotel.pricing?.original ?? currentPrice);
 
-  This makes the JSX easier to read and avoids repeatedly
-  accessing deeply nested properties.
-  ============================================================
-  */
+  const savings = Math.max(originalPrice - currentPrice, 0);
 
-  const currentPrice = hotel.pricing.current;
-  const originalPrice = hotel.pricing.original;
+  const discount =
+    originalPrice > 0 ? Math.round((savings / originalPrice) * 100) : 0;
 
-  /*
-  Calculate how much the customer saves.
+  // ----------------------------------
+  // Location
+  // ----------------------------------
 
-  Example:
-
-  Original price = ₹6499
-  Current price  = ₹4999
-
-  Saving = ₹1500
-  */
-
-  const savings = originalPrice - currentPrice;
-
-  /*
-  ============================================================
-  LOCATION
-
-  The hotel data stores location as an object:
-
-  location: {
-    city: "Darjeeling",
-    state: "West Bengal",
-    country: "India"
-  }
-
-  We create a readable location string for the card.
-  ============================================================
-  */
-
-  const location = [hotel.location.city, hotel.location.state]
+  const location = [hotel.location?.city, hotel.location?.state]
     .filter(Boolean)
     .join(", ");
 
-  /*
-  ============================================================
-  PHOTO COUNT
+  // ----------------------------------
+  // Images
+  // ----------------------------------
 
-  The hotel data stores images inside:
+  const image =
+    hotel.thumbnail || hotel.images?.[0] || hotel.gallery?.[0] || "";
 
-  hotel.images
+  const photoCount = hotel.images?.length ?? hotel.gallery?.length ?? 0;
 
-  Therefore the number of photos is:
+  // ----------------------------------
+  // Rating
+  // ----------------------------------
 
-  hotel.images.length
-  ============================================================
-  */
+  const rating = Number(hotel.rating?.score ?? hotel.guestRating ?? 0);
 
-  const photoCount = hotel.images?.length ?? 0;
+  const stars = Number(hotel.rating?.stars ?? hotel.starRating ?? 0);
 
-  /*
-  ============================================================
-  AVAILABILITY
+  const reviews = Number(hotel.rating?.reviews ?? 0);
 
-  The hotel data stores the remaining rooms inside:
+  // ----------------------------------
+  // Availability
+  // ----------------------------------
 
-  hotel.availability.roomsLeft
-  ============================================================
-  */
+  const roomsLeft = hotel.roomsLeft ?? hotel.availability?.roomsLeft ?? null;
 
-  const roomsLeft = hotel.availability.roomsLeft;
+  // ----------------------------------
+  // Property Type
+  // ----------------------------------
+
+  const propertyType = hotel.type || hotel.category || "Property";
+
+  // ----------------------------------
+  // Amenities
+  // ----------------------------------
+
+  const amenities = Array.isArray(hotel.amenities)
+    ? hotel.amenities.map((item) =>
+        typeof item === "string"
+          ? item.toLowerCase()
+          : item.name?.toLowerCase() || "",
+      )
+    : [];
+
+  const hasAmenity = (name) => amenities.some((item) => item.includes(name));
+
+  const hasWifi = hasAmenity("wifi") || hasAmenity("wi-fi");
+
+  const hasParking = hasAmenity("parking");
+
+  const hasRestaurant = hasAmenity("restaurant");
+
+  const hasMountainView = hasAmenity("mountain");
+
+  // ----------------------------------
+  // Policies
+  // ----------------------------------
+
+  const freeCancellation = hotel.policies?.freeCancellation === true;
+
+  const breakfastIncluded = hotel.policies?.breakfastIncluded === true;
+
+  const payAtProperty = hotel.policies?.payAtProperty === true;
+
+  // ----------------------------------
+  // Navigation
+  // ----------------------------------
+
+  const detailsLink = hotel.slug ? `/hotels/${hotel.slug}` : "/hotels";
 
   return (
-    <article
-      className="
-        overflow-hidden
-        rounded-3xl
-        border
-        border-slate-200
-        bg-white
-        shadow-sm
-        transition
-        hover:shadow-lg
-      "
-    >
-      <div
-        className="
-          flex
-          flex-col
+    <article className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:shadow-lg">
+      {/* Property Image */}
 
-          xl:grid
-          xl:grid-cols-[280px_1fr_180px]
-        "
-      >
-        {/* ================================================= */}
-        {/* IMAGE SECTION */}
-        {/* ================================================= */}
-
-        <div className="relative">
-          {/*
-          ----------------------------------------------------
-          Hotel Thumbnail
-
-          hotels.js uses:
-
-          thumbnail:
-            "/images/hotels/.../thumb.jpg"
-
-          So we use hotel.thumbnail instead of hotel.image.
-          ----------------------------------------------------
-          */}
-
+      <div className="relative h-56 overflow-hidden sm:h-64">
+        {image ? (
           <img
-            src={hotel.thumbnail}
-            alt={hotel.name}
-            className="
-              h-52
-              w-full
-              object-cover
-
-              md:h-56
-
-              xl:h-full
-            "
+            src={image}
+            alt={hotel.name || "Property"}
+            className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
           />
+        ) : (
+          <div className="flex h-full w-full items-center justify-center bg-slate-100 text-slate-400">
+            No Image Available
+          </div>
+        )}
 
-          {/* -----------------------------------------------
-              Property Type
-          ------------------------------------------------ */}
+        {/* Property Type */}
 
-          <span
-            className="
-              absolute
-              left-5
-              top-5
+        <span className="absolute left-4 top-4 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 shadow">
+          {propertyType}
+        </span>
 
-              rounded-full
-              bg-sky-600
+        {/* Discount */}
 
-              px-4
-              py-2
-
-              text-sm
-              font-semibold
-              text-white
-            "
-          >
-            {hotel.type}
+        {discount > 0 && (
+          <span className="absolute bottom-4 left-4 rounded-lg bg-red-500 px-3 py-1.5 text-xs font-bold text-white">
+            {discount}% OFF
           </span>
+        )}
 
-          {/* -----------------------------------------------
-              Wishlist Button
+        {/* Wishlist */}
 
-              This is currently UI only.
-              Later we can connect it to wishlist state.
-          ------------------------------------------------ */}
+        <button
+          type="button"
+          aria-label="Add to wishlist"
+          className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-white text-slate-600 shadow transition hover:text-red-500"
+        >
+          <FaHeart />
+        </button>
 
-          <button
-            type="button"
-            aria-label={`Add ${hotel.name} to wishlist`}
-            className="
-              absolute
-              right-5
-              top-5
+        {/* Photo Count */}
 
-              flex
-              h-12
-              w-12
-              items-center
-              justify-center
-
-              rounded-full
-              bg-white/95
-
-              shadow-lg
-
-              transition
-
-              hover:bg-red-500
-              hover:text-white
-            "
-          >
-            <FaHeart />
-          </button>
-
-          {/* -----------------------------------------------
-              Photo Count
-
-              hotel.images is an array, so we use its length.
-          ------------------------------------------------ */}
-
-          <div
-            className="
-              absolute
-              bottom-5
-              left-5
-
-              flex
-              items-center
-              gap-2
-
-              rounded-full
-              bg-black/70
-
-              px-4
-              py-2
-
-              text-sm
-              font-medium
-              text-white
-            "
-          >
+        {photoCount > 0 && (
+          <span className="absolute bottom-4 right-4 flex items-center gap-2 rounded-lg bg-black/60 px-3 py-1.5 text-xs font-medium text-white">
             <FaCamera />
             {photoCount} Photos
-          </div>
+          </span>
+        )}
+      </div>
+
+      {/* Property Details */}
+
+      <div className="p-5">
+        {/* Name and Location */}
+
+        <div className="mb-3">
+          <h3 className="text-xl font-bold text-slate-900 transition group-hover:text-sky-600">
+            {hotel.name}
+          </h3>
+
+          {location && (
+            <p className="mt-2 flex items-center gap-2 text-sm text-slate-500">
+              <FaLocationDot className="shrink-0 text-sky-600" />
+              {location}
+            </p>
+          )}
         </div>
 
-        {/* ================================================= */}
-        {/* HOTEL DETAILS */}
-        {/* ================================================= */}
+        {/* Rating */}
 
-        <div
-          className="
-            flex
-            flex-col
-
-            p-6
-
-            md:p-8
-          "
-        >
-          {/* -----------------------------------------------
-              Hotel Name
-          ------------------------------------------------ */}
-
-          <h2
-            className="
-              text-3xl
-              font-bold
-              text-slate-900
-            "
-          >
-            {hotel.name}
-          </h2>
-
-          {/* -----------------------------------------------
-              Location and Star Rating
-          ------------------------------------------------ */}
-
-          <div
-            className="
-              flex
-              flex-wrap
-              items-baseline
-              justify-between
-            "
-          >
-            {/* Location */}
-
-            <div
-              className="
-                mt-3
-
-                flex
-                items-center
-                gap-2
-
-                text-gray-500
-              "
-            >
-              <FaLocationDot className="text-sky-600" />
-
-              {location}
-            </div>
-
-            {/* ---------------------------------------------
-                Star Rating
-
-                hotels.js stores:
-
-                rating: {
-                  stars: 4
-                }
-
-                So we use hotel.rating.stars.
-            --------------------------------------------- */}
-
-            <div
-              className="
-                mt-4
-
-                flex
-                items-center
-                gap-1
-              "
-              aria-label={`${hotel.rating.stars} star property`}
-            >
-              {Array.from({
-                length: hotel.rating.stars,
-              }).map((_, index) => (
-                <FaStar key={index} className="text-yellow-400" />
+        <div className="mb-4 flex flex-wrap items-center gap-3">
+          {stars > 0 && (
+            <div className="flex items-center gap-1 text-amber-400">
+              {Array.from({ length: Math.min(stars, 5) }).map((_, index) => (
+                <FaStar key={index} />
               ))}
             </div>
+          )}
 
-            {/* ---------------------------------------------
-                Guest Rating
+          {rating > 0 && (
+            <span className="rounded-md bg-green-50 px-2 py-1 text-sm font-semibold text-green-700">
+              {rating.toFixed(1)}
+            </span>
+          )}
 
-                hotels.js stores:
-
-                rating: {
-                  score: 9.1,
-                  reviews: 245
-                }
-            --------------------------------------------- */}
-
-            <div
-              className="
-                mt-6
-
-                flex
-                flex-wrap
-                items-center
-                gap-4
-              "
-            >
-              {/* Rating Score */}
-
-              <div
-                className="
-                  rounded-xl
-                  bg-green-600
-
-                  px-5
-                  py-3
-
-                  text-lg
-                  font-bold
-                  text-white
-                "
-              >
-                {hotel.rating.score}
-              </div>
-
-              {/* Rating Description and Review Count */}
-
-              <div>
-                <p className="text-lg font-semibold">Excellent</p>
-
-                <p className="text-gray-500">{hotel.rating.reviews} Reviews</p>
-              </div>
-            </div>
-          </div>
-
-          {/* =================================================
-              AMENITIES
-          ================================================= */}
-
-          <div
-            className="
-              mt-8
-
-              flex
-              flex-wrap
-              gap-3
-            "
-          >
-            {/* Free WiFi */}
-
-            {hotel.amenities.includes("Free WiFi") && (
-              <div
-                className="
-                  flex
-                  items-center
-                  gap-2
-
-                  rounded-full
-                  bg-sky-50
-
-                  px-4
-                  py-2
-
-                  text-sm
-                "
-              >
-                <FaWifi className="text-sky-600" />
-                Free WiFi
-              </div>
-            )}
-
-            {/* Parking */}
-
-            {hotel.amenities.includes("Parking") && (
-              <div
-                className="
-                  flex
-                  items-center
-                  gap-2
-
-                  rounded-full
-                  bg-sky-50
-
-                  px-4
-                  py-2
-
-                  text-sm
-                "
-              >
-                <FaCar className="text-sky-600" />
-                Parking
-              </div>
-            )}
-
-            {/* Restaurant */}
-
-            {hotel.amenities.includes("Restaurant") && (
-              <div
-                className="
-                  flex
-                  items-center
-                  gap-2
-
-                  rounded-full
-                  bg-sky-50
-
-                  px-4
-                  py-2
-
-                  text-sm
-                "
-              >
-                <FaUtensils className="text-sky-600" />
-                Restaurant
-              </div>
-            )}
-
-            {/* Mountain View */}
-
-            {hotel.amenities.includes("Mountain View") && (
-              <div
-                className="
-                  flex
-                  items-center
-                  gap-2
-
-                  rounded-full
-                  bg-sky-50
-
-                  px-4
-                  py-2
-
-                  text-sm
-                "
-              >
-                <FaMountain className="text-sky-600" />
-                Mountain View
-              </div>
-            )}
-          </div>
-
-          {/* =================================================
-              BOOKING BENEFITS
-          ================================================= */}
-
-          <div
-            className="
-              mt-8
-
-              flex
-              flex-wrap
-              gap-6
-            "
-          >
-            {/* Free Cancellation */}
-
-            {hotel.policies.freeCancellation && (
-              <div
-                className="
-                  flex
-                  items-center
-                  gap-3
-                  text-green-600
-                "
-              >
-                <FaCheck />
-
-                <span className="font-medium">Free Cancellation</span>
-              </div>
-            )}
-
-            {/* Breakfast */}
-
-            {hotel.policies.breakfastIncluded && (
-              <div
-                className="
-                  flex
-                  items-center
-                  gap-3
-                  text-green-600
-                "
-              >
-                <FaCheck />
-
-                <span className="font-medium">Breakfast Included</span>
-              </div>
-            )}
-
-            {/* Pay at Property */}
-
-            {hotel.policies.payAtProperty && (
-              <div
-                className="
-                  flex
-                  items-center
-                  gap-3
-                  text-green-600
-                "
-              >
-                <FaCheck />
-
-                <span className="font-medium">Pay at Property</span>
-              </div>
-            )}
-          </div>
+          {reviews > 0 && (
+            <span className="text-sm text-slate-500">
+              {reviews.toLocaleString("en-IN")} Reviews
+            </span>
+          )}
         </div>
 
-        {/* ================================================= */}
-        {/* PRICE SECTION */}
-        {/* ================================================= */}
+        {/* Amenities */}
 
-        <div
-          className="
-            border-t
-            border-gray-200
+        <div className="mb-4 flex flex-wrap gap-3 border-b border-t border-slate-100 py-4">
+          {hasWifi && (
+            <span className="flex items-center gap-2 text-sm text-slate-600">
+              <FaWifi className="text-sky-600" />
+              Free WiFi
+            </span>
+          )}
 
-            p-6
+          {hasParking && (
+            <span className="flex items-center gap-2 text-sm text-slate-600">
+              <FaCar className="text-sky-600" />
+              Parking
+            </span>
+          )}
 
-            flex
-            flex-wrap
-            justify-between
+          {hasRestaurant && (
+            <span className="flex items-center gap-2 text-sm text-slate-600">
+              <FaUtensils className="text-sky-600" />
+              Restaurant
+            </span>
+          )}
 
-            md:justify-between
+          {hasMountainView && (
+            <span className="flex items-center gap-2 text-sm text-slate-600">
+              <FaMountain className="text-sky-600" />
+              Mountain View
+            </span>
+          )}
+        </div>
 
-            xl:justify-center
+        {/* Policies */}
 
-            xl:border-l
-            xl:border-t-0
-          "
-        >
-          {/* -----------------------------------------------
-              AVAILABILITY
-          ------------------------------------------------ */}
+        <div className="mb-4 flex flex-wrap gap-x-4 gap-y-2">
+          {freeCancellation && (
+            <span className="flex items-center gap-2 text-xs font-medium text-green-600">
+              <FaCheck />
+              Free Cancellation
+            </span>
+          )}
 
-          <div
-            className="
-              rounded-2xl
-              bg-red-50
+          {breakfastIncluded && (
+            <span className="flex items-center gap-2 text-xs font-medium text-green-600">
+              <FaCheck />
+              Breakfast Included
+            </span>
+          )}
 
-              p-4
+          {payAtProperty && (
+            <span className="flex items-center gap-2 text-xs font-medium text-green-600">
+              <FaCheck />
+              Pay at Property
+            </span>
+          )}
+        </div>
 
-              text-center
+        {/* Price and Booking */}
 
-              grow
-              shrink-0
-              basis-full
-            "
+        <div className="flex flex-wrap items-end justify-between gap-4 border-t border-slate-100 pt-4">
+          <div>
+            {roomsLeft !== null && roomsLeft !== undefined && (
+              <p className="mb-1 text-xs font-medium text-orange-600">
+                {Number(roomsLeft) > 0
+                  ? `Only ${roomsLeft} rooms left`
+                  : "Availability not confirmed"}
+              </p>
+            )}
+
+            <div className="flex items-center gap-2">
+              <span className="text-2xl font-bold text-slate-900">
+                ₹{currentPrice.toLocaleString("en-IN")}
+              </span>
+
+              {originalPrice > currentPrice && (
+                <span className="text-sm text-slate-400 line-through">
+                  ₹{originalPrice.toLocaleString("en-IN")}
+                </span>
+              )}
+            </div>
+
+            <p className="mt-1 text-xs text-slate-500">Per night</p>
+
+            {savings > 0 && (
+              <p className="mt-1 text-xs font-medium text-green-600">
+                You save ₹{savings.toLocaleString("en-IN")}
+              </p>
+            )}
+          </div>
+
+          <Link
+            to={detailsLink}
+            className="rounded-lg bg-sky-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-sky-700"
           >
-            <p className="font-semibold text-red-600">
-              Only {roomsLeft} room
-              {roomsLeft > 1 ? "s" : ""} left
-            </p>
-          </div>
-
-          {/* -----------------------------------------------
-              PRICE
-          ------------------------------------------------ */}
-
-          <div className="mt-4 xl:mt-8">
-            <p className="text-sm text-gray-500">Per Night</p>
-
-            {/* Current Price */}
-
-            <h2
-              className="
-                mt-2
-
-                text-4xl
-                font-bold
-
-                text-slate-900
-              "
-            >
-              ₹{currentPrice.toLocaleString()}
-            </h2>
-
-            {/* Original Price */}
-
-            <p
-              className="
-                mt-2
-
-                text-lg
-                text-gray-400
-
-                line-through
-              "
-            >
-              ₹{originalPrice.toLocaleString()}
-            </p>
-
-            {/* Savings */}
-
-            <p
-              className="
-                mt-2
-                font-medium
-                text-green-600
-              "
-            >
-              Save ₹{savings.toLocaleString()}
-            </p>
-          </div>
-
-          {/* =================================================
-              ACTION BUTTONS
-          ================================================= */}
-
-          <div
-            className="
-              mt-8
-
-              flex
-              flex-col
-
-              gap-4
-            "
-          >
-            {/* View Details */}
-
-            <Link
-              to={`/hotels/${hotel.slug}`}
-              className="
-                flex
-                items-center
-                justify-center
-
-                rounded-xl
-
-                border
-                border-sky-600
-
-                px-3
-                py-3
-
-                font-semibold
-                text-sky-600
-
-                transition
-
-                hover:bg-sky-50
-              "
-            >
-              View Details
-            </Link>
-
-            {/* Book Now */}
-
-            <Link
-              to="/booking"
-              className="
-                rounded-xl
-
-                bg-sky-600
-
-                py-3
-
-                text-center
-                font-semibold
-                text-white
-
-                transition
-
-                hover:bg-sky-700
-              "
-            >
-              Book Now
-            </Link>
-          </div>
+            View Details
+          </Link>
         </div>
       </div>
     </article>

@@ -4,9 +4,65 @@ import GuestSelector from "./GuestSelector";
 import ServiceSelector from "./ServiceSelector";
 import SearchButton from "./SearchButton";
 
-export default function SearchBar() {
+export default function SearchBar({ values, onChange, onSubmit }) {
+  const handleGuestChange = (name, value) => {
+    onChange({
+      ...values,
+      [name]: value === "" ? "" : Number(value),
+    });
+  };
+
+  const handleDateChange = (name, value) => {
+    onChange({
+      ...values,
+      [name]: value,
+      ...(name === "checkIn" && values.checkOut && value >= values.checkOut
+        ? { checkOut: "" }
+        : {}),
+    });
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    onSubmit();
+  };
+
+  const searchFields = {
+    destination: (
+      <DestinationInput
+        value={values.destination}
+        onChange={(value) => onChange({ ...values, destination: value })}
+      />
+    ),
+
+    dates: (
+      <DateSelector
+        checkIn={values.checkIn}
+        checkOut={values.checkOut}
+        onChange={handleDateChange}
+      />
+    ),
+
+    guests: (
+      <GuestSelector
+        adults={values.adults}
+        children={values.children}
+        rooms={values.rooms}
+        onChange={handleGuestChange}
+      />
+    ),
+
+    service: (
+      <ServiceSelector
+        value={values.service}
+        onChange={(value) => onChange({ ...values, service: value })}
+      />
+    ),
+  };
+
   return (
-    <div
+    <form
+      onSubmit={handleSubmit}
       className="
         overflow-hidden
         rounded-2xl
@@ -18,32 +74,22 @@ export default function SearchBar() {
     >
       {/* Mobile */}
       <div className="grid grid-cols-1 md:hidden">
-        <DestinationInput />
-        <DateSelector />
-        <GuestSelector />
-        <ServiceSelector />
+        {searchFields.destination}
+        {searchFields.dates}
+        {searchFields.guests}
+        {searchFields.service}
         <SearchButton />
       </div>
 
       {/* Tablet */}
       <div className="hidden md:grid xl:hidden grid-cols-12">
-        {/* Row 1 */}
-        <div className="col-span-6">
-          <DestinationInput />
-        </div>
+        <div className="col-span-6">{searchFields.destination}</div>
 
-        <div className="col-span-6">
-          <DateSelector />
-        </div>
+        <div className="col-span-6">{searchFields.dates}</div>
 
-        {/* Row 2 */}
-        <div className="col-span-4">
-          <GuestSelector />
-        </div>
+        <div className="col-span-4">{searchFields.guests}</div>
 
-        <div className="col-span-4">
-          <ServiceSelector />
-        </div>
+        <div className="col-span-4">{searchFields.service}</div>
 
         <div className="col-span-4">
           <SearchButton />
@@ -51,19 +97,13 @@ export default function SearchBar() {
       </div>
 
       {/* Desktop */}
-      <div
-        className="
-          hidden
-          xl:grid
-          xl:grid-cols-[2fr_1.4fr_1.2fr_1.2fr_auto]
-        "
-      >
-        <DestinationInput />
-        <DateSelector />
-        <GuestSelector />
-        <ServiceSelector />
+      <div className="hidden xl:grid xl:grid-cols-[1.4fr_1.4fr_1.2fr_1.2fr_auto]">
+        {searchFields.destination}
+        {searchFields.dates}
+        {searchFields.guests}
+        {searchFields.service}
         <SearchButton />
       </div>
-    </div>
+    </form>
   );
 }

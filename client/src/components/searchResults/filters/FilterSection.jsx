@@ -36,9 +36,10 @@ export default function FilterSection({
 
       <h3
         className="
-          text-lg
+          text-sm
           font-semibold
           text-slate-900
+          mb-2
         "
       >
         {title}

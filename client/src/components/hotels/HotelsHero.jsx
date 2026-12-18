@@ -128,12 +128,10 @@ export default function HotelsHero() {
 
               sm:text-5xl
 
-              lg:text-6xl
+              lg:text-5xl
             "
           >
-            Find Your Perfect
-            <br />
-            Hotel Stay
+            Find Your Perfect Hotel Stay
           </h1>
 
           {/* Description */}

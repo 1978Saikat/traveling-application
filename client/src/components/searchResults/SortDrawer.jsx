@@ -1,156 +1,81 @@
-import { FaArrowDownWideShort, FaXmark, FaCheck } from "react-icons/fa6";
+import { FaCheck, FaXmark } from "react-icons/fa6";
 
 const sortOptions = [
-  "Recommended",
-  "Price: Low to High",
-  "Price: High to Low",
-  "Highest Rated",
-  "Most Reviewed",
-  "Best Discount",
-  "Newest",
+  { label: "Recommended", value: "recommended" },
+  { label: "Price: Low to High", value: "price-low" },
+  { label: "Price: High to Low", value: "price-high" },
+  { label: "Highest Rated", value: "rating" },
+  { label: "Most Reviewed", value: "reviews" },
+  { label: "Best Discount", value: "discount" },
+  { label: "Newest First", value: "newest" },
 ];
 
-export default function SortDrawer({ isOpen, onClose }) {
+export default function SortDrawer({
+  isOpen,
+  onClose,
+  sortBy = "recommended",
+  onSortChange,
+}) {
   if (!isOpen) return null;
 
+  const handleSortChange = (value) => {
+    onSortChange(value);
+    onClose();
+  };
+
   return (
-    <>
-      {/* Backdrop */}
-      <div
-        onClick={onClose}
-        className="
-          fixed
-          inset-0
-          z-[100]
-          bg-black/50
-          backdrop-blur-sm
-          lg:hidden
-        "
-      />
+    <div className="fixed inset-0 z-50">
+      {/* Overlay */}
+
+      <div className="absolute inset-0 bg-black/50" onClick={onClose} />
 
       {/* Drawer */}
-      <div
-        className="
-          fixed
-          bottom-0
-          left-0
-          right-0
-          z-[110]
 
-          rounded-t-[32px]
-
-          bg-white
-
-          shadow-2xl
-
-          lg:hidden
-        "
-      >
+      <div className="absolute bottom-0 left-0 w-full rounded-t-3xl bg-white p-5 shadow-xl animate-in slide-in-from-bottom duration-300">
         {/* Header */}
-        <div
-          className="
-            flex
-            items-center
-            justify-between
 
-            border-b
-            border-gray-200
-
-            px-6
-            py-5
-          "
-        >
-          <div className="flex items-center gap-3">
-            <FaArrowDownWideShort className="text-xl text-sky-600" />
-
-            <h2 className="text-2xl font-bold text-slate-900">Sort Results</h2>
-          </div>
+        <div className="mb-5 flex items-center justify-between">
+          <h2 className="text-lg font-bold text-slate-900">Sort Properties</h2>
 
           <button
+            type="button"
             onClick={onClose}
-            className="
-              flex
-              h-10
-              w-10
-              items-center
-              justify-center
-
-              rounded-full
-
-              bg-slate-100
-
-              transition
-
-              hover:bg-slate-200
-            "
+            aria-label="Close sorting options"
+            className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-100 text-slate-600 transition hover:bg-slate-200"
           >
             <FaXmark />
           </button>
         </div>
 
-        {/* Options */}
-        <div className="max-h-[60vh] overflow-y-auto p-6">
-          {sortOptions.map((option, index) => (
-            <button
-              key={option}
-              className={`
-                flex
-                w-full
-                items-center
-                justify-between
+        {/* Sorting Options */}
 
-                rounded-xl
+        <div className="space-y-1">
+          {sortOptions.map((option) => {
+            const isSelected = sortBy === option.value;
 
-                px-5
-                py-4
+            return (
+              <button
+                key={option.value}
+                type="button"
+                onClick={() => handleSortChange(option.value)}
+                className={`flex w-full items-center justify-between rounded-xl px-4 py-3.5 text-left text-sm transition ${
+                  isSelected
+                    ? "bg-sky-50 font-semibold text-sky-700"
+                    : "text-slate-700 hover:bg-slate-50"
+                }`}
+              >
+                <span>{option.label}</span>
 
-                text-left
-
-                transition
-
-                ${index === 0 ? "bg-sky-50 text-sky-700" : "hover:bg-slate-50"}
-              `}
-            >
-              <span className="font-medium">{option}</span>
-
-              {index === 0 && <FaCheck className="text-sky-600" />}
-            </button>
-          ))}
+                {isSelected && <FaCheck className="text-sky-600" />}
+              </button>
+            );
+          })}
         </div>
 
-        {/* Footer */}
-        <div
-          className="
-            border-t
-            border-gray-200
+        {/* Bottom Spacing */}
 
-            p-5
-          "
-        >
-          <button
-            onClick={onClose}
-            className="
-              w-full
-
-              rounded-xl
-
-              bg-sky-600
-
-              py-3
-
-              font-semibold
-
-              text-white
-
-              transition
-
-              hover:bg-sky-700
-            "
-          >
-            Apply Sorting
-          </button>
-        </div>
+        <div className="h-3" />
       </div>
-    </>
+    </div>
   );
 }

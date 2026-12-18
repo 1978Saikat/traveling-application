@@ -1,75 +1,35 @@
-/* ==========================================================
-   FacilitiesFilter.jsx
-
-   Purpose:
-   --------
-   Displays the Facilities filter used in the
-   Search page.
-
-   Used By:
-   --------
-   • FilterSidebar
-   • FilterDrawer
-
-========================================================== */
-import FilterSection from "./FilterSection";
 import { facilities } from "@/data/filters";
+import FilterSection from "./FilterSection";
 
-export default function FacilitiesFilter() {
+export default function FacilitiesFilter({ value = [], onChange }) {
+  const handleChange = (facilityName) => {
+    const updatedValue = value.includes(facilityName)
+      ? value.filter((item) => item !== facilityName)
+      : [...value, facilityName];
+
+    onChange(updatedValue);
+  };
+
   return (
     <FilterSection title="Facilities">
-
-      {/* ======================================
-          Facilities List
-      ======================================= */}
-
-      <div className="mt-5 space-y-4">
+      <div className="space-y-3">
         {facilities.map((facility) => {
           const Icon = facility.icon;
 
           return (
             <label
               key={facility.id}
-              className="
-                flex
-                cursor-pointer
-                items-center
-                gap-3
-                select-none
-              "
+              className="flex cursor-pointer items-center gap-3 text-sm text-slate-600"
             >
-              {/* Checkbox */}
-
               <input
                 type="checkbox"
-                value={facility.id}
-                className="
-                  h-5
-                  w-5
-                  rounded
-                  accent-sky-600
-                "
+                checked={value.includes(facility.name)}
+                onChange={() => handleChange(facility.name)}
+                className="h-4 w-4 rounded border-slate-300 text-sky-600 focus:ring-sky-500"
               />
 
-              {/* Icon */}
-
-              <Icon
-                className="
-                  text-lg
-                  text-sky-600
-                "
-              />
-
-              {/* Facility Name */}
-
-              <span
-                className="
-                  text-base
-                  text-slate-700
-                "
-              >
-                {facility.name}
-              </span>
+              <Icon className="text-slate-400" />
+              <span>{facility.name}</span>
             </label>
           );
         })}

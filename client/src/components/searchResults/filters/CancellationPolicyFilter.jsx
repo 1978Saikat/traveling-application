@@ -1,107 +1,43 @@
-/* ==========================================================
-   CancellationPolicyFilter.jsx
-
-   Purpose:
-   --------
-   Displays the Cancellation Policy filter used in
-   the Search page.
-
-   Used By:
-   --------
-   • FilterSidebar
-   • FilterDrawer
-
-   Data Source:
-   ------------
-   • src/data/filters.js
-
-========================================================== */
-import FilterSection from "./FilterSection";
 import { cancellationPolicies } from "@/data/filters";
+import FilterSection from "./FilterSection";
 
-export default function CancellationPolicyFilter() {
+export default function CancellationPolicyFilter({ value = [], onChange }) {
+  const handleChange = (policyName) => {
+    const updatedValue = value.includes(policyName)
+      ? value.filter((item) => item !== policyName)
+      : [...value, policyName];
+
+    onChange(updatedValue);
+  };
+
   return (
     <FilterSection title="Cancellation Policy">
-
-      {/* ======================================
-          Policy List
-      ======================================= */}
-
-      <div className="mt-5 space-y-4">
+      <div className="space-y-3">
         {cancellationPolicies.map((policy) => {
           const Icon = policy.icon;
 
           return (
             <label
               key={policy.id}
-              className="
-                flex
-                cursor-pointer
-                items-start
-                gap-3
-                select-none
-              "
+              className="flex cursor-pointer items-start gap-3 text-sm"
             >
-              {/* Checkbox */}
-
               <input
                 type="checkbox"
-                value={policy.id}
-                className="
-                  mt-1
-                  h-5
-                  w-5
-                  rounded
-                  accent-sky-600
-                "
+                checked={value.includes(policy.name)}
+                onChange={() => handleChange(policy.name)}
+                className="mt-1 h-4 w-4 rounded border-slate-300 text-sky-600 focus:ring-sky-500"
               />
 
-              {/* Icon */}
-
-              <div
-                className="
-                  flex
-                  h-10
-                  w-10
-                  shrink-0
-                  items-center
-                  justify-center
-
-                  rounded-full
-                  bg-slate-100
-                "
-              >
-                <Icon
-                  className={`
-                    text-lg
-                    ${policy.color}
-                  `}
-                />
-              </div>
-
-              {/* Policy Details */}
-
-              <div>
-                <p
-                  className="
-                    font-medium
-                    text-slate-800
-                  "
-                >
+              <span>
+                <span className="flex items-center gap-2 font-medium text-slate-700">
+                  <Icon className={policy.color} />
                   {policy.name}
-                </p>
+                </span>
 
-                <p
-                  className="
-                    mt-1
-                    text-sm
-                    leading-5
-                    text-slate-500
-                  "
-                >
+                <span className="text-xs text-slate-400">
                   {policy.description}
-                </p>
-              </div>
+                </span>
+              </span>
             </label>
           );
         })}
