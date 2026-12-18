@@ -55,13 +55,14 @@ import Breadcrumbs from "@/components/seo/Breadcrumbs";
    HOTEL PAGE COMPONENTS
 ========================================================== */
 
+import Pagination from "@/components/common/Pagination";
+
 import {
   HotelsHero,
   HotelSearchBar,
   HotelFilters,
   HotelSort,
   HotelGrid,
-  HotelPagination,
   HotelsFAQ,
   HotelsCTA,
 } from "@/components/hotels";
@@ -307,10 +308,11 @@ export default function Hotels() {
                 The backend/API can replace this later.
             -------------------------------------------- */}
 
-            <HotelPagination
+            <Pagination
               currentPage={currentPage}
               totalPages={5}
               onPageChange={setCurrentPage}
+              ariaLabel="Hotels pagination"
             />
           </main>
         </div>

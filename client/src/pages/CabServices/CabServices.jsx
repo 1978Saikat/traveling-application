@@ -31,7 +31,7 @@ import CabFilters from "@/components/cab-services/CabFilters";
 import CabSort from "@/components/cab-services/CabSort";
 import CabGrid from "@/components/cab-services/CabGrid";
 import FeaturedCabs from "@/components/cab-services/FeaturedCabs";
-import CabPagination from "@/components/cab-services/CabPagination";
+import Pagination from "@/components/common/Pagination";
 import CabCTA from "@/components/cab-services/CabCTA";
 
 /* ==========================================================
@@ -382,10 +382,11 @@ export default function CabServices() {
                   PAGINATION
               ------------------------------------------- */}
 
-              <CabPagination
+              <Pagination
                 currentPage={safeCurrentPage}
                 totalPages={totalPages}
                 onPageChange={handlePageChange}
+                ariaLabel="Cab services pagination"
               />
             </main>
           </div>
