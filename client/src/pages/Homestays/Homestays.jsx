@@ -46,7 +46,7 @@ import FeaturedHomestays from "@/components/homestays/FeaturedHomestays";
 import HomestayFilters from "@/components/homestays/HomestayFilters";
 import HomestaySort from "@/components/homestays/HomestaySort";
 import HomestayGrid from "@/components/homestays/HomestayGrid";
-import HomestayPagination from "@/components/homestays/HomestayPagination";
+import Pagination from "@/components/common/Pagination";
 import HomestaysCTA from "@/components/homestays/HomestaysCTA";
 
 /* ==========================================================
@@ -378,10 +378,12 @@ export default function Homestays() {
                   PAGINATION
               ------------------------------------------- */}
 
-              <HomestayPagination
+              <Pagination
                 currentPage={safeCurrentPage}
                 totalPages={totalPages}
                 onPageChange={setCurrentPage}
+                variant="emerald"
+                ariaLabel="Homestays pagination"
               />
             </div>
           </div>

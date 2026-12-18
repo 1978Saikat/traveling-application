@@ -43,7 +43,7 @@ import FoodFilters from "@/components/food-packages/FoodFilters";
 import FoodSort from "@/components/food-packages/FoodSort";
 import FoodGrid from "@/components/food-packages/FoodGrid";
 import FeaturedFood from "@/components/food-packages/FeaturedFood";
-import FoodPagination from "@/components/food-packages/FoodPagination";
+import Pagination from "@/components/common/Pagination";
 import FoodCTA from "@/components/food-packages/FoodCTA";
 
 /* ==========================================================
@@ -524,10 +524,14 @@ export default function FoodPackages() {
                   Pagination
               ------------------------------------------- */}
 
-              <FoodPagination
+              <Pagination
                 currentPage={safeCurrentPage}
                 totalPages={totalPages}
                 onPageChange={handlePageChange}
+                variant="orange"
+                scrollToTop={false}
+                showPageInfo
+                ariaLabel="Food packages pagination"
               />
             </main>
           </div>

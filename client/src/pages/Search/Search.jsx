@@ -14,7 +14,7 @@ import FilterDrawer from "@/components/searchResults/FilterDrawer";
 import SortDrawer from "@/components/searchResults/SortDrawer";
 import SortDropdown from "@/components/searchResults/SortDropdown";
 import HotelGrid from "@/components/searchResults/HotelGrid";
-import Pagination from "@/components/searchResults/Pagination";
+import Pagination from "@/components/common/Pagination";
 
 // Default search values
 const defaultSearch = {
